@@ -1,10 +1,5 @@
-import { skillCategories, skillsConfig, type SkillCategory } from "@/config/Skills";
-import { Annotation, Paper, SectionHeading, Tape } from "@/components/paper";
-
-/** true, and only where it is: notes tied to the work history above */
-const CATEGORY_NOTE: Partial<Record<SkillCategory, string>> = {
-  Backend: "used in production",
-};
+import { skillCategories, skillsConfig } from "@/config/Skills";
+import { Paper, SectionHeading, Tape } from "@/components/paper";
 
 export default function Skills() {
   return (
@@ -65,15 +60,6 @@ export default function Skills() {
                       </li>
                     ))}
                   </ul>
-
-                  {CATEGORY_NOTE[category] && (
-                    <Annotation
-                      arrow="up"
-                      className="mt-2 rotate-[-2deg] text-[1.05rem] text-blue"
-                    >
-                      {CATEGORY_NOTE[category]}
-                    </Annotation>
-                  )}
                 </div>
               );
             })}
