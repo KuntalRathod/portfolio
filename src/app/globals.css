@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   KUNTAL'S WORKBENCH — design tokens
+   paper + ink, a few accents. nothing glassy, nothing neon.
+------------------------------------------------------------------ */
+
+@theme inline {
+  /* --- paper --- */
+  --color-paper: #e9efe4;
+  --color-paper-2: #eae2d2;
+  --color-paper-3: #ded4c0;
+  --color-paper-card: #f7f3e9;
+
+  /* --- ink --- */
+  --color-ink: #1c1917;
+  --color-ink-soft: #4a443c;
+  --color-ink-faint: #6f665a;
+
+  /* --- accents (used sparingly) --- */
+  --color-red: #b03a2e;
+  --color-blue: #2d5c86;
+  --color-green: #4a7444;
+  --color-mustard: #8a6410;
+  --color-orange: #c2622a;
+
+  --color-rule: #cfc5b0;
+
+  /* --- shadcn-ish aliases so /projects, /resume, buttons keep working --- */
+  --color-background: #e9efe4;
+  --color-foreground: #1c1917;
+  --color-border: #cfc5b0;
+  --color-input: #cfc5b0;
+  --color-ring: #1c1917;
+  --color-primary: #1c1917;
+  --color-primary-foreground: #f7f3e9;
+  --color-secondary: #eae2d2;
+  --color-secondary-foreground: #4a443c;
+  --color-accent: #eae2d2;
+  --color-accent-foreground: #1c1917;
+  --color-muted: #eae2d2;
+  --color-muted-foreground: #6f665a;
+  --color-card: #f7f3e9;
+  --color-card-foreground: #1c1917;
+  --color-popover: #f7f3e9;
+  --color-popover-foreground: #1c1917;
+  --color-destructive: #b03a2e;
+
+  /* --- type --- */
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: var(--font-archivo-black), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius: 2px;
+}
+
+:root {
+  --rule-thin: 1px;
+  --rule-thick: 2px;
+  --tilt: -0.7deg;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-rule);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #f6e07a;
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* keyboard users get a real, visible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 3px;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+/* ------------------------------------------------------------------
+   TEXTURE — cheap, CSS-only, meant to be felt not seen
+------------------------------------------------------------------ */
+
+.texture-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* faint fibres / uneven print, painted on the body itself */
+.texture-fibres {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    /* quiet drafting grid — visible only when you look for it */
+    linear-gradient(to right, rgba(45, 92, 134, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 92, 134, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 12% 18%, rgba(120, 96, 60, 0.05), transparent 45%),
+    radial-gradient(circle at 88% 62%, rgba(90, 110, 130, 0.045), transparent 40%),
+    radial-gradient(circle at 40% 92%, rgba(150, 110, 70, 0.04), transparent 45%);
+  background-size: 32px 32px, 32px 32px, auto, auto, auto;
+}
+
+/* engineering-notebook grid, used on a few surfaces only */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgba(28, 25, 23, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.ruled-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(45, 92, 134, 0.16) 28px
+  );
+}
+
+/* ------------------------------------------------------------------
+   PAPER PRIMITIVES
+------------------------------------------------------------------ */
+
+.paper {
+  position: relative;
+  background-color: var(--color-paper-card);
+  border: var(--rule-thin) solid var(--color-ink);
+  box-shadow: 3px 3px 0 rgba(28, 25, 23, 0.14);
+}
+
+/* a stack of papers that have aged differently — all light, all in the same
+   family, so the section reads as one drawer and not a colour wheel */
+.paper-kraft {
+  background-color: #f3ecda;
+}
+
+.paper-mist {
+  background-color: #e7edef;
+}
+
+.paper-sage {
+  background-color: #e9efe4;
+}
+
+.paper-blush {
+  background-color: #f4e8e2;
+}
+
+.paper-manila {
+  background-color: #efe8d7;
+}
+
+.paper-flat {
+  background-color: var(--color-paper-card);
+  border: var(--rule-thin) solid var(--color-rule);
+}
+
+/* torn / photocopied bottom edge */
+.paper-torn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  background-color: var(--color-paper-card);
+  border-left: var(--rule-thin) solid var(--color-ink);
+  border-right: var(--rule-thin) solid var(--color-ink);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 0h60v3l-5 2 -6-2 -5 3 -6-2 -5 2 -6-3 -5 2 -6-2 -5 3 -6-2z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8' viewBox='0 0 60 8'%3E%3Cpath d='M0 0h60v3l-5 2 -6-2 -5 3 -6-2 -5 2 -6-3 -5 2 -6-2 -5 3 -6-2z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 60px 8px;
+  mask-size: 60px 8px;
+}
+
+/* the tilt system: everything crooked straightens when you touch it */
+.tilt {
+  transform: rotate(var(--tilt));
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.tilt:hover,
+.tilt:focus-within {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 5px 6px 0 rgba(28, 25, 23, 0.16);
+}
+
+/* tape */
+.tape {
+  position: absolute;
+  width: 84px;
+  height: 26px;
+  background: rgba(226, 214, 175, 0.72);
+  border-left: 1px dashed rgba(28, 25, 23, 0.12);
+  border-right: 1px dashed rgba(28, 25, 23, 0.12);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.12);
+  transition: transform 180ms ease-out;
+  pointer-events: none;
+}
+
+.tilt:hover .tape {
+  transform: rotate(-3deg) translateY(-1px);
+}
+
+/* a rubber stamp */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border: var(--rule-thick) solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  opacity: 0.9;
+}
+
+/* cormorant garamond — for anything that wants to look like a book */
+.font-cormorant {
+  font-family: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia,
+    serif;
+}
+
+/* handwriting */
+.hand {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: var(--color-blue);
+}
+
+/* monospace metadata */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* an imperfect hand-drawn rule */
+.rule-hand {
+  height: 6px;
+  border: 0;
+  background-repeat: repeat-x;
+  background-size: 120px 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6'%3E%3Cpath d='M0 3.2c14-1.4 26 1.5 40 .4s26-2 40-.6 26 2.2 40 .8' stroke='%231c1917' stroke-width='1.1' fill='none' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* marker underline that draws in on hover */
+.marker-link {
+  position: relative;
+  text-decoration: none;
+  background-image: linear-gradient(to right, currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: background-size 200ms ease-out;
+}
+
+.marker-link:hover,
+.marker-link:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* permanently underlined, indie-web style */
+.ink-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-ink-faint);
+}
+
+.ink-link:hover {
+  color: var(--color-red);
+  text-decoration-color: var(--color-red);
+}
+
+/* small sticker that wiggles when poked */
+.sticker {
+  display: inline-block;
+  transition: transform 160ms ease-out;
+}
+
+.sticker:hover {
+  animation: wiggle 420ms ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--tilt)); }
+  25% { transform: rotate(calc(var(--tilt) + 3deg)); }
+  75% { transform: rotate(calc(var(--tilt) - 3deg)); }
+}
+
+/* annotations that only show up when you're near them */
+.reveal-note {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.group:hover .reveal-note,
+.group:focus-within .reveal-note {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* blinking cursor for the terminal-ish bits */
+.caret::after {
+  content: "▍";
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* a live status dot — expanding, fading ring behind a solid core */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring {
+    animation: none !important;
+  }
+}
+
+/* scroll-in, CSS-only. no JS, no library — browsers without
+   scroll-driven animations simply show the element. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* the GitHub calendar, dressed as a printout */
+.printout rect {
+  shape-rendering: crispEdges;
+}
+
+.printout text {
+  font-family: var(--font-mono) !important;
+  fill: var(--color-ink-faint);
+}
+
+/* continuous-feed paper: sprocket holes down both sides */
+.tractor-feed::before,
+.tractor-feed::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  background-image: radial-gradient(
+    circle at 8px 11px,
+    var(--color-paper-3) 3.2px,
+    transparent 3.6px
+  );
+  background-size: 16px 22px;
+  pointer-events: none;
+}
+
+.tractor-feed::before {
+  left: 0;
+  border-right: 1px dashed rgba(28, 25, 23, 0.2);
+}
+
+.tractor-feed::after {
+  right: 0;
+  border-left: 1px dashed rgba(28, 25, 23, 0.2);
+}
+
+/* ------------------------------------------------------------------
+   REDUCED MOTION — no rotations, no parallax, no wiggles
+------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tilt,
+  .tilt:hover,
+  .stamp,
+  .tape {
+    transform: none !important;
+  }
+
+  .reveal-note {
+    opacity: 1;
+    transform: none;
+  }
+}
+

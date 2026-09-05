@@ -1,0 +1,384 @@
+import { Icon } from "@iconify/react";
+
+
+export interface Technology {
+  name: string;
+  icon: React.ReactNode;
+}
+
+/** one pain-point, stated as a short, sharp line — not a paragraph */
+export interface ProblemPoint {
+  label: string;
+  detail: string;
+}
+
+/** one decision in the build log — what was done + the one-line why */
+export interface ApproachStep {
+  title: string;
+  detail: string;
+}
+
+/** a headline number worth pulling out of the README */
+export interface CaseStudyStat {
+  value: string;
+  label: string;
+}
+
+/** a group of related features, rendered as a collapsible drawer */
+export interface FeatureGroup {
+  title: string;
+  items: string[];
+}
+
+/** a "why X, not Y" trade-off call-out */
+export interface DesignDecision {
+  question: string;
+  answer: string;
+}
+
+/** a labelled slot for a screenshot that hasn't been dropped in yet */
+export interface ImageSlot {
+  caption: string;
+  src?: string;
+}
+
+export interface CaseStudy {
+  tagline: string;
+  role: string;
+  timeline: string;
+  problem: ProblemPoint[];
+  approach: ApproachStep[];
+  stats: CaseStudyStat[];
+  stack: { layer: string; tech: string }[];
+  features: FeatureGroup[];
+  decisions: DesignDecision[];
+  images: ImageSlot[];
+  demoUrl?: string;
+  apiUrl?: string;
+}
+
+export interface Projects {
+  name: string;
+  slug?: string;
+  description: string;
+  image: string;
+  placeholderText?: string;
+  colorTheme?: "emerald" | "blue" | "purple" | "amber" | "rose" | "cyan";
+  gitHub?: string;
+  liveLink?: string;
+  technologies: Technology[];
+  isCompleted: boolean;
+  caseStudy?: CaseStudy;
+}
+
+export const projects: Projects[] = [
+  {
+    name: "PayNudge",
+    slug: "paynudge",
+    description:
+      "AI-powered invoice follow-up automation for freelancers and small businesses. Create invoices, track payments, and let AI draft follow-up emails for overdue invoices — with a human approving every message before it sends.",
+    image: "/project-imgs/payNudge/01-hero-img.png",
+    placeholderText: "AI Invoice Follow-Up Automation",
+    colorTheme: "emerald",
+    isCompleted: true,
+    gitHub: "https://github.com/KuntalRathod/PayNudge",
+    liveLink: "https://pay-nudge-frontend.vercel.app",
+    technologies: [
+      { name: "Next.js", icon: <Icon icon="logos:nextjs-icon" className="size-5" /> },
+      { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
+      { name: "Express.js", icon: <Icon icon="logos:express" className="size-5" /> },
+      { name: "Supabase", icon: <Icon icon="logos:supabase-icon" className="size-5" /> },
+      { name: "Gemini", icon: <Icon icon="logos:google-icon" className="size-5" /> },
+      { name: "Tailwind CSS", icon: <Icon icon="logos:tailwindcss-icon" className="size-5" /> },
+    ],
+    caseStudy: {
+      tagline: "AI drafts the awkward email. You still hit send.",
+      role: "Solo build — product, backend, frontend, AI pipeline",
+      timeline: "Proof-of-work project",
+      problem: [
+        {
+          label: "chasing money is uncomfortable",
+          detail:
+            "freelancers avoid the follow-up email longer than they should, and invoices quietly go from due to forgotten.",
+        },
+        {
+          label: "manual chasing doesn't scale",
+          detail:
+            "past a handful of clients, remembering who's overdue — and how firmly to word the next email — turns into a spreadsheet nobody maintains.",
+        },
+        {
+          label: "full automation feels risky",
+          detail:
+            "nobody wants a bot emailing their clients unsupervised. the trust gap is real, and it's the reason most people give up on automating this.",
+        },
+      ],
+      approach: [
+        {
+          title: "human approves, AI drafts",
+          detail:
+            "every follow-up is generated first, reviewed second. nothing reaches a client's inbox without an explicit click.",
+        },
+        {
+          title: "a state machine, not a prompt",
+          detail:
+            "the draft pipeline runs on LangGraph — structured nodes for drafting, validating, and retrying — instead of one long prompt hoping for the best.",
+        },
+        {
+          title: "tone escalates on a schedule",
+          detail:
+            "polite → firm → final notice, gated by a strict tier-increase guard so the same tone never fires twice in a row.",
+        },
+        {
+          title: "business rules stay pure functions",
+          detail:
+            "escalation logic, invoice numbering, and validation are side-effect-free and tested with property-based tests (fast-check) — thousands of random inputs, not a handful of examples.",
+        },
+        {
+          title: "RLS as the actual security boundary",
+          detail:
+            "every table enforces Row Level Security in Postgres. a bug in a route handler still can't leak another user's invoices.",
+        },
+        {
+          title: "PDFs with no browser in the loop",
+          detail:
+            "invoices render in-memory with pdfkit — no headless Chrome, no filesystem writes, no cold-start tax.",
+        },
+      ],
+      stats: [
+        { value: "380+", label: "automated tests" },
+        { value: "3", label: "AI tone tiers" },
+        { value: "0", label: "emails sent without approval" },
+        { value: "100%", label: "RLS-covered tables" },
+      ],
+      stack: [
+        { layer: "frontend", tech: "Next.js 14, React 18, TypeScript, Tailwind, shadcn/ui" },
+        { layer: "backend", tech: "Express.js (TypeScript, ESM)" },
+        { layer: "database", tech: "Supabase — Postgres, Auth, Storage, RLS" },
+        { layer: "ai", tech: "Google Gemini via LangGraph state machine" },
+        { layer: "email", tech: "Resend (transactional delivery)" },
+        { layer: "pdf", tech: "pdfkit — in-memory generation" },
+        { layer: "testing", tech: "Vitest + fast-check (property-based), 380+ tests" },
+      ],
+      features: [
+        {
+          title: "invoices",
+          items: [
+            "auto-numbered invoices with a professional PDF attachment",
+            "status filters — draft / sent / overdue / paid — plus search",
+            "calendar view of due dates, colour-coded by status",
+            "full per-invoice activity timeline",
+          ],
+        },
+        {
+          title: "AI follow-ups",
+          items: [
+            "daily cron detects overdue invoices automatically",
+            "3-tier tone escalation with configurable cadence",
+            "editable preview before every send, or regenerate with a different tone",
+            "hard stop after 3 consecutive AI failures — no silent retries forever",
+          ],
+        },
+        {
+          title: "clients & data",
+          items: [
+            "per-client stats: outstanding, overdue, last activity",
+            "bulk client import from CSV, with validation and dedup",
+            "CSV export for invoices and clients",
+          ],
+        },
+        {
+          title: "dashboard & polish",
+          items: [
+            "outstanding total, overdue count, average days to pay",
+            "\"needs attention\" panel surfaces what to act on first",
+            "dark / light / system theme, skeleton loaders, confetti on paid",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          question: "why LangGraph instead of one Gemini call?",
+          answer:
+            "a single generateContent() call works until it doesn't. the graph gives structured retries, failure counts, and a tier guard as named nodes — each debuggable on its own.",
+        },
+        {
+          question: "why pure validators instead of Zod for business rules?",
+          answer:
+            "Zod is great at parsing shapes. \"escalation tier must strictly increase\" isn't a shape problem, it's a logic problem — a plain function is easier to test and reason about.",
+        },
+        {
+          question: "why pdfkit instead of a headless browser?",
+          answer:
+            "pdfkit renders a clean invoice from pure data in ~50ms. no Chrome, no Docker, no cold starts — a fair trade for a single-page layout.",
+        },
+        {
+          question: "why RLS instead of app-level auth checks?",
+          answer:
+            "defense in depth. even a buggy route handler can't leak another tenant's rows, because Postgres enforces the boundary, not application code.",
+        },
+      ],
+      images: [
+        { caption: "dashboard — overdue, outstanding, and what needs attention" },
+        { caption: "invoice detail — timeline, status, and the PDF" },
+        { caption: "follow-up preview — AI draft, edit, approve" },
+        { caption: "calendar view — due dates at a glance" },
+      ],
+      demoUrl: "https://pay-nudge-frontend.vercel.app",
+      apiUrl: "https://paynudge-api.onrender.com",
+    },
+  },
+  {
+    name: "Paperkit",
+    slug: "paperkit",
+    description:
+      "34 PDF tools that run entirely in your browser. No uploads, no watermarks, no sign-up — merge, compress, OCR, redact, encrypt, and even chat with a PDF, all processed client-side with WebAssembly.",
+    image: "", // drop a hero screenshot in later
+    placeholderText: "Client-Side PDF Toolkit",
+    colorTheme: "blue",
+    isCompleted: true,
+    gitHub: "https://github.com/KuntalRathod/paperkit",
+    liveLink: "https://paperkit-cyan.vercel.app",
+    technologies: [
+      { name: "Next.js", icon: <Icon icon="logos:nextjs-icon" className="size-5" /> },
+      { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
+      { name: "Tailwind CSS", icon: <Icon icon="logos:tailwindcss-icon" className="size-5" /> },
+      { name: "WebAssembly", icon: <Icon icon="logos:webassembly" className="size-5" /> },
+      { name: "Gemini", icon: <Icon icon="logos:google-icon" className="size-5" /> },
+    ],
+    caseStudy: {
+      tagline: "Your PDF never leaves the tab it's opened in.",
+      role: "Solo build — product, architecture, 34 tools",
+      timeline: "Proof-of-work project",
+      problem: [
+        {
+          label: "\"free\" PDF tools aren't free",
+          detail:
+            "most sites trade the missing price tag for your document — it gets uploaded to a server you can't see, just to merge two pages.",
+        },
+        {
+          label: "sensitive files, public servers",
+          detail:
+            "a contract, an ID, a bank statement — the moment it touches someone else's backend, you're trusting infrastructure you have no visibility into.",
+        },
+        {
+          label: "watermarks and sign-up walls",
+          detail:
+            "the tools that don't upload your file often gate the output behind an account, a subscription, or a stamped-on logo.",
+        },
+      ],
+      approach: [
+        {
+          title: "no server in the data path, by architecture",
+          detail:
+            "every tool — merge, compress, OCR, encrypt — runs client-side via WebAssembly and browser APIs. there's no upload step because there's no endpoint to upload to.",
+        },
+        {
+          title: "one hook powers all 34 tools",
+          detail:
+            "usePdfTool() owns file state, the idle → processing → done → error lifecycle, and progress. a new tool is \"render the shell, wire one processing function\" — not a rewrite.",
+        },
+        {
+          title: "processing logic knows nothing about React",
+          detail:
+            "lib/pdf, lib/convert, and lib/ai are pure File[] → Blob functions with zero UI dependency, so they're trivially testable and reusable outside the hook.",
+        },
+        {
+          title: "a single tool registry drives everything",
+          detail:
+            "config/tools.ts lists slug, name, description, icon, and category once — the homepage grid, search, and sitemap all read from that one file.",
+        },
+        {
+          title: "AI is the one deliberate exception",
+          detail:
+            "Chat, Summarize, and Compare send extracted text — never the source file — to Gemini through a serverless proxy that keeps the API key off the client.",
+        },
+        {
+          title: "installable, works offline",
+          detail:
+            "ships as a PWA. install once, and every tool except the AI ones keeps working with no connection at all.",
+        },
+      ],
+      stats: [
+        { value: "34", label: "PDF tools" },
+        { value: "6", label: "tool categories" },
+        { value: "0", label: "files uploaded to a server" },
+        { value: "1", label: "hook powering every tool" },
+      ],
+      stack: [
+        { layer: "frontend", tech: "Next.js 15 (App Router), TypeScript, Tailwind CSS v4" },
+        { layer: "animation", tech: "Framer Motion" },
+        { layer: "pdf core", tech: "pdf-lib (create/modify) + pdfjs-dist (render/parse)" },
+        { layer: "ocr", tech: "Tesseract.js — in-browser, WebAssembly" },
+        { layer: "office formats", tech: "Mammoth, docx, SheetJS (xlsx)" },
+        { layer: "generation", tech: "jsPDF + html2canvas" },
+        { layer: "ai", tech: "Google Gemini via a serverless proxy route" },
+        { layer: "deployment", tech: "Vercel — static-first, edge-served" },
+      ],
+      features: [
+        {
+          title: "organize",
+          items: [
+            "merge, split, and compress PDFs",
+            "rotate pages, reorganize page order",
+            "crop & resize",
+          ],
+        },
+        {
+          title: "convert",
+          items: [
+            "PDF ⇆ JPG, images → PDF",
+            "Word ⇆ PDF, Excel → PDF",
+            "HTML → PDF, Markdown → PDF",
+            "PDF → EPUB, PDF → Audio",
+          ],
+        },
+        {
+          title: "edit & security",
+          items: [
+            "edit text, watermark, page numbers, headers & footers",
+            "redact, extract text, OCR, repair, flatten",
+            "encrypt with AES, remove password",
+            "privacy scanner for hidden metadata, document fingerprinting",
+          ],
+        },
+        {
+          title: "ai & business",
+          items: [
+            "chat with a PDF, summarize, compare two PDFs",
+            "GST invoice generator",
+            "point-of-sale billing",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          question: "why client-side over a backend that just deletes files after?",
+          answer:
+            "\"we delete it after\" is a policy, not a guarantee — it still requires trusting a server you can't inspect. running entirely in the browser removes the trust requirement instead of asking for it.",
+        },
+        {
+          question: "why one usePdfTool hook instead of per-tool state?",
+          answer:
+            "34 tools sharing the same upload → process → download shape means the lifecycle only needs to be built, and debugged, once.",
+        },
+        {
+          question: "why send extracted text to Gemini instead of the PDF itself?",
+          answer:
+            "the AI features are genuinely useful, but they don't need the source file — only its text. sending the minimum necessary data keeps the \"never leaves your device\" promise honest for the other 31 tools.",
+        },
+        {
+          question: "why pdf-lib and pdfjs-dist instead of a single library?",
+          answer:
+            "pdf-lib is built for creating and modifying documents; pdfjs-dist is built for rendering and parsing them. using one for each job beats forcing one library to do both awkwardly.",
+        },
+      ],
+      images: [
+        { caption: "homepage — tool grid, search, and categories" },
+        { caption: "merge tool — dropzone, reorder, process" },
+        { caption: "OCR tool — running fully in-browser" },
+        { caption: "chat with pdf — ai proxy in action" },
+      ],
+      demoUrl: "https://paperkit-cyan.vercel.app",
+    },
+  },
+];

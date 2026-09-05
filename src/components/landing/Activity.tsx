@@ -1,0 +1,78 @@
+"use client";
+
+import dynamic from "next/dynamic";
+
+import { githubConfig } from "@/config/Github";
+import { Annotation, Paper, SectionHeading, Stamp } from "@/components/paper";
+
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((m) => ({ default: m.GitHubCalendar })),
+  {
+    ssr: false,
+    loading: () => (
+      <p className="py-10 text-center font-mono text-[0.72rem] text-ink-faint">
+        {githubConfig.loadingState.title}
+      </p>
+    ),
+  },
+);
+
+/** paper-friendly greens, darkest = busiest */
+const PAPER_SCALE = ["#e3dac4", "#c9d6ae", "#a2bd86", "#6d9560", "#3f6b3c"];
+
+export default function Activity() {
+  return (
+    <section
+      aria-labelledby="activity-title"
+      className="relative mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 md:py-20"
+    >
+      <SectionHeading
+        index="04"
+        kicker="activity log"
+        title={<span id="activity-title">github / {githubConfig.username}</span>}
+        note="proof that the keyboard wasn't decorative."
+      />
+
+      <div className="rise">
+        <Paper tilt={0.5} className="tractor-feed relative px-6 py-7 sm:px-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-ink/30 pb-3">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-ink">
+              {githubConfig.subtitle}
+            </span>
+            <a
+              href={`https://github.com/${githubConfig.username}`}
+              target="_blank"
+              rel="noreferrer"
+              className="marker-link font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-soft"
+            >
+              view on github ↗
+            </a>
+          </div>
+
+          <div className="printout mt-6 overflow-x-auto pb-2 text-ink-soft">
+            <div className="min-w-[720px]">
+              <GitHubCalendar
+                username={githubConfig.username}
+                colorScheme="light"
+                theme={{ light: PAPER_SCALE, dark: PAPER_SCALE }}
+                fontSize={githubConfig.fontSize}
+                blockSize={githubConfig.blockSize}
+                blockMargin={githubConfig.blockMargin}
+                blockRadius={0}
+                labels={{ totalCount: githubConfig.totalCountLabel }}
+                errorMessage={githubConfig.errorState.title}
+              />
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
+            <Annotation className="text-blue">
+              green squares are not the job. shipping is.
+            </Annotation>
+            <Stamp tone="ink">printed on demand</Stamp>
+          </div>
+        </Paper>
+      </div>
+    </section>
+  );
+}
