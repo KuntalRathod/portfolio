@@ -94,7 +94,7 @@ export default function Navbar() {
                 onClick={(e) => handleNavClick(e, href)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "marker-link font-mono text-[0.9rem] capitalize sm:text-base",
+                  "marker-link font-mono text-[0.78rem] capitalize sm:text-[0.85rem]",
                   isActive ? "font-bold text-red" : "text-ink-soft hover:text-ink",
                 )}
               >
