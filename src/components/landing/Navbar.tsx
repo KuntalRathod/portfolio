@@ -5,7 +5,7 @@ import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
 import ViewCounter from "@/components/common/ViewCounter";
-import { Circled } from "@/components/paper";
+import { Circled, Divider } from "@/components/paper";
 
 const navLinks = [
   { href: "/#about", label: "home" },
@@ -68,7 +68,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur-[2px]"
+      className="sticky top-0 z-50 bg-paper/95 backdrop-blur-[2px]"
     >
       <a
         href="#content"
@@ -113,6 +113,8 @@ export default function Navbar() {
           <ViewCounter />
         </div>
       </nav>
+
+      <Divider />
     </header>
   );
 }
