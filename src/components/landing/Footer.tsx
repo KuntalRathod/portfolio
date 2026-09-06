@@ -38,7 +38,7 @@ export default function Footer() {
                   <li key={label}>
                     <Link
                       href={href}
-                      className="marker-link font-mono text-[0.74rem] lowercase text-ink-soft hover:text-ink"
+                      className="marker-link font-mono text-[0.74rem] capitalize text-ink-soft hover:text-ink"
                     >
                       {label}
                     </Link>

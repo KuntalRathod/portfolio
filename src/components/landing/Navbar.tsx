@@ -1,11 +1,11 @@
 "use client";
 
-import { Link } from "next-view-transitions";
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
+import StrobiAvatar from "@/components/common/StrobiAvatar";
 import ViewCounter from "@/components/common/ViewCounter";
-import { Circled, Stamp, Tape } from "@/components/paper";
+import { Circled } from "@/components/paper";
 
 const navLinks = [
   { href: "/#about", label: "home" },
@@ -70,10 +70,6 @@ export default function Navbar() {
       ref={headerRef}
       className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur-[2px]"
     >
-      {/* taped to the top of the page, like everything else on it */}
-      <Tape className="left-6 -top-1.5 hidden sm:block" rotate={-6} />
-      <Tape className="right-8 -top-1.5 hidden sm:block" rotate={5} />
-
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:border focus:border-ink focus:bg-paper-card focus:px-2 focus:py-1 focus:font-mono focus:text-xs"
@@ -83,12 +79,10 @@ export default function Navbar() {
 
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2.5 sm:px-8"
+        className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 sm:px-8 sm:py-2.5"
       >
-        <div className="flex items-baseline gap-2">
-          <Link href="/" className="font-mono text-[0.8rem] font-bold tracking-tight text-ink">
-            kuntalrathod.dev
-          </Link>
+        <div className="flex items-center gap-2">
+          <StrobiAvatar />
         </div>
 
         <ul className="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-1 sm:order-none sm:w-auto sm:gap-x-7">
@@ -100,7 +94,7 @@ export default function Navbar() {
                 onClick={(e) => handleNavClick(e, href)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "marker-link font-mono text-[0.75rem] lowercase",
+                  "marker-link font-mono text-[0.9rem] capitalize sm:text-base",
                   isActive ? "font-bold text-red" : "text-ink-soft hover:text-ink",
                 )}
               >
@@ -116,9 +110,6 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Stamp tone="green" dot pulse className="hidden scale-90 md:inline-flex">
-            online
-          </Stamp>
           <ViewCounter />
         </div>
       </nav>
