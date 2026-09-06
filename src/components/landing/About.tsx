@@ -1,4 +1,5 @@
 import { Annotation, Paper, Stamp, Tape } from "@/components/paper";
+import MusicSticker from "@/components/common/MusicSticker";
 
 const BRANCHES = ["web apps", "ai", "backend systems", "architecture", "humans"];
 
@@ -83,7 +84,7 @@ export default function About() {
         </div>
 
         {/* margin column: an index card */}
-        <aside className="rise lg:col-span-4 lg:pt-16">
+        <aside className="rise relative lg:col-span-4 lg:pt-16">
           <Paper tilt={1.4} className="grid-paper p-5" torn>
             <span className="label text-red">{"// note"}</span>
             <p className="mt-3 font-mono text-[0.78rem] leading-relaxed text-ink-soft">
@@ -96,6 +97,9 @@ export default function About() {
               this is the part nobody screenshots.
             </p>
           </Paper>
+
+          {/* a small hidden easter egg, well below the fold */}
+          <MusicSticker className="mt-10" />
         </aside>
       </div>
     </section>
