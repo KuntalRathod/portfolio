@@ -1,5 +1,6 @@
 "use client";
 
+import "react-activity-calendar/tooltips.css";
 import dynamic from "next/dynamic";
 
 import { githubConfig } from "@/config/Github";
@@ -61,6 +62,18 @@ export default function Activity() {
                 blockRadius={0}
                 labels={{ totalCount: githubConfig.totalCountLabel }}
                 errorMessage={githubConfig.errorState.title}
+                tooltips={{
+                  activity: {
+                    text: (activity) => {
+                      const date = new Date(activity.date).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      });
+                      return `${activity.count} contribution${activity.count === 1 ? "" : "s"} on ${date}`;
+                    },
+                  },
+                }}
               />
             </div>
           </div>
