@@ -1,7 +1,8 @@
 "use client";
 
 import { Link } from "next-view-transitions";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import ViewCounter from "@/components/common/ViewCounter";
 import { Circled, Stamp, Tape } from "@/components/paper";
@@ -16,6 +17,8 @@ const navLinks = [
 
 export default function Navbar() {
   const [active, setActive] = useState("");
+  const headerRef = useRef<HTMLElement>(null);
+  const lenis = useLenis();
 
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.split("#")[1]);
@@ -32,8 +35,41 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /**
+   * Anchor links normally trigger the browser's native, instant hash-jump.
+   * On mobile that abrupt jump is what makes the sticky header glitch —
+   * it snaps up, then down, and occasionally re-sticks in the wrong spot.
+   * Driving the scroll through Lenis instead keeps it smooth and animated,
+   * which avoids the sticky-repaint bug entirely. We offset by the header's
+   * own height so sections don't land tucked underneath it.
+   */
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    const id = href.split("#")[1];
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    e.preventDefault();
+    const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
+    const offset = -(headerHeight + 16);
+
+    if (lenis) {
+      lenis.scrollTo(target, { offset, duration: 1.1 });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    history.pushState(null, "", href);
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur-[2px]">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur-[2px]"
+    >
       {/* taped to the top of the page, like everything else on it */}
       <Tape className="left-6 -top-1.5 hidden sm:block" rotate={-6} />
       <Tape className="right-8 -top-1.5 hidden sm:block" rotate={5} />
@@ -53,9 +89,6 @@ export default function Navbar() {
           <Link href="/" className="font-mono text-[0.8rem] font-bold tracking-tight text-ink">
             kuntalrathod.dev
           </Link>
-          <span className="hidden font-mono text-[0.7rem] text-ink-faint sm:inline">
-            / index.html
-          </span>
         </div>
 
         <ul className="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-1 sm:order-none sm:w-auto sm:gap-x-7">
@@ -64,6 +97,7 @@ export default function Navbar() {
             const link = (
               <a
                 href={href}
+                onClick={(e) => handleNavClick(e, href)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "marker-link font-mono text-[0.75rem] lowercase",
