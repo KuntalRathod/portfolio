@@ -1,7 +1,12 @@
 import { Link } from "next-view-transitions";
+import { Icon } from "@iconify/react";
 
 import SocialLinks from "@/components/common/SocialLinks";
-import { PulseDot } from "@/components/paper";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const NAV = [
   { label: "home", href: "/#about" },
@@ -9,6 +14,11 @@ const NAV = [
   { label: "projects", href: "/#projects" },
   { label: "stack", href: "/#stack" },
   { label: "contact", href: "/#contact" },
+];
+
+const BUILT_WITH = [
+  { name: "Next.js", icon: "logos:nextjs-icon" },
+  { name: "Tailwind CSS", icon: "logos:tailwindcss-icon" },
 ];
 
 export default function Footer() {
@@ -28,6 +38,26 @@ export default function Footer() {
             <p className="hand mt-4 text-ink-faint">
               thanks for scrolling this far.
             </p>
+
+            <div className="mt-4 flex items-center gap-2">
+              <span className="label">built with</span>
+              <div className="flex items-center gap-1.5">
+                {BUILT_WITH.map(({ name, icon }) => (
+                  <Tooltip key={name}>
+                    <TooltipTrigger asChild>
+                      <span
+                        tabIndex={0}
+                        className="flex size-7 cursor-default items-center justify-center rounded-md text-ink-faint transition hover:text-ink hover:bg-ink/[0.06]"
+                      >
+                        <Icon icon={icon} className="size-4" />
+                        <span className="sr-only">{name}</span>
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent>{name}</TooltipContent>
+                  </Tooltip>
+                ))}
+              </div>
+            </div>
           </div>
 
           <nav aria-label="Footer" className="flex gap-10">
@@ -53,30 +83,6 @@ export default function Footer() {
             </div>
           </nav>
         </div>
-
-        <div aria-hidden className="rule-hand my-7" />
-
-        <dl className="flex flex-wrap gap-x-8 gap-y-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink-faint">
-          <div className="flex items-center gap-2">
-            <dt>status:</dt>
-            <dd className="inline-flex items-center gap-1.5 text-green">
-              <PulseDot />
-              online
-            </dd>
-          </div>
-          <div className="flex gap-2">
-            <dt>location:</dt>
-            <dd>internet</dd>
-          </div>
-          <div className="flex gap-2">
-            <dt>version:</dt>
-            <dd>2026.08</dd>
-          </div>
-          <div className="flex gap-2">
-            <dt>built with:</dt>
-            <dd>next.js + tailwind</dd>
-          </div>
-        </dl>
       </div>
     </footer>
   );
