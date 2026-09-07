@@ -18,7 +18,14 @@ const NAV = [
 
 const BUILT_WITH = [
   { name: "Next.js", icon: "logos:nextjs-icon" },
+  { name: "React", icon: "logos:react" },
+  { name: "TypeScript", icon: "logos:typescript-icon" },
   { name: "Tailwind CSS", icon: "logos:tailwindcss-icon" },
+  { name: "shadcn/ui", icon: "simple-icons:shadcnui" },
+  { name: "Radix UI", icon: "simple-icons:radixui" },
+  { name: "Motion", icon: "devicon:motion" },
+  { name: "Upstash Redis", icon: "logos:upstash-icon" },
+  { name: "Google Gemini", icon: "logos:google-gemini-icon" },
 ];
 
 export default function Footer() {
