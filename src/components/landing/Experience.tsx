@@ -79,7 +79,7 @@ export function ExperienceEntry({ exp, index }: { exp: Experience; index: number
 
         {exp.isCurrent && (
           <span className="ml-auto hidden sm:block">
-            <Stamp tone="green" dot>
+            <Stamp tone="green" dot pulse>
               current
             </Stamp>
           </span>
