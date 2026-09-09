@@ -24,12 +24,16 @@ export default function Hero() {
               Kuntal Rathod
             </h1>
             <span className="label">curious about most of the stack</span>
-            <span className="label text-blue">{yearsOfExperience}+ yrs experience</span>
           </div>
 
-          <p className="mt-1.5 font-mono text-[0.78rem] lowercase text-ink-soft">
-            full-stack developer / web · backend · system design
-          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <p className="font-mono text-[0.78rem] lowercase text-ink-soft">
+              full-stack developer / web · backend · system design
+            </p>
+            <Stamp tone="blue" className="rotate-0">
+              {yearsOfExperience}+ yrs experience
+            </Stamp>
+          </div>
 
           <div aria-hidden className="rule-hand mt-5 w-full max-w-lg" />
 
