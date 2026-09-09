@@ -55,3 +55,41 @@ export const experiences: Experience[] = [
     website: "https://thinkerskytech.com",
   },
 ];
+
+/**
+ * Total professional experience, computed from the earliest job's start
+ * date to now — so the number on the site never goes stale as time passes.
+ *
+ * Formatted the way Indian tech resumes / LinkedIn tenure badges do it:
+ * "years.months" (e.g. "1.8" = 1 year 8 months), not a true decimal
+ * fraction of a year. Any partial month is rounded up, matching LinkedIn's
+ * own tenure display convention.
+ */
+export function getYearsOfExperience(): string {
+  const earliestStart = experiences.reduce((earliest, exp) => {
+    const start = new Date(exp.startDate);
+    return start < earliest ? start : earliest;
+  }, new Date(experiences[0].startDate));
+
+  const now = new Date();
+
+  let totalMonths =
+    (now.getFullYear() - earliestStart.getFullYear()) * 12 +
+    (now.getMonth() - earliestStart.getMonth());
+
+  if (now.getDate() < earliestStart.getDate()) {
+    totalMonths -= 1;
+  }
+
+  // round any remaining partial month up, same as LinkedIn's tenure display
+  const monthsAnniversary = new Date(earliestStart);
+  monthsAnniversary.setMonth(monthsAnniversary.getMonth() + totalMonths);
+  if (now.getTime() > monthsAnniversary.getTime()) {
+    totalMonths += 1;
+  }
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  return `${years}.${months}`;
+}

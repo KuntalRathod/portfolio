@@ -2,12 +2,15 @@ import Image from "next/image";
 import { Link } from "next-view-transitions";
 
 import { HeroConfig } from "@/config/Hero";
+import { getYearsOfExperience } from "@/config/Experience";
 import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/paper";
 import SocialLinks from "@/components/common/SocialLinks";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
 
 export default function Hero() {
+  const yearsOfExperience = getYearsOfExperience();
+
   return (
     <section
       id="about"
@@ -21,6 +24,7 @@ export default function Hero() {
               Kuntal Rathod
             </h1>
             <span className="label">curious about most of the stack</span>
+            <span className="label text-blue">{yearsOfExperience}+ yrs experience</span>
           </div>
 
           <p className="mt-1.5 font-mono text-[0.78rem] lowercase text-ink-soft">
@@ -149,7 +153,7 @@ export default function Hero() {
       </div>
 
       {/* small stamp for mobile / tablet, where the desktop one is hidden */}
-      <div className="mt-10 flex items-center gap-3 lg:hidden">
+      <div className="mt-10 flex flex-wrap items-center gap-3 lg:hidden">
         <Stamp tone="green" dot pulse>
           available for work
         </Stamp>
