@@ -44,9 +44,14 @@ export default function ViewCounter() {
     setShowUnique(false);
   }, []);
 
+  // a bare "0" reads as "nobody's ever visited" — better to say nothing
+  // until there's an actual count worth showing.
+  const hasViews = views !== null && views > 0;
+  const hasUniqueVisitors = uniqueVisitors !== null && uniqueVisitors > 0;
+
   return (
     <AnimatePresence>
-      {views !== null && (
+      {hasViews && (
         <motion.span
           initial={{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -58,7 +63,7 @@ export default function ViewCounter() {
           <span className="relative flex h-4 w-4">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black/10 dark:bg-white/10" />
             <AnimatePresence mode="wait">
-              {showUnique ? (
+              {showUnique && hasUniqueVisitors ? (
                 <motion.span
                   key="users"
                   initial={{ y: 10, opacity: 0 }}
@@ -82,7 +87,7 @@ export default function ViewCounter() {
             </AnimatePresence>
           </span>
           <AnimatePresence mode="wait">
-            {showUnique && uniqueVisitors !== null ? (
+            {showUnique && hasUniqueVisitors ? (
               <motion.span
                 key="unique"
                 initial={{ y: 12, opacity: 0 }}
