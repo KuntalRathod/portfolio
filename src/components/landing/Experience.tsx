@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { type Experience, experiences } from "@/config/Experience";
+import { type Experience, education, experiences } from "@/config/Experience";
 import {
   Annotation,
   Divider,
@@ -159,6 +159,32 @@ export function ExperienceEntry({ exp, index }: { exp: Experience; index: number
   );
 }
 
+/** the one line below the job entries — background, not a headline */
+export function EducationNote() {
+  if (education.length === 0) return null;
+
+  return (
+    <ul className="flex flex-col gap-1.5">
+      {education.map((ed) => (
+        <li
+          key={ed.institution}
+          className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-[0.76rem] text-ink-faint"
+        >
+          <span aria-hidden className="text-ink-faint">
+            ⌗
+          </span>
+          <span className="text-ink-soft">{ed.degree}</span>
+          <span>—</span>
+          <span>{ed.institution}, {ed.location}</span>
+          <span>
+            ({ed.startYear}–{ed.endYear})
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Experience() {
   if (experiences.length === 0) return null;
 
@@ -186,7 +212,11 @@ export default function Experience() {
         ))}
       </div>
 
-      <div className="mt-12 flex items-center justify-between gap-4">
+      <div className="mt-10">
+        <EducationNote />
+      </div>
+
+      <div className="mt-8 flex items-center justify-between gap-4">
         <Divider className="max-w-[40%] flex-1" />
         <a
           href="/work-experience"

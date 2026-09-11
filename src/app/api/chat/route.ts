@@ -4,7 +4,7 @@ import { Redis } from "@upstash/redis";
 
 import { PERSONA, chatConfig } from "@/config/Chat";
 import { siteConfig } from "@/config/Meta";
-import { experiences } from "@/config/Experience";
+import { education, experiences } from "@/config/Experience";
 import { projects } from "@/config/Projects";
 import { skillCategories, skillsConfig } from "@/config/Skills";
 import { resumeConfig } from "@/config/Resume";
@@ -27,7 +27,10 @@ const FACTS = [
   `${siteConfig.author.name} — ${siteConfig.description}. Site: ${siteConfig.url}`,
   `Email ${siteConfig.author.email} · GitHub github.com/${siteConfig.author.github} · LinkedIn linkedin.com/in/${siteConfig.author.linkedin} · X @${siteConfig.author.twitter}`,
   `Résumé: ${resumeConfig.url}`,
-  `Education: B.Tech in Computer Science and Engineering (CSE), Darshan University, Rajkot — 2021 batch, graduated 2025.`,
+  ...education.map(
+    (ed) =>
+      `Education: ${ed.degree}, ${ed.institution}, ${ed.location} — ${ed.startYear}–${ed.endYear}.`,
+  ),
 
   `\n## Experience (most recent first)`,
   ...experiences.map((e) =>

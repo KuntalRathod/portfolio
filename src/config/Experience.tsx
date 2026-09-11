@@ -24,6 +24,25 @@ export interface Experience {
   tag?: string;
 }
 
+export interface EducationEntry {
+  degree: string;
+  institution: string;
+  location: string;
+  startYear: string;
+  endYear: string;
+}
+
+/** kept separate from work history — same "field notes" drawer, lighter ink */
+export const education: EducationEntry[] = [
+  {
+    degree: "B.Tech, Computer Science & Engineering",
+    institution: "Darshan University",
+    location: "Rajkot, Gujarat",
+    startYear: "2021",
+    endYear: "2025",
+  },
+];
+
 export const experiences: Experience[] = [
   {
     isCurrent: true,
