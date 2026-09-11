@@ -159,29 +159,33 @@ export function ExperienceEntry({ exp, index }: { exp: Experience; index: number
   );
 }
 
-/** the one line below the job entries — background, not a headline */
+/**
+ * A small torn index card, same drawer as the job entries but deliberately
+ * smaller and lighter — background, not competing with the work above it.
+ */
 export function EducationNote() {
   if (education.length === 0) return null;
 
   return (
-    <ul className="flex flex-col gap-1.5">
+    <div className="flex flex-wrap gap-6">
       {education.map((ed) => (
-        <li
-          key={ed.institution}
-          className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono text-[0.76rem] text-ink-faint"
-        >
-          <span aria-hidden className="text-ink-faint">
-            ⌗
-          </span>
-          <span className="text-ink-soft">{ed.degree}</span>
-          <span>—</span>
-          <span>{ed.institution}, {ed.location}</span>
-          <span>
-            ({ed.startYear}–{ed.endYear})
-          </span>
-        </li>
+        <div key={ed.institution} className="rise w-full max-w-xs">
+          <Paper tilt={-1.2} className="grid-paper p-4" torn>
+            <span className="label text-red">{"// education"}</span>
+            <h4 className="mt-2 font-mono text-[0.86rem] font-bold uppercase leading-snug tracking-[0.04em] text-ink">
+              {ed.degree}
+            </h4>
+            <p className="mt-1.5 font-serif text-[0.9rem] leading-relaxed text-ink-soft">
+              {ed.institution}, {ed.location}
+            </p>
+            <div aria-hidden className="rule-hand my-3" />
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
+              {ed.startYear} – {ed.endYear}
+            </p>
+          </Paper>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -212,11 +216,11 @@ export default function Experience() {
         ))}
       </div>
 
-      <div className="mt-10">
+      <div className="mt-14">
         <EducationNote />
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-10 flex items-center justify-between gap-4">
         <Divider className="max-w-[40%] flex-1" />
         <a
           href="/work-experience"
