@@ -37,7 +37,7 @@ export default function Footer() {
               © {year} Kuntal Rathod
             </p>
             <p className="mt-2 max-w-sm font-mono text-[0.72rem] leading-relaxed text-ink-soft">
-              {/* built by an engineer who still likes making things from scratch. */}
+              built by an engineer who still likes making things from scratch.
             </p>
             <p className="hand mt-4 text-ink-faint">
               thanks for scrolling this far.
