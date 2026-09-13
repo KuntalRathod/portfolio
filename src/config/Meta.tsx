@@ -72,6 +72,12 @@ export const pageMetaData: Record<string, PageMeta> = {
     keywords: ["resume", "cv", "full-stack developer"],
     twitterCard: "summary_large_image",
   },
+  // 404 Page
+  "/404": {
+    title: `Page Not Found - ${siteConfig.name}`,
+    description: "This page doesn't exist — it may have moved, or never existed at all.",
+    twitterCard: "summary_large_image",
+  },
 };
 
 // Helper function to get metadata for a specific page
