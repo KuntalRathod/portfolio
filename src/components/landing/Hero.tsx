@@ -4,6 +4,7 @@ import { Link } from "next-view-transitions";
 import { HeroConfig } from "@/config/Hero";
 import { getYearsOfExperience } from "@/config/Experience";
 import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/paper";
+import { HandwrittenText } from "@/components/paper/HandwrittenText";
 import SocialLinks from "@/components/common/SocialLinks";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
@@ -75,7 +76,7 @@ export default function Hero() {
               </span>
             ))}
             <Annotation arrow="left" className="text-[1.05rem] text-blue">
-              apps, models &amp; the systems behind them
+              <HandwrittenText text="apps, models & the systems behind them" delay={0.3} />
             </Annotation>
           </div>
 
