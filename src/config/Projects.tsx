@@ -232,7 +232,7 @@ export const projects: Projects[] = [
     slug: "paperkit",
     description:
       "34 PDF tools that run entirely in your browser. No uploads, no watermarks, no sign-up — merge, compress, OCR, redact, encrypt, and even chat with a PDF, all processed client-side with WebAssembly.",
-    image: "", // drop a hero screenshot in later
+    image: "/project-imgs/paperkit/01-hero-img.png",
     placeholderText: "Client-Side PDF Toolkit",
     colorTheme: "blue",
     isCompleted: true,
