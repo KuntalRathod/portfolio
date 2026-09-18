@@ -35,6 +35,7 @@ export const skillsConfig: SkillItem[] = [
     { name: "Node.js", category: "Backend", icon: <Icon icon="logos:nodejs-icon" className="size-5" /> },
     { name: "Express.js", category: "Backend", icon: <Icon icon="logos:express" className="size-5" /> },
     { name: "Prisma", category: "Backend", icon: <Icon icon="logos:prisma" className="size-5" /> },
+    { name: "Drizzle", category: "Backend", icon: <Icon icon="simple-icons:drizzle" className="size-5" /> },
     { name: "Sequelize", category: "Backend", icon: <Icon icon="simple-icons:sequelize" className="size-5" /> },
     { name: "PostgreSQL", category: "Data", icon: <Icon icon="logos:postgresql" className="size-5" /> },
     { name: "MongoDB", category: "Data", icon: <Icon icon="logos:mongodb-icon" className="size-5" /> },
