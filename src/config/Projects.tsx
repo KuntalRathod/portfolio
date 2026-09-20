@@ -381,4 +381,159 @@ export const projects: Projects[] = [
       demoUrl: "https://paperkit-cyan.vercel.app",
     },
   },
+  {
+    name: "FreshKart",
+    slug: "freshkart",
+    description:
+      "A full-stack grocery delivery platform built with the MERN stack. AI-generated product listings, Stripe checkout, a dual guest/authenticated cart that merges on login, and a full admin dashboard with analytics.",
+    image: "/project-imgs/freshkart/01-hero-img.png",
+    placeholderText: "Online Grocery Store",
+    colorTheme: "amber",
+    isCompleted: true,
+    gitHub: "https://github.com/KuntalRathod/FreshKart",
+    technologies: [
+      { name: "React", icon: <Icon icon="logos:react" className="size-5" /> },
+      { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
+      { name: "Express.js", icon: <Icon icon="logos:express" className="size-5" /> },
+      { name: "MongoDB", icon: <Icon icon="logos:mongodb-icon" className="size-5" /> },
+      { name: "Stripe", icon: <Icon icon="logos:stripe" className="size-5" /> },
+      { name: "Tailwind CSS", icon: <Icon icon="logos:tailwindcss-icon" className="size-5" /> },
+    ],
+    caseStudy: {
+      tagline: "Groceries in the cart, whether you're logged in or not.",
+      role: "Solo build — backend, frontend, payments, admin dashboard",
+      timeline: "Proof-of-work project",
+      problem: [
+        {
+          label: "carts shouldn't require an account",
+          detail:
+            "forcing sign-up before someone can even build a cart is a conversion killer — the friction has to come after the value, not before it.",
+        },
+        {
+          label: "prices can't be trusted from the client",
+          detail:
+            "a checkout that recalculates totals from whatever the browser sends is one dev-tools edit away from a free order.",
+        },
+        {
+          label: "stock and payment state drift apart",
+          detail:
+            "card payments and cash-on-delivery follow different timelines — stock has to come off the shelf at the right moment for each, not the same moment for both.",
+        },
+      ],
+      approach: [
+        {
+          title: "guest cart that becomes a user cart",
+          detail:
+            "carts are cookie-based for guests and DB-based for logged-in users. on login or registration, the guest cart merges straight into the user's cart instead of getting dropped.",
+        },
+        {
+          title: "optimistic UI, debounced sync, rollback on failure",
+          detail:
+            "every cart mutation updates Zustand state immediately, then syncs to the server after a 500ms debounce. a failed sync rolls back to the pre-mutation snapshot instead of leaving the UI wrong.",
+        },
+        {
+          title: "totals are computed server-side, always",
+          detail:
+            "subtotal, 8% tax, and the delivery fee threshold are calculated from DB prices on every request — the client only ever displays numbers, never sets them.",
+        },
+        {
+          title: "stock deduction keyed to payment method",
+          detail:
+            "cash-on-delivery deducts stock at order creation; card payments wait for a verified Stripe webhook before touching inventory, so a card that never completes never reserves stock.",
+        },
+        {
+          title: "JWT in an httpOnly cookie",
+          detail:
+            "auth tokens aren't reachable from JS, closing off the usual XSS-token-theft path.",
+        },
+        {
+          title: "AI drafts the product copy, not the data",
+          detail:
+            "Gemini rewrites plain product names into Instacart-style titles and generates descriptions from the admin panel — a content assist, not something that touches pricing or stock logic.",
+        },
+      ],
+      stats: [
+        { value: "2", label: "cart modes — guest & authenticated" },
+        { value: "8%", label: "server-calculated tax rate" },
+        { value: "7", label: "order status stages tracked" },
+        { value: "9", label: "seeded product categories" },
+      ],
+      stack: [
+        { layer: "frontend", tech: "React 19, Vite, TypeScript, Tailwind CSS 4, Radix UI, shadcn/ui" },
+        { layer: "state", tech: "Zustand 5 (persisted cart) + TanStack React Query 5" },
+        { layer: "backend", tech: "Node.js, Express 5, TypeScript" },
+        { layer: "database", tech: "MongoDB + Mongoose 9" },
+        { layer: "auth", tech: "Passport.js JWT, httpOnly cookies, bcryptjs" },
+        { layer: "payments", tech: "Stripe Checkout Sessions + webhook verification" },
+        { layer: "media", tech: "Cloudinary + Multer (memory storage, stream upload)" },
+        { layer: "ai", tech: "Google Gemini via Vercel AI SDK" },
+        { layer: "validation", tech: "Zod 4 on every request boundary" },
+      ],
+      features: [
+        {
+          title: "shopping",
+          items: [
+            "browse by category, keyword search, filter by price/discount/stock",
+            "sort by price, date, or discount",
+            "product detail with image carousel, related products, and reviews",
+            "map-based address picker (Leaflet) at checkout",
+          ],
+        },
+        {
+          title: "checkout & orders",
+          items: [
+            "Stripe card checkout or cash on delivery",
+            "full order lifecycle: placed → confirmed → assigned → packed → out for delivery → delivered",
+            "status history with notes on every transition",
+            "one review per purchased item, enforced by a unique index",
+          ],
+        },
+        {
+          title: "admin dashboard",
+          items: [
+            "analytics — total sales, orders, users, products, out-of-stock count",
+            "product creation with multi-image upload to Cloudinary",
+            "AI-generated product titles and descriptions",
+            "paginated order management with status + note updates",
+          ],
+        },
+        {
+          title: "account",
+          items: [
+            "multiple saved addresses with a default flag",
+            "order history and reviewable items",
+            "dark/light theme toggle",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          question: "why a dual guest/authenticated cart instead of requiring login upfront?",
+          answer:
+            "most shoppers want to see a full cart before deciding to create an account. cookie-based guest carts remove that wall, and merging into the user cart on login means nothing gets lost.",
+        },
+        {
+          question: "why deduct stock at different points for card vs. COD?",
+          answer:
+            "COD is a firm commitment the moment the order is placed. card payments aren't final until Stripe confirms it, so stock only comes off the shelf once the webhook verifies the charge actually went through.",
+        },
+        {
+          question: "why recompute prices server-side instead of trusting the cart payload?",
+          answer:
+            "a checkout that trusts client-sent totals is trivially editable in dev tools. every total is derived from the DB's current prices at order time, no exceptions.",
+        },
+        {
+          question: "why Gemini for product copy instead of writing it by hand?",
+          answer:
+            "titles and descriptions follow a fairly mechanical format (brand, count, descriptors, size). generating a first draft and letting the admin edit is faster than writing dozens from scratch, without touching anything price- or stock-related.",
+        },
+      ],
+      images: [
+        { caption: "home — categories, deals, and featured products" },
+        { caption: "product listing — filters, sort, and search" },
+        { caption: "checkout — address picker and payment method" },
+        { caption: "admin dashboard — analytics and product management" },
+      ],
+    },
+  },
 ];
