@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
     startDate: "February 2025",
     endDate: "Present",
     technologies: [
-      { name: "React", href: "https://react.dev/", icon: <Icon icon="logos:react" className="size-5" /> },
+      { name: "React.js", href: "https://react.dev/", icon: <Icon icon="logos:react" className="size-5" /> },
       { name: "Node.js", href: "https://nodejs.org/", icon: <Icon icon="logos:nodejs-icon" className="size-5" /> },
       { name: "Express.js", href: "https://expressjs.com/", icon: <Icon icon="logos:express" className="size-5" /> },
       { name: "MongoDB", href: "https://www.mongodb.com/", icon: <Icon icon="logos:mongodb-icon" className="size-5" /> },

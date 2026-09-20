@@ -392,7 +392,7 @@ export const projects: Projects[] = [
     isCompleted: false,
     gitHub: "https://github.com/KuntalRathod/FreshKart",
     technologies: [
-      { name: "React", icon: <Icon icon="logos:react" className="size-5" /> },
+      { name: "React.js", icon: <Icon icon="logos:react" className="size-5" /> },
       { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
       { name: "Express.js", icon: <Icon icon="logos:express" className="size-5" /> },
       { name: "MongoDB", icon: <Icon icon="logos:mongodb-icon" className="size-5" /> },
