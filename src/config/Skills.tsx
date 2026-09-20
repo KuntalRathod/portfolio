@@ -26,6 +26,7 @@ export const skillCategories: SkillCategory[] = [
 export const skillsConfig: SkillItem[] = [
     { name: "JavaScript", category: "Languages", icon: <Icon icon="logos:javascript" className="size-5" /> },
     { name: "TypeScript", category: "Languages", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
+    { name: "Python", category: "Languages", icon: <Icon icon="logos:python" className="size-5" /> },
     { name: "HTML", category: "Frontend", icon: <Icon icon="logos:html-5" className="size-5" /> },
     { name: "CSS", category: "Frontend", icon: <Icon icon="logos:css-3" className="size-5" /> },
     { name: "React.js", category: "Frontend", icon: <Icon icon="logos:react" className="size-5" /> },
