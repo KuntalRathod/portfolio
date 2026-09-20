@@ -40,7 +40,6 @@ export const skillsConfig: SkillItem[] = [
     { name: "PostgreSQL", category: "Data", icon: <Icon icon="logos:postgresql" className="size-5" /> },
     { name: "MongoDB", category: "Data", icon: <Icon icon="logos:mongodb-icon" className="size-5" /> },
     { name: "MySQL", category: "Data", icon: <Icon icon="logos:mysql-icon" className="size-5" /> },
-    { name: "SQLite", category: "Data", icon: <Icon icon="logos:sqlite" className="size-5" /> },
     { name: "Redis", category: "Data", icon: <Icon icon="logos:redis" className="size-5" /> },
     { name: "Supabase", category: "Data", icon: <Icon icon="logos:supabase-icon" className="size-5" /> },
     { name: "Git", category: "Tools", icon: <Icon icon="logos:git-icon" className="size-5" /> },
