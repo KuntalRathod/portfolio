@@ -389,7 +389,7 @@ export const projects: Projects[] = [
     image: "/project-imgs/freshkart/01-hero-img.png",
     placeholderText: "Online Grocery Store",
     colorTheme: "amber",
-    isCompleted: true,
+    isCompleted: false,
     gitHub: "https://github.com/KuntalRathod/FreshKart",
     technologies: [
       { name: "React", icon: <Icon icon="logos:react" className="size-5" /> },
