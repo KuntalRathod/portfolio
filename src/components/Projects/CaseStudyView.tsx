@@ -39,7 +39,7 @@ export default function CaseStudyView({ project }: { project: Projects }) {
 
       <div className="flex flex-wrap items-center gap-3">
         {project.isCompleted ? (
-          <Stamp tone="green" dot>
+          <Stamp tone="green" dot pulse>
             shipped
           </Stamp>
         ) : (

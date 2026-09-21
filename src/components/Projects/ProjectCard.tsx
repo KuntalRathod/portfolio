@@ -41,7 +41,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             project / {num}
           </span>
           {project.isCompleted ? (
-            <Stamp tone="green" dot>
+            <Stamp tone="green" dot pulse>
               live
             </Stamp>
           ) : (
