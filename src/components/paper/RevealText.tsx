@@ -5,9 +5,10 @@ import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /**
- * Reveals text word by word, fading + sliding up as each one appears —
- * meant for short paragraphs / margin notes where a letter-by-letter
- * reveal (see HandwrittenText) would be too slow to read.
+ * Reveals text word by word, fading + sliding up as each one scrolls into
+ * view — meant for short paragraphs / margin notes where a letter-by-letter
+ * reveal (see HandwrittenText) would be too slow to read. Triggers once,
+ * the first time the text enters the viewport, not on mount.
  * Falls back to an instant, fully-visible render for reduced-motion users.
  */
 export function RevealText({
@@ -39,7 +40,8 @@ export function RevealText({
           key={i}
           aria-hidden
           initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={{
             duration: 0.32,
             delay: delay + i * stagger,
