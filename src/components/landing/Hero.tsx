@@ -5,6 +5,7 @@ import { HeroConfig } from "@/config/Hero";
 import { getYearsOfExperience } from "@/config/Experience";
 import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/paper";
 import { HandwrittenText } from "@/components/paper/HandwrittenText";
+import { RevealText } from "@/components/paper/RevealText";
 import SocialLinks from "@/components/common/SocialLinks";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
@@ -148,10 +149,11 @@ export default function Hero() {
           <div className="mt-10 flex items-start gap-2 pl-2 lg:mt-8 lg:justify-end lg:pr-6">
             <Arrow dir="up" className="mt-1 h-4 w-8 text-ink-faint" />
             <p className="hand max-w-[15rem] text-ink-soft">
-              currently building AI-driven web products end to end — frontend,
-              backend, and the{" "}
-              <Circled className="mx-1.5">architecture</Circled> that holds it
-              all together.
+              <RevealText text="currently building AI-driven web products end to end — frontend, backend, and the" />{" "}
+              <Circled className="mx-1.5">
+                <RevealText text="architecture" delay={0.9} />
+              </Circled>{" "}
+              <RevealText text="that holds it all together." delay={0.95} />
             </p>
           </div>
         </div>
