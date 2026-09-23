@@ -1,4 +1,5 @@
 import { Annotation, Paper, Stamp, Tape } from "@/components/paper";
+import { RevealText } from "@/components/paper/RevealText";
 import MusicSticker from "@/components/common/MusicSticker";
 
 const BRANCHES = ["web apps", "ai", "backend systems", "architecture", "humans"];
@@ -94,7 +95,7 @@ export default function About() {
             </p>
             <div aria-hidden className="rule-hand my-4" />
             <p className="hand text-ink">
-              this is the part nobody screenshots.
+              <RevealText text="this is the part nobody screenshots." />
             </p>
           </Paper>
 
