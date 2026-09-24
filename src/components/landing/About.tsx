@@ -75,7 +75,7 @@ export default function About() {
 
             <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
               <Annotation className="text-blue">
-                — architecture is just the part you can&apos;t refactor later
+                <RevealText text="— architecture is just the part you can't refactor later" />
               </Annotation>
               <Stamp tone="red" className="rotate-[3deg]">
                 read twice
