@@ -1,5 +1,6 @@
 import { quote } from "@/config/Quote";
 import { Annotation, Divider, Paper, Tape } from "@/components/paper";
+import { RevealText } from "@/components/paper/RevealText";
 import SocialLinks from "@/components/common/SocialLinks";
 
 export default function Contact() {
@@ -39,7 +40,7 @@ export default function Contact() {
                 send a message ↗
               </a>
               <Annotation className="text-blue">
-                I actually read these
+                <RevealText text="I actually read these" />
               </Annotation>
             </div>
 
