@@ -10,6 +10,7 @@ import {
   Stamp,
   Tape,
 } from "@/components/paper";
+import { RevealText } from "@/components/paper/RevealText";
 import { cn } from "@/lib/utils";
 
 /** each entry is a different scrap of paper, same drawer */
@@ -206,7 +207,7 @@ export default function Experience() {
           note="logos, dates and notes exactly as they happened."
         />
         <Annotation className="absolute -top-2 right-0 hidden rotate-[-4deg] text-blue lg:block">
-          oldest at the bottom ↓
+          <RevealText text="oldest at the bottom ↓" />
         </Annotation>
       </div>
 
