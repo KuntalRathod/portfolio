@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 
 import { githubConfig } from "@/config/Github";
 import { Annotation, Paper, SectionHeading, Stamp } from "@/components/paper";
+import { RevealText } from "@/components/paper/RevealText";
 
 const GitHubCalendar = dynamic(
   () => import("react-github-calendar").then((m) => ({ default: m.GitHubCalendar })),
@@ -80,7 +81,7 @@ export default function Activity() {
 
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
             <Annotation className="text-blue">
-              green squares are not the job. shipping is.
+              <RevealText text="green squares are not the job. shipping is." />
             </Annotation>
             <Stamp tone="ink">printed on demand</Stamp>
           </div>
