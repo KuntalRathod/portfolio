@@ -6,6 +6,7 @@ import { getYearsOfExperience } from "@/config/Experience";
 import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/paper";
 import { HandwrittenText } from "@/components/paper/HandwrittenText";
 import { RevealText } from "@/components/paper/RevealText";
+import { StampReveal } from "@/components/paper/StampReveal";
 import SocialLinks from "@/components/common/SocialLinks";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
@@ -32,9 +33,11 @@ export default function Hero() {
             <p className="font-mono text-[0.78rem] lowercase text-ink-soft">
               full-stack developer / web · backend · system design
             </p>
-            <Stamp tone="blue" className="rotate-0">
-              {yearsOfExperience}+ yrs experience
-            </Stamp>
+            <StampReveal>
+              <Stamp tone="blue" className="rotate-0">
+                {yearsOfExperience}+ yrs experience
+              </Stamp>
+            </StampReveal>
           </div>
 
           <div aria-hidden className="rule-hand mt-5 w-full max-w-lg" />
