@@ -2,6 +2,7 @@ import { Link } from "next-view-transitions";
 import { Icon } from "@iconify/react";
 
 import SocialLinks from "@/components/common/SocialLinks";
+import { RevealText } from "@/components/paper/RevealText";
 import {
   Tooltip,
   TooltipContent,
@@ -40,7 +41,7 @@ export default function Footer() {
               built by an engineer who still likes making things from scratch.
             </p>
             <p className="hand mt-4 text-ink-faint">
-              thanks for scrolling this far.
+              <RevealText text="thanks for scrolling this far." />
             </p>
 
             <div className="mt-4 flex items-center gap-2">
