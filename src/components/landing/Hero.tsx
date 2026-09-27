@@ -7,6 +7,7 @@ import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/
 import { HandwrittenText } from "@/components/paper/HandwrittenText";
 import { RevealText } from "@/components/paper/RevealText";
 import { StampReveal } from "@/components/paper/StampReveal";
+import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import SocialLinks from "@/components/common/SocialLinks";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
@@ -43,32 +44,7 @@ export default function Hero() {
           <div aria-hidden className="rule-hand mt-5 w-full max-w-lg" />
 
           {/* the big statement */}
-          <p className="mt-6 font-display text-[clamp(2.4rem,7.6vw,5.1rem)] uppercase leading-[0.88] tracking-[-0.03em] text-ink">
-            I build things
-            <br />
-            that talk to
-            <br />
-            the{" "}
-            <span className="relative inline-block text-red">
-              real world
-              <svg
-                aria-hidden
-                viewBox="0 0 300 12"
-                preserveAspectRatio="none"
-                className="absolute -bottom-1 left-0 h-2.5 w-full text-red"
-                fill="none"
-              >
-                <path
-                  d="M2 8c48-5 96 2 145-3 46-4 92 3 151-2"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  opacity="0.65"
-                />
-              </svg>
-            </span>
-            .
-          </p>
+          <HeroHeadline />
 
           <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
             {STACK.map((tag) => (
