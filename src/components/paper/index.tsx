@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { HandwrittenText } from "@/components/paper/HandwrittenText";
 
 /**
  * Physical primitives for the workbench.
@@ -289,12 +290,17 @@ export function Polaroid({
   tilt = -2,
   className,
   children,
+  signature = false,
+  signatureDelay = 0,
 }: {
   caption: string;
   sub?: string;
   tilt?: number;
   className?: string;
   children: React.ReactNode;
+  /** reveal the caption stroke-by-stroke, like it's being signed */
+  signature?: boolean;
+  signatureDelay?: number;
 }) {
   return (
     <figure
@@ -306,7 +312,13 @@ export function Polaroid({
     >
       <div className="relative overflow-hidden bg-paper-3">{children}</div>
       <figcaption className="mt-3 px-1">
-        <span className="hand block text-ink">{caption}</span>
+        <span className="hand block text-ink">
+          {signature ? (
+            <HandwrittenText text={caption} delay={signatureDelay} stagger={0.06} />
+          ) : (
+            caption
+          )}
+        </span>
         {sub && (
           <span className="label mt-0.5 block text-[0.6rem]">{sub}</span>
         )}

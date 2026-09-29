@@ -94,6 +94,8 @@ export default function Hero() {
               caption="Kuntal / 2026"
               sub="webapps, ai & the systems behind them"
               tilt={-2.2}
+              signature
+              signatureDelay={0.6}
             >
               <Image
                 src="/assets/portfolio-img.jpg"
