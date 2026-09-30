@@ -7,6 +7,7 @@ import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/
 import { HandwrittenText } from "@/components/paper/HandwrittenText";
 import { RevealText } from "@/components/paper/RevealText";
 import { StampReveal } from "@/components/paper/StampReveal";
+import { TickerNumber } from "@/components/paper/TickerNumber";
 import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import SocialLinks from "@/components/common/SocialLinks";
 
@@ -36,7 +37,7 @@ export default function Hero() {
             </p>
             <StampReveal>
               <Stamp tone="blue" className="rotate-0">
-                {yearsOfExperience}+ yrs experience
+                <TickerNumber value={yearsOfExperience} delay={0.35} />+ yrs experience
               </Stamp>
             </StampReveal>
           </div>
