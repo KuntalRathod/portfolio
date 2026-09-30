@@ -5,7 +5,8 @@ import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
 import ViewCounter from "@/components/common/ViewCounter";
-import { Circled, Divider } from "@/components/paper";
+import { Divider } from "@/components/paper";
+import { DrawnCircled } from "@/components/paper/DrawnCircled";
 
 const navLinks = [
   { href: "/#about", label: "home" },
@@ -103,7 +104,11 @@ export default function Navbar() {
             );
             return (
               <li key={href}>
-                {isActive ? <Circled className="text-red">{link}</Circled> : link}
+                {isActive ? (
+                  <DrawnCircled className="text-red">{link}</DrawnCircled>
+                ) : (
+                  link
+                )}
               </li>
             );
           })}

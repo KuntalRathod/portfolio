@@ -181,6 +181,10 @@ export function Arrow({
   );
 }
 
+/** the loop used by Circled — shared so DrawnCircled draws the exact same shape */
+export const CIRCLE_PATH =
+  "M100 4C40 4 6 16 6 30c0 15 40 26 96 26 52 0 92-11 92-26C194 15 156 5 104 4";
+
 /** hand-drawn ellipse, for circling a word */
 export function Circled({
   children,
@@ -200,7 +204,7 @@ export function Circled({
         fill="none"
       >
         <path
-          d="M100 4C40 4 6 16 6 30c0 15 40 26 96 26 52 0 92-11 92-26C194 15 156 5 104 4"
+          d={CIRCLE_PATH}
           stroke="currentColor"
           strokeWidth="1.6"
           strokeLinecap="round"
