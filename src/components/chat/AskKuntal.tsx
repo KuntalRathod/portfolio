@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { BotIcon } from "@/components/svgs/Bot";
 import SendIcon from "@/components/svgs/SendIcon";
 import { Label, Paper, Stamp, Tape } from "@/components/paper";
+import { PencilScribble } from "@/components/chat/PencilScribble";
 import { chatConfig } from "@/config/Chat";
 import { cn } from "@/lib/utils";
 
@@ -159,6 +160,11 @@ export default function AskKuntal() {
                   className="ml-auto w-fit max-w-[85%] border border-ink/40 bg-paper-manila px-2 py-1 text-right leading-relaxed text-ink"
                 >
                   {t.content}
+                </p>
+              ) : busy && i === turns.length - 1 && !t.content ? (
+                /* waiting on the first token: the pencil scribbles */
+                <p key={i} className="max-w-[92%] pl-0.5 pt-1">
+                  <PencilScribble />
                 </p>
               ) : (
                 <p
