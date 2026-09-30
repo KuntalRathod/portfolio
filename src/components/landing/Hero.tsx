@@ -9,6 +9,7 @@ import { RevealText } from "@/components/paper/RevealText";
 import { StampReveal } from "@/components/paper/StampReveal";
 import { TickerNumber } from "@/components/paper/TickerNumber";
 import { HeroHeadline } from "@/components/landing/HeroHeadline";
+import { InkTrail } from "@/components/landing/InkTrail";
 import SocialLinks from "@/components/common/SocialLinks";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
@@ -21,7 +22,8 @@ export default function Hero() {
       id="about"
       className="relative mx-auto w-full max-w-[1240px] px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-14"
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+      <InkTrail />
+      <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
         {/* ---------------------------------------------------------- left */}
         <div className="lg:col-span-7">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
