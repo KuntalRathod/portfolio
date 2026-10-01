@@ -28,6 +28,10 @@ export const chatConfig = {
   maxCharsPerMessage: 1200,
   /** requests per IP per minute */
   rateLimit: 12,
+  /** requests per IP per day — the per-minute limit alone still allows ~17k/day from one visitor */
+  rateLimitPerDay: 60,
+  /** requests across all visitors per day — hard ceiling on the day's API cost */
+  siteRateLimitPerDay: 500,
 };
 
 /**

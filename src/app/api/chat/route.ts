@@ -74,13 +74,41 @@ try {
   // no Upstash creds (local dev) — chat still works, just unmetered
 }
 
+if (!redis && process.env.NODE_ENV === "production") {
+  // not fatal — the chat still works — but this should never be silent in prod,
+  // since it means every rate limit below is a no-op and spend is uncapped.
+  console.warn(
+    "[chat] no Upstash Redis configured — rate limiting is disabled in production",
+  );
+}
+
+const dayKey = () => Math.floor(Date.now() / 86_400_000);
+
 async function overLimit(ip: string) {
   if (!redis || ip === "unknown") return false;
   try {
-    const key = `chat:rl:${ip}:${Math.floor(Date.now() / 60_000)}`;
-    const hits = await redis.incr(key);
-    if (hits === 1) await redis.expire(key, 90);
-    return hits > chatConfig.rateLimit;
+    const minuteKey = `chat:rl:${ip}:${Math.floor(Date.now() / 60_000)}`;
+    const dayIpKey = `chat:rl:day:${ip}:${dayKey()}`;
+    const daySiteKey = `chat:rl:day:site:${dayKey()}`;
+
+    const [minuteHits, dayIpHits, daySiteHits] = await Promise.all([
+      redis.incr(minuteKey),
+      redis.incr(dayIpKey),
+      redis.incr(daySiteKey),
+    ]);
+
+    // only set expiry on the first hit in each window, so repeat calls don't keep bumping it
+    await Promise.all([
+      minuteHits === 1 ? redis.expire(minuteKey, 90) : null,
+      dayIpHits === 1 ? redis.expire(dayIpKey, 90_000) : null,
+      daySiteHits === 1 ? redis.expire(daySiteKey, 90_000) : null,
+    ]);
+
+    return (
+      minuteHits > chatConfig.rateLimit ||
+      dayIpHits > chatConfig.rateLimitPerDay ||
+      daySiteHits > chatConfig.siteRateLimitPerDay
+    );
   } catch {
     return false; // Redis down shouldn't take the chat down with it
   }
