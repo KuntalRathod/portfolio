@@ -20,10 +20,20 @@ export default function Navbar() {
   const [active, setActive] = useState("");
   const headerRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
+  /**
+   * While a nav click is driving an in-flight smooth-scroll, the scroll
+   * listener below would otherwise light up every section it passes
+   * through on the way (work, projects, stack...) before landing on the
+   * clicked one — the red circle visibly hops across each link in turn.
+   * This flag mutes the listener until that scroll settles, so the
+   * circle jumps straight to the clicked link instead.
+   */
+  const navigatingRef = useRef(false);
 
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.split("#")[1]);
     const onScroll = () => {
+      if (navigatingRef.current) return;
       let current = "";
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -56,11 +66,26 @@ export default function Navbar() {
     const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
     const offset = -(headerHeight + 16);
 
+    // jump the circle straight to the clicked link, don't wait for scroll
+    navigatingRef.current = true;
+    setActive(id);
+
     if (lenis) {
-      lenis.scrollTo(target, { offset, duration: 1.1 });
+      lenis.scrollTo(target, {
+        offset,
+        duration: 1.1,
+        onComplete: () => {
+          navigatingRef.current = false;
+        },
+      });
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY + offset;
       window.scrollTo({ top, behavior: "smooth" });
+      // no onComplete without Lenis — release after the native smooth
+      // scroll has had time to finish, same duration as the Lenis case
+      window.setTimeout(() => {
+        navigatingRef.current = false;
+      }, 1100);
     }
 
     history.pushState(null, "", href);
