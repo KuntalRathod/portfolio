@@ -10,7 +10,7 @@ export const metadata = getMetadata("/work-experience");
 export default function WorkExperiencePage() {
   return (
     <div className="mx-auto w-full max-w-[900px] px-5 py-12 sm:px-8">
-      <BackButton />
+      <BackButton href="/#experience" />
 
       <SectionHeading
         index={String(experiences.length).padStart(2, "0")}

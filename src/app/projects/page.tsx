@@ -9,7 +9,7 @@ export const metadata = getMetadata("/projects");
 export default function ProjectsPage() {
   return (
     <div className="mx-auto w-full max-w-[900px] px-5 py-12 sm:px-8">
-      <BackButton />
+      <BackButton href="/#projects" />
 
       <SectionHeading
         index={`001 → ${String(projects.length).padStart(3, "0")}`}

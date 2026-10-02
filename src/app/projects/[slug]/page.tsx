@@ -42,7 +42,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
 
   return (
     <div className="mx-auto w-full max-w-[900px] px-5 py-12 sm:px-8">
-      <BackButton />
+      <BackButton href="/projects" />
       <CaseStudyView project={project} />
     </div>
   );
