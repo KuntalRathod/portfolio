@@ -17,13 +17,14 @@ const W = 64;
 const H = 20;
 
 /**
- * "Thinking" indicator for AskKuntal: a tiny pencil scribbles a squiggle
- * across the ruled paper, lifts, and starts again until the first words
- * of the reply arrive. The pencil tip rides the exact end of the drawn
- * stroke (sampled with getPointAtLength each frame).
+ * Generic "something is being drawn in" indicator: a tiny pencil scribbles
+ * a squiggle, lifts, and starts again until whatever's loading arrives.
+ * The pencil tip rides the exact end of the drawn stroke (sampled with
+ * getPointAtLength each frame). Originally built for AskKuntal's reply
+ * wait, reused anywhere else a loading state wants the same treatment.
  * Reduced-motion users get the finished squiggle, standing still.
  */
-export function PencilScribble() {
+export function PencilScribble({ label = "thinking…" }: { label?: string }) {
   const reduceMotion = useReducedMotion();
   const pathRef = useRef<SVGPathElement>(null);
 
@@ -57,7 +58,7 @@ export function PencilScribble() {
 
   return (
     <span className="relative inline-block align-middle" style={{ width: W, height: H }}>
-      <span className="sr-only">thinking…</span>
+      <span className="sr-only">{label}</span>
 
       <svg
         aria-hidden

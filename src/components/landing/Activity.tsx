@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 
 import { githubConfig } from "@/config/Github";
 import { Annotation, Paper, SectionHeading, Stamp } from "@/components/paper";
+import { PencilScribble } from "@/components/chat/PencilScribble";
 import { RevealText } from "@/components/paper/RevealText";
 
 const GitHubCalendar = dynamic(
@@ -12,9 +13,9 @@ const GitHubCalendar = dynamic(
   {
     ssr: false,
     loading: () => (
-      <p className="py-10 text-center font-mono text-[0.72rem] text-ink-faint">
-        {githubConfig.loadingState.title}
-      </p>
+      <div className="flex items-center justify-center gap-2 py-10">
+        <PencilScribble label={githubConfig.loadingState.title} />
+      </div>
     ),
   },
 );
