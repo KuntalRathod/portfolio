@@ -8,7 +8,6 @@ import {
   Newsreader,
 } from "next/font/google";
 
-import ScrollPencil from "@/components/common/ScrollPencil";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import { generateMetadata as getMetadata } from "@/config/Meta";
@@ -52,7 +51,6 @@ export default function RootLayout({
             <SmoothScroll>
               <div className="flex min-h-screen flex-col">
                 <ScrollToTop />
-                <ScrollPencil />
                 <Navbar />
                 <main id="content" className="flex-1">
                   {children}
