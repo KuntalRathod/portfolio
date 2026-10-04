@@ -218,10 +218,22 @@ export const projects: Projects[] = [
         },
       ],
       images: [
-        { caption: "dashboard — overdue, outstanding, and what needs attention" },
-        { caption: "invoice detail — timeline, status, and the PDF" },
-        { caption: "follow-up preview — AI draft, edit, approve" },
-        { caption: "calendar view — due dates at a glance" },
+        {
+          caption: "dashboard — overdue, outstanding, and what needs attention",
+          src: "/project-imgs/payNudge/dashboard.png",
+        },
+        {
+          caption: "invoice detail — timeline, status, and the PDF",
+          src: "/project-imgs/payNudge/invoice_detail.png",
+        },
+        {
+          caption: "follow-up preview — AI draft, edit, approve",
+          src: "/project-imgs/payNudge/follow-ups.png",
+        },
+        {
+          caption: "calendar view — due dates at a glance",
+          src: "/project-imgs/payNudge/calender-view.png",
+        },
       ],
       demoUrl: "https://pay-nudge-frontend.vercel.app",
       apiUrl: "https://paynudge-api.onrender.com",
