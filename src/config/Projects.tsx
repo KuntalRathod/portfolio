@@ -385,10 +385,22 @@ export const projects: Projects[] = [
         },
       ],
       images: [
-        { caption: "homepage — tool grid, search, and categories" },
-        { caption: "merge tool — dropzone, reorder, process" },
-        { caption: "OCR tool — running fully in-browser" },
-        { caption: "chat with pdf — ai proxy in action" },
+        {
+          caption: "homepage — tool grid, search, and categories",
+          src: "/project-imgs/paperkit/homepage.png",
+        },
+        {
+          caption: "merge tool — dropzone, reorder, process",
+          src: "/project-imgs/paperkit/merge_tool.png",
+        },
+        {
+          caption: "OCR tool — running fully in-browser",
+          src: "/project-imgs/paperkit/ocr.png",
+        },
+        {
+          caption: "chat with pdf — ai proxy in action",
+          src: "/project-imgs/paperkit/chat_with_pdf.png",
+        },
       ],
       demoUrl: "https://paperkit-cyan.vercel.app",
     },
