@@ -7,6 +7,7 @@ import { githubConfig } from "@/config/Github";
 import { Annotation, Paper, SectionHeading, Stamp } from "@/components/paper";
 import { PencilScribble } from "@/components/chat/PencilScribble";
 import { RevealText } from "@/components/paper/RevealText";
+import { StampReveal } from "@/components/paper/StampReveal";
 
 const GitHubCalendar = dynamic(
   () => import("react-github-calendar").then((m) => ({ default: m.GitHubCalendar })),
@@ -84,7 +85,9 @@ export default function Activity() {
             <Annotation className="text-blue">
               <RevealText text="green squares are not the job. shipping is." />
             </Annotation>
-            <Stamp tone="ink">printed on demand</Stamp>
+            <StampReveal>
+              <Stamp tone="ink">printed on demand</Stamp>
+            </StampReveal>
           </div>
         </Paper>
       </div>
