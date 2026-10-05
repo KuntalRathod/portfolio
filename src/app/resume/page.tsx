@@ -2,6 +2,7 @@ import BackButton from "@/components/common/BackButton";
 import { resumeConfig } from "@/config/Resume";
 import { generateMetadata as getMetadata } from "@/config/Meta";
 import { Divider, Paper, SectionHeading, Tape } from "@/components/paper";
+import { ResumeFrame } from "@/components/common/ResumeFrame";
 
 export const metadata = getMetadata("/resume");
 
@@ -22,11 +23,7 @@ export default function ResumePage() {
 
       <Paper tilt={-0.5} className="relative p-3 sm:p-4">
         <Tape className="left-1/2 -top-3 -translate-x-1/2" rotate={3} />
-        <iframe
-          src={resumeConfig.embedUrl}
-          title="Kuntal Rathod — résumé"
-          className="min-h-[80vh] w-full border border-ink/20 bg-paper-card"
-        />
+        <ResumeFrame src={resumeConfig.embedUrl} />
       </Paper>
 
       <p className="mt-6 font-mono text-[0.72rem] text-ink-faint">
