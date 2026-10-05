@@ -73,15 +73,27 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="mailto:kuntalrathod77@gmail.com"
-              className="border-2 border-ink bg-ink px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-paper shadow-[3px_3px_0_rgba(28,25,23,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="group relative overflow-hidden border-2 border-ink bg-ink px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-paper shadow-[3px_3px_0_rgba(28,25,23,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              say hello ↗
+              {/* ink sweep — a red fill wipes in from the left on hover, like a highlighter pass */}
+              <span
+                aria-hidden
+                className="absolute inset-0 origin-left scale-x-0 bg-red transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+              <span className="relative">say hello ↗</span>
             </Link>
             <Link
               href="/resume"
-              className="border-2 border-ink bg-paper-card px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_rgba(28,25,23,0.15)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="group relative overflow-hidden border-2 border-ink bg-paper-card px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_rgba(28,25,23,0.15)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              résumé
+              {/* ink sweep — the whole fill goes dark, same wipe, text flips to paper as it passes under */}
+              <span
+                aria-hidden
+                className="absolute inset-0 origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+              <span className="relative transition-colors duration-300 group-hover:text-paper">
+                résumé
+              </span>
             </Link>
           </div>
 

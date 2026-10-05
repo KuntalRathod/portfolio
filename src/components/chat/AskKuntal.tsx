@@ -201,9 +201,14 @@ export default function AskKuntal() {
               type="submit"
               disabled={busy || !draft.trim()}
               aria-label="send"
-              className="shrink-0 text-ink-faint hover:text-red disabled:opacity-30"
+              className="group relative shrink-0 overflow-hidden rounded-full p-1 text-ink-faint transition-colors hover:text-paper disabled:opacity-30 disabled:hover:text-ink-faint"
             >
-              <SendIcon className="size-4" />
+              {/* same ink-sweep wipe as the other send buttons, scaled down to a chip */}
+              <span
+                aria-hidden
+                className="absolute inset-0 scale-0 rounded-full bg-red transition-transform duration-200 ease-out group-hover:scale-100 group-disabled:!scale-0"
+              />
+              <SendIcon className="relative size-4" />
             </button>
           </form>
         </Paper>
