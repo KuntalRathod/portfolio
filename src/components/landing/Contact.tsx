@@ -62,7 +62,9 @@ export default function Contact() {
             <blockquote className="mt-4 font-cormorant text-[1.22rem] italic leading-[1.55] text-ink">
               “{quote.quote}”
             </blockquote>
-            <p className="mt-4 hand text-ink-soft">— {quote.author}</p>
+            <p className="mt-4 hand text-ink-soft">
+              <RevealText text={`— ${quote.author}`} />
+            </p>
           </Paper>
 
           <p className="mt-8 pl-2 font-mono text-[0.72rem] leading-relaxed text-ink-faint">
