@@ -1,5 +1,6 @@
 import { Annotation, Paper, Stamp, Tape } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
+import { StampReveal } from "@/components/paper/StampReveal";
 import MusicSticker from "@/components/common/MusicSticker";
 
 const BRANCHES = ["web apps", "ai", "backend systems", "architecture", "humans"];
@@ -77,9 +78,11 @@ export default function About() {
               <Annotation className="text-blue">
                 <RevealText text="— architecture is just the part you can't refactor later" />
               </Annotation>
-              <Stamp tone="red" className="rotate-[3deg]">
-                read twice
-              </Stamp>
+              <StampReveal>
+                <Stamp tone="red" className="rotate-[3deg]">
+                  read twice
+                </Stamp>
+              </StampReveal>
             </div>
           </Paper>
         </div>
