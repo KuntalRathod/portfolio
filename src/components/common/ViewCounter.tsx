@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { UsersIcon } from "lucide-react";
+import { PencilScribble } from "@/components/chat/PencilScribble";
 import {
   getUniqueVisitors,
   incrementViews,
@@ -31,13 +32,14 @@ export default function ViewCounter() {
     getUniqueVisitors().then(setUniqueVisitors);
   }, []);
 
+  const loading = uniqueVisitors === null;
   // a bare "0" reads as "nobody's ever visited" — better to say nothing
-  // until there's an actual count worth showing.
+  // once loading finishes, unless there's an actual count worth showing.
   const hasUniqueVisitors = uniqueVisitors !== null && uniqueVisitors > 0;
 
   return (
     <AnimatePresence>
-      {hasUniqueVisitors && (
+      {(loading || hasUniqueVisitors) && (
         <motion.span
           initial={{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -48,9 +50,18 @@ export default function ViewCounter() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black/10 dark:bg-white/10" />
             <UsersIcon className="relative w-4 h-4" />
           </span>
-          <span className="tabular-nums tracking-tight">
-            {formatCount(uniqueVisitors)} visitors
-          </span>
+          {loading ? (
+            /* same pencil scribble as the résumé loader, scaled down to fit the chip */
+            <span className="relative block h-3 w-10">
+              <span className="absolute left-0 top-0 origin-top-left scale-[0.6]">
+                <PencilScribble label="loading visitor count…" />
+              </span>
+            </span>
+          ) : (
+            <span className="tabular-nums tracking-tight">
+              {formatCount(uniqueVisitors)} visitors
+            </span>
+          )}
         </motion.span>
       )}
     </AnimatePresence>
