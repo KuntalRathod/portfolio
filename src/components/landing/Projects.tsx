@@ -1,6 +1,7 @@
 import { type Projects, projects } from "@/config/Projects";
 import { ProjectCard } from "@/components/Projects/ProjectCard";
 import { Annotation, SectionHeading } from "@/components/paper";
+import { RevealText } from "@/components/paper/RevealText";
 
 export default function Projects() {
   if (!projects.length) return null;
@@ -39,8 +40,9 @@ export default function Projects() {
         {/* the gap at the end of an odd row gets the closing note */}
         <div className="flex flex-col justify-end gap-4 pb-4 lg:pl-6">
           <p className="hand max-w-xs text-ink-soft">
-            {projects.length} on file — each one shipped, broke, and got fixed
-            at least once.
+            <RevealText
+              text={`${projects.length} on file — each one shipped, broke, and got fixed at least once.`}
+            />
           </p>
           <p className="max-w-md font-mono text-[0.72rem] leading-relaxed text-ink-faint">
             {"// archive is append-only. nothing here has been quietly deleted."}
