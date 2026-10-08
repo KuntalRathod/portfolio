@@ -23,7 +23,7 @@ export default function Projects() {
           arrow="down"
           className="absolute right-0 top-14 hidden rotate-[3deg] text-blue xl:flex"
         >
-          pick one up
+          <RevealText text="pick one up" />
         </Annotation>
       </div>
 
