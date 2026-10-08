@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { HandwrittenText } from "@/components/paper/HandwrittenText";
+import { RevealText } from "@/components/paper/RevealText";
 
 /**
  * Physical primitives for the workbench.
@@ -280,7 +281,9 @@ export function SectionHeading({
         {title}
       </h2>
       {note && (
-        <p className="mt-3 max-w-xl font-mono text-sm text-ink-soft">{note}</p>
+        <p className="mt-3 max-w-xl font-mono text-sm text-ink-soft">
+          {typeof note === "string" ? <RevealText text={note} /> : note}
+        </p>
       )}
     </header>
   );
