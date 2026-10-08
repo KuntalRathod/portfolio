@@ -16,6 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { RevealText } from "@/components/paper/RevealText";
 import { cn } from "@/lib/utils";
 
 export default function CaseStudyView({ project }: { project: Projects }) {
@@ -237,7 +238,9 @@ export default function CaseStudyView({ project }: { project: Projects }) {
           <div className="mt-5 space-y-4">
             {cs.decisions.map((d) => (
               <div key={d.question} className="border-l-2 border-mustard pl-4">
-                <p className="hand text-[1.1rem] text-mustard">{d.question}</p>
+                <p className="hand text-[1.1rem] text-mustard">
+                  <RevealText text={d.question} />
+                </p>
                 <p className="mt-1 font-serif text-[0.95rem] leading-[1.6] text-ink-soft">
                   {d.answer}
                 </p>
@@ -251,7 +254,7 @@ export default function CaseStudyView({ project }: { project: Projects }) {
       <Divider className="mt-16 mb-8" />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Annotation arrow="left" className="text-blue">
-          that&apos;s the whole file
+          <RevealText text="that's the whole file" />
         </Annotation>
         <Link
           href="/projects"
@@ -281,7 +284,11 @@ function Header({
         {index} / {label}
       </span>
       <span aria-hidden className="rule-hand mt-1 hidden flex-1 sm:block" />
-      {note && <span className="hand shrink-0 text-ink-faint">{note}</span>}
+      {note && (
+        <span className="hand shrink-0 text-ink-faint">
+          <RevealText text={note} />
+        </span>
+      )}
     </div>
   );
 }
