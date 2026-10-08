@@ -8,6 +8,7 @@ import {
   Stamp,
   Tape,
 } from "@/components/paper";
+import { RevealText } from "@/components/paper/RevealText";
 import { generateMetadata as getMetadata } from "@/config/Meta";
 
 export const metadata = getMetadata("/404");
@@ -87,7 +88,7 @@ export default function NotFound() {
 
           <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
             <Annotation arrow="left" className="text-blue">
-              this is a dead end, not a trap door
+              <RevealText text="this is a dead end, not a trap door" />
             </Annotation>
 
             <Link
@@ -103,7 +104,7 @@ export default function NotFound() {
       <div className="mt-10 flex items-start gap-2 self-start pl-2">
         <Arrow dir="up" className="mt-1 h-4 w-8 text-ink-faint" />
         <p className="hand max-w-[18rem] text-ink-soft">
-          or ask kuntal in the corner — he might know where you meant to go.
+          <RevealText text="or ask kuntal in the corner — he might know where you meant to go." />
         </p>
       </div>
     </div>
