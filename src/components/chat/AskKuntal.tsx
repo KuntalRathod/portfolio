@@ -91,6 +91,7 @@ export default function AskKuntal() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        data-sound={open ? "fold" : "unfold"}
         aria-expanded={open}
         aria-label={open ? "close the chat" : `${chatConfig.name} — chat`}
         className="paper tilt block shrink-0 px-2 pt-2 pb-1.5"
@@ -121,6 +122,7 @@ export default function AskKuntal() {
             <button
               type="button"
               onClick={() => setOpen(false)}
+              data-sound="fold"
               aria-label="close"
               className="-mr-1 px-1 font-mono text-sm text-ink-faint hover:text-red"
             >

@@ -154,6 +154,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           {project.caseStudy && project.slug && (
             <Link
               href={`/projects/${project.slug}`}
+              data-sound="flip"
               className={cn(
                 "marker-link font-mono text-[0.72rem] font-bold uppercase tracking-[0.14em]",
                 accent.text,

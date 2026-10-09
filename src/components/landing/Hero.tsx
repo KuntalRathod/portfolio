@@ -73,6 +73,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="mailto:kuntalrathod77@gmail.com"
+              data-sound="rustle"
               className="group relative overflow-hidden border-2 border-ink bg-ink px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-paper shadow-[3px_3px_0_rgba(28,25,23,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
               {/* ink sweep — a red fill wipes in from the left on hover, like a highlighter pass */}
@@ -84,6 +85,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/resume"
+              data-sound="flip"
               className="group relative overflow-hidden border-2 border-ink bg-paper-card px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_rgba(28,25,23,0.15)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
               {/* ink sweep — the whole fill goes dark, same wipe, text flips to paper as it passes under */}

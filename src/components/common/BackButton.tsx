@@ -11,6 +11,7 @@ export default function BackButton({ href }: { href: string }) {
   return (
     <Link
       href={href}
+      data-sound="flip"
       className="marker-link font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-soft hover:text-ink"
     >
       ← back

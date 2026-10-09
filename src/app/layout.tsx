@@ -8,6 +8,7 @@ import {
   Newsreader,
 } from "next/font/google";
 
+import { PaperSounds } from "@/components/common/PaperSounds";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import { generateMetadata as getMetadata } from "@/config/Meta";
@@ -40,6 +41,7 @@ export default function RootLayout({
           {/* paper, not #ffffff */}
           <div aria-hidden className="texture-fibres" />
           <div aria-hidden className="texture-grain" />
+          <PaperSounds />
 
           <ThemeProvider
             attribute="class"

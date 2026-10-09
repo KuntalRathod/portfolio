@@ -5,6 +5,7 @@ import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
 import ViewCounter from "@/components/common/ViewCounter";
+import { SoundToggle } from "@/components/common/PaperSounds";
 import { Divider } from "@/components/paper";
 import { DrawnCircled } from "@/components/paper/DrawnCircled";
 
@@ -117,6 +118,7 @@ export default function Navbar() {
             const link = (
               <a
                 href={href}
+                data-sound="flip"
                 onClick={(e) => handleNavClick(e, href)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
@@ -141,6 +143,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <ViewCounter />
+          <SoundToggle />
         </div>
       </nav>
 
