@@ -68,11 +68,11 @@ export default function Contact() {
             </p>
           </Paper>
 
-          {/* <p className="mt-8 pl-2 font-mono text-[0.72rem] leading-relaxed text-ink-faint">
+          <p className="mt-8 pl-2 font-mono text-[0.72rem] leading-relaxed text-ink-faint">
             kuntalrathod.dev
             <br />
             built somewhere between coffee, code &amp; curiosity.
-          </p> */}
+          </p>
         </aside>
       </div>
     </section>
