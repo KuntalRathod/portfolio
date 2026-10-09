@@ -60,7 +60,7 @@ export default function Contact() {
           <Paper tilt={1.8} className="grid-paper px-6 py-8">
             <span className="label">taped to the monitor</span>
             <blockquote className="mt-4 font-cormorant text-[1.22rem] italic leading-[1.55] text-ink">
-              “{quote.quote}”
+              <RevealText text={`“${quote.quote}”`} stagger={0.03} />
             </blockquote>
             <p className="mt-4 hand text-ink-soft">
               <RevealText text={`— ${quote.author}`} />
