@@ -1,6 +1,7 @@
 import { quote } from "@/config/Quote";
 import { Annotation, Divider, Paper, Tape } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
+import { PaperPlaneLink } from "@/components/common/PaperPlaneLink";
 import SocialLinks from "@/components/common/SocialLinks";
 
 export default function Contact() {
@@ -33,10 +34,9 @@ export default function Contact() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
+              <PaperPlaneLink
                 href="mailto:kuntalrathod77@gmail.com"
-                data-sound="rustle"
-                className="group relative overflow-hidden border-2 border-ink bg-ink px-5 py-2.5 font-mono text-[0.75rem] font-bold uppercase tracking-[0.16em] text-paper shadow-[3px_3px_0_rgba(28,25,23,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                className="group relative inline-block overflow-hidden border-2 border-ink bg-ink px-5 py-2.5 font-mono text-[0.75rem] font-bold uppercase tracking-[0.16em] text-paper shadow-[3px_3px_0_rgba(28,25,23,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 {/* ink sweep — same red wipe as "say hello" in the hero */}
                 <span
@@ -44,7 +44,7 @@ export default function Contact() {
                   className="absolute inset-0 origin-left scale-x-0 bg-red transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
                 <span className="relative">send a message ↗</span>
-              </a>
+              </PaperPlaneLink>
               <Annotation className="text-blue">
                 <RevealText text="I actually read these" />
               </Annotation>
