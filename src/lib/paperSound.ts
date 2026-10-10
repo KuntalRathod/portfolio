@@ -8,9 +8,9 @@
  * exclusively from clicks (see installClickSounds) — never on scroll/load.
  */
 
-export type SoundName = "rustle" | "fold" | "unfold" | "flip";
+export type SoundName = "rustle" | "fold" | "unfold" | "flip" | "tear";
 
-const SOUND_NAMES: readonly SoundName[] = ["rustle", "fold", "unfold", "flip"];
+const SOUND_NAMES: readonly SoundName[] = ["rustle", "fold", "unfold", "flip", "tear"];
 const STORAGE_KEY = "portfolio-paper-sound";
 
 /** whether sound is on for a first-time visitor */
@@ -169,6 +169,13 @@ const RECIPES: Record<SoundName, (c: AudioContext, t: number) => void> = {
   flip(c, t) {
     burst(c, t, { freq: 1400, sweepTo: 4200, q: 0.6, dur: 0.24, gain: 0.3, attack: 0.07 });
     crackles(c, t + 0.02, 3, 0.04, 0.5);
+  },
+
+  /** ripping along a perforation: a rising rasp of dense crackles, then a snap */
+  tear(c, t) {
+    burst(c, t, { freq: 900, sweepTo: 3800, q: 0.5, dur: 0.34, gain: 0.22, attack: 0.04 });
+    crackles(c, t, 24, 0.012, 0.8);
+    burst(c, t + 0.34, { freq: 200, q: 0.8, dur: 0.06, gain: 0.35 });
   },
 };
 
