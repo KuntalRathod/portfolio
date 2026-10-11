@@ -3,6 +3,7 @@ import { Icon } from "@iconify/react";
 
 import SocialLinks from "@/components/common/SocialLinks";
 import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";
+import { DateStamp } from "@/components/landing/DateStamp";
 import { RevealText } from "@/components/paper/RevealText";
 import {
   Tooltip,
@@ -35,9 +36,13 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-[1240px] px-5 py-10 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-mono text-[0.78rem] font-bold uppercase tracking-[0.2em] text-ink">
-              © {year} Kuntal Rathod
-            </p>
+            {/* the stamp shares the copyright line, so it adds no height of its own */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="font-mono text-[0.78rem] font-bold uppercase tracking-[0.2em] text-ink">
+                © {year} Kuntal Rathod
+              </p>
+              <DateStamp />
+            </div>
             <p className="mt-2 max-w-sm font-mono text-[0.72rem] leading-relaxed text-ink-soft">
               built by an engineer who still likes making things from scratch.
             </p>

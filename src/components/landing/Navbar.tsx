@@ -82,12 +82,18 @@ export default function Navbar() {
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY + offset;
       window.scrollTo({ top, behavior: "smooth" });
-      // no onComplete without Lenis — release after the native smooth
-      // scroll has had time to finish, same duration as the Lenis case
-      window.setTimeout(() => {
-        navigatingRef.current = false;
-      }, 1100);
     }
+
+    // Safety net for both paths. Lenis only calls onComplete if its animation
+    // runs to the end; if you grab the wheel mid-jump it never fires, which
+    // left the lock on and froze the red circle on the clicked link while you
+    // scrolled somewhere else. (The native path has no completion callback at
+    // all.) So always release after the jump's duration, then nudge the scroll
+    // listener to re-read where you actually are.
+    window.setTimeout(() => {
+      navigatingRef.current = false;
+      window.dispatchEvent(new Event("scroll"));
+    }, 1400);
 
     history.pushState(null, "", href);
   };
