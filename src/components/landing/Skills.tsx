@@ -1,5 +1,14 @@
 import { skillCategories, skillsConfig } from "@/config/Skills";
-import { Paper, SectionHeading, Tape } from "@/components/paper";
+import { Paper, SectionHeading, Tape, tiltAt } from "@/components/paper";
+
+/** label-maker tape colours, one per shelf (same order as skillCategories) */
+const STRIP_COLORS = [
+  "var(--color-ink)",
+  "var(--color-blue)",
+  "var(--color-green)",
+  "var(--color-mustard)",
+  "var(--color-red)",
+];
 
 export default function Skills() {
   return (
@@ -46,16 +55,27 @@ export default function Skills() {
                     className="mt-1.5 h-px w-full bg-ink/20"
                   />
 
-                  <ul className="mt-3 space-y-1">
+                  {/* each tool is a strip off a label maker, stuck on slightly crooked */}
+                  <ul className="mt-4 flex flex-wrap gap-x-2.5 gap-y-3">
                     {items.map((skill) => (
                       <li key={skill.name}>
-                        <span className="group flex cursor-default items-center gap-2 py-0.5">
-                          <span className="size-4 shrink-0 saturate-[0.85] transition group-hover:saturate-100 [&_svg]:size-4">
+                        <span
+                          className="label-strip cursor-default"
+                          style={
+                            {
+                              "--strip": STRIP_COLORS[skillCategories.indexOf(category)],
+                              "--label-tilt": `${tiltAt(skillsConfig.indexOf(skill))}deg`,
+                            } as React.CSSProperties
+                          }
+                        >
+                          {/* the logo sits on a small paper window, so dark logos stay visible */}
+                          <span
+                            aria-hidden
+                            className="grid size-5 shrink-0 place-items-center rounded-[2px] bg-paper-card text-ink [&_svg]:size-3.5"
+                          >
                             {skill.icon}
                           </span>
-                          <span className="marker-link font-mono text-[0.82rem] text-ink-soft group-hover:text-ink">
-                            {skill.name}
-                          </span>
+                          {skill.name}
                         </span>
                       </li>
                     ))}
