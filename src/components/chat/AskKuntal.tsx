@@ -20,6 +20,17 @@ export default function AskKuntal() {
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
 
+  /* the "/" keyboard shortcut (see KeyboardShortcuts) asks us to open */
+  useEffect(() => {
+    const openFromShortcut = () => {
+      setOpen(true);
+      // already open? the open-effect won't re-run, so focus directly too
+      window.requestAnimationFrame(() => inputRef.current?.focus());
+    };
+    window.addEventListener("ask-kuntal:open", openFromShortcut);
+    return () => window.removeEventListener("ask-kuntal:open", openFromShortcut);
+  }, []);
+
   /* close on Escape, focus the input when it opens */
   useEffect(() => {
     if (!open) return;

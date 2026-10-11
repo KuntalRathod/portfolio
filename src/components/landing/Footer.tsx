@@ -2,6 +2,7 @@ import { Link } from "next-view-transitions";
 import { Icon } from "@iconify/react";
 
 import SocialLinks from "@/components/common/SocialLinks";
+import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";
 import { RevealText } from "@/components/paper/RevealText";
 import {
   Tooltip,
@@ -62,6 +63,10 @@ export default function Footer() {
                   </Tooltip>
                 ))}
               </div>
+            </div>
+
+            <div className="mt-3">
+              <ShortcutsHint />
             </div>
           </div>
 
