@@ -17,11 +17,15 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { RevealText } from "@/components/paper/RevealText";
+import { PhotoStack } from "@/components/Projects/PhotoStack";
 import { cn } from "@/lib/utils";
 
 export default function CaseStudyView({ project }: { project: Projects }) {
   const cs = project.caseStudy;
   if (!cs) return null;
+
+  // the pile needs real screenshots; until a project has them, show placeholders
+  const hasScreens = cs.images.some((img) => img.src);
 
   return (
     <div className="mt-8">
@@ -222,12 +226,22 @@ export default function CaseStudyView({ project }: { project: Projects }) {
       {/* ------------------------------------------------------- gallery */}
       {cs.images.length > 0 && (
         <section className="mt-14">
-          <Header index="05" label="a few screens" note="images land here" />
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            {cs.images.map((img) => (
-              <ImageFrame key={img.caption} caption={img.caption} src={img.src} />
-            ))}
-          </div>
+          <Header
+            index="05"
+            label="a few screens"
+            note={hasScreens ? "a clipped pile of prints" : "images land here"}
+          />
+          {hasScreens ? (
+            // key by project so moving between case studies starts a fresh pile
+            <PhotoStack key={project.slug} images={cs.images} />
+          ) : (
+            // nothing to stack yet: keep the taped placeholders
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              {cs.images.map((img) => (
+                <ImageFrame key={img.caption} caption={img.caption} src={img.src} />
+              ))}
+            </div>
+          )}
         </section>
       )}
 
