@@ -55,7 +55,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <SmoothScroll>
-              <div className="flex min-h-screen flex-col pb-20">
+              <div className="flex min-h-screen flex-col">
                 <ScrollToTop />
                 <Navbar />
                 <main id="content" className="flex-1">

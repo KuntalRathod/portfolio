@@ -35,7 +35,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-8 border-t border-ink bg-paper-2">
-      <div className="mx-auto w-full max-w-[1240px] px-5 py-10 sm:px-8">
+      <div className="mx-auto w-full max-w-[1240px] px-5 pb-24 pt-10 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
             {/* the stamp shares the copyright line, so it adds no height of its own */}
