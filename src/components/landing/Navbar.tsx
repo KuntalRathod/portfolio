@@ -1,60 +1,146 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { useLenis } from "lenis/react";
+import { Briefcase, FolderOpen, House, Mail, Wrench, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
-import ViewCounter from "@/components/common/ViewCounter";
-import { SoundToggle } from "@/components/common/PaperSounds";
-import { Divider } from "@/components/paper";
-import { DrawnCircled } from "@/components/paper/DrawnCircled";
 
-const navLinks = [
-  { href: "/#about", label: "home" },
-  { href: "/#experience", label: "work" },
-  { href: "/#projects", label: "projects" },
-  { href: "/#stack", label: "stack" },
-  { href: "/#contact", label: "contact" },
+const navLinks: { href: string; label: string; Icon: LucideIcon }[] = [
+  { href: "/#about", label: "home", Icon: House },
+  { href: "/#experience", label: "work", Icon: Briefcase },
+  { href: "/#projects", label: "projects", Icon: FolderOpen },
+  { href: "/#stack", label: "stack", Icon: Wrench },
+  { href: "/#contact", label: "contact", Icon: Mail },
 ];
+
+const SECTION_IDS = navLinks.map((l) => l.href.split("#")[1]);
+
+/** resting size of a dock icon, and how big it grows under the cursor */
+const BASE = 36;
+const MAX = 60;
+/** how far (px) from the cursor an icon still feels it */
+const REACH = 110;
+
+function DockItem({
+  href,
+  label,
+  Icon,
+  isActive,
+  mouseX,
+  onClick,
+}: {
+  href: string;
+  label: string;
+  Icon: LucideIcon;
+  isActive: boolean;
+  mouseX: MotionValue<number>;
+  onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const ref = useRef<HTMLAnchorElement>(null);
+
+  // distance from the cursor to this icon's centre -> size, smoothed by a spring
+  const distance = useTransform(mouseX, (x) => {
+    const rect = ref.current?.getBoundingClientRect();
+    return rect ? x - rect.x - rect.width / 2 : REACH * 2;
+  });
+  const target = useTransform(distance, [-REACH, 0, REACH], [BASE, MAX, BASE]);
+  const size = useSpring(target, { stiffness: 420, damping: 30, mass: 0.4 });
+
+  return (
+    <li className="group relative">
+      {/* label floats above the hovered / focused icon */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap border border-ink bg-ink px-2 py-0.5 font-mono text-[0.7rem] lowercase text-paper opacity-0 transition-[opacity,transform] duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100"
+      >
+        {label}
+      </span>
+
+      <motion.a
+        ref={ref}
+        href={href}
+        data-sound="flip"
+        aria-label={label}
+        aria-current={isActive ? "true" : undefined}
+        onClick={onClick}
+        style={{ width: size, height: size }}
+        className={cn(
+          "flex items-center justify-center rounded-lg border transition-colors duration-150",
+          isActive
+            ? "border-red/60 bg-red/10 text-red"
+            : "border-transparent text-ink-soft hover:bg-paper-2 hover:text-ink",
+        )}
+      >
+        <Icon aria-hidden strokeWidth={1.8} className="size-[48%]" />
+      </motion.a>
+
+      {/* ink dot marks the section you're in */}
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-red transition-transform duration-150",
+          isActive ? "scale-100" : "scale-0",
+        )}
+      />
+    </li>
+  );
+}
 
 export default function Navbar() {
   const [active, setActive] = useState("");
-  const headerRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
+  const reduceMotion = useReducedMotion();
+
+  // cursor x for the dock magnification; Infinity = cursor is not over the dock
+  const mouseX = useMotionValue(Infinity);
+
+  /** which sections currently sit inside the "reading band" near the top */
+  const inBandRef = useRef(new Set<string>());
   /**
-   * While a nav click is driving an in-flight smooth-scroll, the scroll
-   * listener below would otherwise light up every section it passes
-   * through on the way (work, projects, stack...) before landing on the
-   * clicked one — the red circle visibly hops across each link in turn.
-   * This flag mutes the listener until that scroll settles, so the
-   * circle jumps straight to the clicked link instead.
+   * While a click drives a smooth-scroll, ignore the observer so the
+   * active marker jumps straight to the clicked icon instead of hopping
+   * across every section on the way.
    */
   const navigatingRef = useRef(false);
 
-  useEffect(() => {
-    const ids = navLinks.map((l) => l.href.split("#")[1]);
-    const onScroll = () => {
-      if (navigatingRef.current) return;
-      let current = "";
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 140) current = id;
-      }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  const pickActive = useCallback(() => {
+    if (navigatingRef.current) return;
+    // last section (in page order) that is inside the band wins
+    let current = "";
+    for (const id of SECTION_IDS) if (inBandRef.current.has(id)) current = id;
+    // keep the previous one lit while scrolling through gaps between sections
+    setActive((prev) => current || (window.scrollY < 80 ? "" : prev));
   }, []);
 
-  /**
-   * Anchor links normally trigger the browser's native, instant hash-jump.
-   * On mobile that abrupt jump is what makes the sticky header glitch —
-   * it snaps up, then down, and occasionally re-sticks in the wrong spot.
-   * Driving the scroll through Lenis instead keeps it smooth and animated,
-   * which avoids the sticky-repaint bug entirely. We offset by the header's
-   * own height so sections don't land tucked underneath it.
-   */
+  // IntersectionObserver instead of a scroll listener: no per-scroll layout reads.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) inBandRef.current.add(entry.target.id);
+          else inBandRef.current.delete(entry.target.id);
+        }
+        pickActive();
+      },
+      // thin band near the top: a section is "current" when it crosses it
+      { rootMargin: "-80px 0px -75% 0px", threshold: 0 },
+    );
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [pickActive]);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -64,96 +150,67 @@ export default function Navbar() {
     if (!target) return;
 
     e.preventDefault();
-    const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
-    const offset = -(headerHeight + 16);
+    const offset = -24;
 
-    // jump the circle straight to the clicked link, don't wait for scroll
     navigatingRef.current = true;
     setActive(id);
 
+    const release = () => {
+      navigatingRef.current = false;
+      pickActive();
+    };
+
     if (lenis) {
-      lenis.scrollTo(target, {
-        offset,
-        duration: 1.1,
-        onComplete: () => {
-          navigatingRef.current = false;
-        },
-      });
+      lenis.scrollTo(target, { offset, duration: 0.9, onComplete: release });
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY + offset;
       window.scrollTo({ top, behavior: "smooth" });
     }
 
-    // Safety net for both paths. Lenis only calls onComplete if its animation
-    // runs to the end; if you grab the wheel mid-jump it never fires, which
-    // left the lock on and froze the red circle on the clicked link while you
-    // scrolled somewhere else. (The native path has no completion callback at
-    // all.) So always release after the jump's duration, then nudge the scroll
-    // listener to re-read where you actually are.
-    window.setTimeout(() => {
-      navigatingRef.current = false;
-      window.dispatchEvent(new Event("scroll"));
-    }, 1400);
+    // Lenis skips onComplete if the visitor grabs the wheel mid-jump, and the
+    // native path has no callback at all, so always release after the jump.
+    window.setTimeout(release, 1100);
 
     history.pushState(null, "", href);
   };
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 bg-paper/95 backdrop-blur-[2px]"
-    >
+    <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:border focus:border-ink focus:bg-paper-card focus:px-2 focus:py-1 focus:font-mono focus:text-xs"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:border focus:border-ink focus:bg-paper-card focus:px-2 focus:py-1 focus:font-mono focus:text-xs"
       >
         skip to content
       </a>
 
+      {/* Strobi, full size, pinned bottom-left. Mounted in the layout so it is on every page.
+          It mirrors the Ask Kuntal button in the bottom-right corner. */}
+      <div className="fixed bottom-4 left-2 z-40 sm:bottom-6 sm:left-4">
+        <StrobiAvatar size={52} />
+      </div>
+
+      {/* the dock: a small paper pill at bottom centre (on phones it sits
+          between Strobi on the left and the Ask Kuntal button on the right) */}
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 sm:px-8 sm:py-2.5"
+        onPointerMove={(e) => {
+          if (!reduceMotion && e.pointerType === "mouse") mouseX.set(e.clientX);
+        }}
+        onPointerLeave={() => mouseX.set(Infinity)}
+        className="fixed bottom-4 left-[4.25rem] z-40 sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2"
       >
-        <div className="flex items-center gap-2">
-          <StrobiAvatar />
-        </div>
-
-        <ul className="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-1 sm:order-none sm:w-auto sm:gap-x-7">
-          {navLinks.map(({ href, label }) => {
-            const isActive = active === href.split("#")[1];
-            const link = (
-              <a
-                href={href}
-                data-sound="flip"
-                onClick={(e) => handleNavClick(e, href)}
-                aria-current={isActive ? "true" : undefined}
-                className={cn(
-                  "marker-link font-mono text-[0.78rem] capitalize sm:text-[0.85rem]",
-                  isActive ? "font-bold text-red" : "text-ink-soft hover:text-ink",
-                )}
-              >
-                {label}
-              </a>
-            );
-            return (
-              <li key={href}>
-                {isActive ? (
-                  <DrawnCircled className="text-red">{link}</DrawnCircled>
-                ) : (
-                  link
-                )}
-              </li>
-            );
-          })}
+        <ul className="flex h-[3.75rem] items-end gap-0.5 rounded-xl border border-ink bg-paper-card px-1.5 pb-2 sm:gap-1 sm:px-2 shadow-[3px_3px_0_rgba(28,25,23,0.14)]">
+          {navLinks.map((link) => (
+            <DockItem
+              key={link.href}
+              {...link}
+              isActive={active === link.href.split("#")[1]}
+              mouseX={mouseX}
+              onClick={(e) => handleNavClick(e, link.href)}
+            />
+          ))}
         </ul>
-
-        <div className="flex items-center gap-3">
-          <ViewCounter />
-          <SoundToggle />
-        </div>
       </nav>
-
-      <Divider />
-    </header>
+    </>
   );
 }

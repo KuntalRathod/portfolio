@@ -23,7 +23,13 @@ const SEQUENCE = [
   ),
 ] as const;
 
-export default function StrobiAvatar({ className }: { className?: string }) {
+export default function StrobiAvatar({
+  className,
+  size = 52,
+}: {
+  className?: string;
+  size?: number;
+}) {
   const avatarRef = useRef<AvatarController>(null);
   const stepRef = useRef(0);
 
@@ -44,7 +50,7 @@ export default function StrobiAvatar({ className }: { className?: string }) {
     <Avatar
       ref={avatarRef}
       defaultAnimation="listening"
-      size={52}
+      size={size}
       ariaLabel="Strobi, a small procedural avatar"
       className={cn("shrink-0 select-none", className)}
     />

@@ -1,6 +1,8 @@
 import { Link } from "next-view-transitions";
 import { Icon } from "@iconify/react";
 
+import ViewCounter from "@/components/common/ViewCounter";
+import { SoundToggle } from "@/components/common/PaperSounds";
 import SocialLinks from "@/components/common/SocialLinks";
 import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";
 import { DateStamp } from "@/components/landing/DateStamp";
@@ -68,6 +70,11 @@ export default function Footer() {
                   </Tooltip>
                 ))}
               </div>
+            </div>
+
+            <div className="mt-4 flex items-center gap-3">
+              <ViewCounter />
+              <SoundToggle />
             </div>
 
             <div className="mt-3">
