@@ -1,7 +1,6 @@
 import { Link } from "next-view-transitions";
 import { Icon } from "@iconify/react";
 
-import ViewCounter from "@/components/common/ViewCounter";
 import { SoundToggle } from "@/components/common/PaperSounds";
 import SocialLinks from "@/components/common/SocialLinks";
 import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";
@@ -35,7 +34,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-8 border-t border-ink bg-paper-2">
-      <div className="mx-auto w-full max-w-[1240px] px-5 pb-24 pt-10 sm:px-8">
+      <div className="mx-auto w-full max-w-[1240px] px-5 py-10 sm:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
             {/* the stamp shares the copyright line, so it adds no height of its own */}
@@ -72,8 +71,8 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-3">
-              <ViewCounter />
+            {/* phones: the top bar has no room for the mute switch, so it lives here */}
+            <div className="mt-4 sm:hidden">
               <SoundToggle />
             </div>
 
