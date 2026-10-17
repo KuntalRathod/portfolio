@@ -24,8 +24,10 @@ export default function ViewCounter() {
     if (!hasVisited) {
       // still tracks a view + records this IP into the visitor set —
       // just not surfaced in the UI, "unique visitors" is the honest number
-      incrementViews().then(() => {
-        sessionStorage.setItem("portfolio-visited", "true");
+      // flag first, so a second counter mounting (the phone menu) can't count twice
+      sessionStorage.setItem("portfolio-visited", "true");
+      incrementViews().catch(() => {
+        sessionStorage.removeItem("portfolio-visited");
       });
     }
 

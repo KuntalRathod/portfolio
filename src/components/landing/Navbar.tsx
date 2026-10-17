@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
 import ViewCounter from "@/components/common/ViewCounter";
 import { SoundToggle } from "@/components/common/PaperSounds";
+import { Tape } from "@/components/paper";
 
 const navLinks = [
   { href: "/#about", label: "home" },
@@ -29,6 +30,7 @@ const GLIDE = { type: "spring", stiffness: 600, damping: 42, mass: 0.6 } as cons
  */
 export default function Navbar() {
   const [active, setActive] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
 
@@ -70,6 +72,14 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, [pickActive]);
 
+  // Escape closes the phone menu
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -79,6 +89,7 @@ export default function Navbar() {
     if (!target) return;
 
     e.preventDefault();
+    setMenuOpen(false);
     const headerHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
     const offset = -(headerHeight + 16);
 
@@ -122,7 +133,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          <nav aria-label="Primary" className="flex min-w-0 items-stretch">
+          <nav aria-label="Primary" className="hidden min-w-0 items-stretch sm:flex">
             <ul className="flex items-stretch sm:gap-1">
               {navLinks.map(({ href, label }) => {
                 const id = href.split("#")[1];
@@ -165,12 +176,120 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* counter + mute live here on larger screens; on phones they move to the footer */}
+          {/* desktop: counter + mute sit in the strip */}
           <div className="hidden items-center gap-3 sm:flex">
             <ViewCounter />
             <SoundToggle />
           </div>
+
+          {/* phones: one stamp-style button opens everything */}
+          <button
+            type="button"
+            aria-label={menuOpen ? "close menu" : "open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            data-sound="flip"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="relative z-10 my-auto flex size-9 flex-col items-center justify-center gap-[5px] border border-ink bg-paper-card shadow-[2px_2px_0_rgba(28,25,23,0.18)] transition-transform active:translate-x-px active:translate-y-px sm:hidden"
+          >
+            <span
+              className={cn(
+                "h-[2px] w-4 bg-ink transition-transform duration-200",
+                menuOpen && "translate-y-[7px] rotate-45",
+              )}
+            />
+            <span
+              className={cn(
+                "h-[2px] w-4 bg-ink transition-opacity duration-150",
+                menuOpen && "opacity-0",
+              )}
+            />
+            <span
+              className={cn(
+                "h-[2px] w-4 bg-ink transition-transform duration-200",
+                menuOpen && "-translate-y-[7px] -rotate-45",
+              )}
+            />
+          </button>
         </div>
+
+        {/* phone menu: a taped index card that drops from under the ruler */}
+        <AnimatePresence>
+          {menuOpen && (
+            <>
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-hidden
+                onClick={() => setMenuOpen(false)}
+                className="fixed inset-0 z-0 cursor-default sm:hidden"
+              />
+              <motion.div
+                id="mobile-menu"
+                initial={{ opacity: 0, y: -10, rotate: -1.5 }}
+                animate={{ opacity: 1, y: 0, rotate: -0.6 }}
+                exit={{ opacity: 0, y: -8, rotate: -1.2 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="paper absolute inset-x-3 top-full z-20 mt-3 origin-top px-5 pb-4 pt-5 sm:hidden"
+              >
+                <Tape className="-top-3 right-8 w-16" rotate={5} />
+
+                <span className="label text-ink-faint">index</span>
+                <nav aria-label="Menu">
+                  <ul className="mt-1">
+                    {navLinks.map(({ href, label }, i) => {
+                      const isActive = active === href.split("#")[1];
+                      return (
+                        <motion.li
+                          key={href}
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.04 * i + 0.05, duration: 0.18 }}
+                          className="border-b border-dashed border-ink/25 last:border-b-0"
+                        >
+                          <a
+                            href={href}
+                            data-sound="flip"
+                            onClick={(e) => handleNavClick(e, href)}
+                            aria-current={isActive ? "true" : undefined}
+                            className="relative isolate flex items-baseline gap-3 py-2.5"
+                          >
+                            {isActive && (
+                              <span
+                                aria-hidden
+                                className="absolute inset-y-2 -left-1 -z-10 w-28 -skew-x-6 bg-[#f6e07a]"
+                              />
+                            )}
+                            <span className="w-5 font-mono text-[0.65rem] tabular-nums text-blue">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="hand text-[1.5rem] capitalize leading-none text-ink">
+                              {label}
+                            </span>
+                            {isActive && (
+                              <span aria-hidden className="hand ml-auto text-red">
+                                you are here ←
+                              </span>
+                            )}
+                          </a>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+
+                {/* the extras that don't fit in the strip */}
+                <div className="mt-2 flex items-center justify-between gap-3 border-t border-ink pt-3">
+                  <ViewCounter />
+                  <div className="flex items-center gap-2">
+                    <span className="label text-ink-faint">paper sounds</span>
+                    <SoundToggle />
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
 
         {/* the ruler: a baseline with a tick every 8px and a taller one every 40px */}
         <div

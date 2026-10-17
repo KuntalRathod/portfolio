@@ -1,7 +1,6 @@
 import { Link } from "next-view-transitions";
 import { Icon } from "@iconify/react";
 
-import { SoundToggle } from "@/components/common/PaperSounds";
 import SocialLinks from "@/components/common/SocialLinks";
 import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";
 import { DateStamp } from "@/components/landing/DateStamp";
@@ -69,11 +68,6 @@ export default function Footer() {
                   </Tooltip>
                 ))}
               </div>
-            </div>
-
-            {/* phones: the top bar has no room for the mute switch, so it lives here */}
-            <div className="mt-4 sm:hidden">
-              <SoundToggle />
             </div>
 
             <div className="mt-3">
