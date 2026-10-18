@@ -10,7 +10,6 @@ import {
 
 import KeyboardShortcuts from "@/components/common/KeyboardShortcuts";
 import { PaperSounds } from "@/components/common/PaperSounds";
-import TabPresence from "@/components/common/TabPresence";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import SmoothScroll from "@/components/common/SmoothScroll";
 import { generateMetadata as getMetadata } from "@/config/Meta";
@@ -45,7 +44,6 @@ export default function RootLayout({
           <div aria-hidden className="texture-grain" />
           <PaperSounds />
           <KeyboardShortcuts />
-          <TabPresence />
 
           <ThemeProvider
             attribute="class"
