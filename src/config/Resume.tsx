@@ -1,4 +1,4 @@
-const FILE_ID = "1k2a4OJdsUhJ_lDVcC8VE7AiDI0J9Vva5";
+const FILE_ID = "15xo-1sWL3mRj5jti6bz6SzlBFd5fZZFg";
 
 export const resumeConfig = {
   // /preview embeds in an iframe; /view is the shareable link
