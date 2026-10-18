@@ -498,3 +498,38 @@
     0 -1px 0 rgba(255, 255, 255, 0.2);
   rotate: var(--label-tilt, 0deg);
 }
+
+/* ------------------------------------------------------------------
+   image loading placeholder: a soft light sweep across the paper.
+   Transform-only, so it runs on the compositor.
+------------------------------------------------------------------ */
+.img-shimmer {
+  overflow: hidden;
+}
+
+.img-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: img-shimmer 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes img-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-shimmer::after {
+    animation: none;
+  }
+}

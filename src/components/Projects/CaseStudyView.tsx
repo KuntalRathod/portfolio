@@ -16,6 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { PaperImage } from "@/components/common/PaperImage";
 import { RevealText } from "@/components/paper/RevealText";
 import { PhotoStack } from "@/components/Projects/PhotoStack";
 import { cn } from "@/lib/utils";
@@ -324,15 +325,17 @@ function ImageFrame({
       <Tape className="left-1/2 -top-3 z-10 -translate-x-1/2" rotate={-3} />
       <figure className="bg-paper-card p-2.5 pb-3 shadow-[3px_4px_0_rgba(28,25,23,0.14)] ring-1 ring-ink/70">
         {src ? (
-          <div
-            className={cn(
-              "flex w-full items-center justify-center border border-ink/10 bg-paper-2",
+          <PaperImage
+            src={src}
+            alt={caption}
+            fill
+            sizes="(max-width: 640px) 100vw, 560px"
+            wrapperClassName={cn(
+              "w-full border border-ink/10 bg-paper-2",
               wide ? "aspect-[16/9]" : "aspect-[4/3]",
             )}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={caption} className="h-full w-full object-contain" />
-          </div>
+            className="object-contain"
+          />
         ) : (
           <div
             className={cn(

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { PaperImage } from "@/components/common/PaperImage";
 import { Paperclip } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -111,11 +111,12 @@ export function PhotoStack({ images }: { images: ImageSlot[] }) {
               <figure className="flex h-full flex-col">
                 <div className="relative min-h-0 flex-1 border border-ink/10 bg-paper-2">
                   {img.src ? (
-                    <Image
+                    <PaperImage
                       src={img.src}
                       alt={img.caption}
                       fill
                       sizes="(max-width: 768px) 100vw, 672px"
+                      wrapperClassName="absolute inset-0"
                       className="object-contain"
                     />
                   ) : (

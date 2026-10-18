@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Link } from "next-view-transitions";
 
+import { PaperImage } from "@/components/common/PaperImage";
 import { type Projects } from "@/config/Projects";
 import { Paper, Stamp, Tape, tiltAt } from "@/components/paper";
 import { cn } from "@/lib/utils";
@@ -74,17 +74,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           )}
         >
           {project.image ? (
-            <div className="flex aspect-[16/9] w-full items-center justify-center bg-paper-2">
-              <Image
-                src={project.image}
-                alt={`${project.name} screenshot`}
-                width={800}
-                height={450}
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, 560px"
-                className="h-full w-full object-contain saturate-[0.9] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.015]"
-              />
-            </div>
+            <PaperImage
+              src={project.image}
+              alt={`${project.name} screenshot`}
+              width={800}
+              height={450}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 560px"
+              wrapperClassName="flex aspect-[16/9] w-full items-center justify-center bg-paper-2"
+              className="h-full w-full object-contain saturate-[0.9] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.015]"
+            />
           ) : (
             <div className="grid-paper flex aspect-[16/9] flex-col justify-between p-4">
               <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink-faint">
