@@ -19,13 +19,10 @@ const navLinks = [
 
 const SECTION_IDS = navLinks.map((l) => l.href.split("#")[1]);
 
-/** the spring both the highlighter and the ruler needle glide on */
-const GLIDE = { type: "spring", stiffness: 600, damping: 42, mass: 0.6 } as const;
-
 /**
  * A ruler strip: ink tick marks run along the bottom edge, a yellow
- * highlighter swipe sits behind the current link, and a small red needle
- * slides along the ruler to point at it. Strobi hangs off the left end like
+ * highlighter glows up behind the current link, and a small red needle
+ * fades in on the ruler under it. Strobi hangs off the left end like
  * a sticker stuck over the edge. One slim row on every screen size.
  */
 export default function Navbar() {
@@ -38,7 +35,7 @@ export default function Navbar() {
   const inBandRef = useRef(new Set<string>());
   /**
    * While a nav click drives a smooth-scroll, ignore the observer so the
-   * highlighter jumps straight to the clicked link instead of hopping
+   * highlight lights straight on the clicked link instead of flickering
    * across every section on the way.
    */
   const navigatingRef = useRef(false);
@@ -126,9 +123,11 @@ export default function Navbar() {
 
       <div className="relative">
         <div className="mx-auto flex h-11 w-full max-w-[1240px] items-stretch justify-between gap-2 px-4 sm:px-8">
-          {/* Strobi: full size, hanging a little over the bottom edge of the strip */}
+          {/* Strobi: full size, hanging a little over the bottom edge of the strip.
+              Own GPU layer and no CSS filter, so its animation loop does not
+              repaint the whole sticky header every frame. */}
           <div className="relative w-[52px] shrink-0">
-            <div className="absolute left-0 top-0.5 z-10 drop-shadow-[1px_2px_0_rgba(28,25,23,0.18)]">
+            <div className="absolute left-0 top-0.5 z-10 transform-gpu will-change-transform">
               <StrobiAvatar size={52} />
             </div>
           </div>
@@ -139,33 +138,34 @@ export default function Navbar() {
                 const id = href.split("#")[1];
                 const isActive = active === id;
                 return (
-                  <li key={href} className="relative isolate flex">
-                    {isActive && (
-                      <>
-                        {/* highlighter swipe behind the word */}
-                        <motion.span
-                          layoutId="nav-highlight"
-                          aria-hidden
-                          transition={GLIDE}
-                          className="absolute inset-x-0.5 inset-y-2 -z-10 -skew-x-6 bg-[#f6e07a]"
-                        />
-                        {/* needle on the ruler */}
-                        <motion.span
-                          layoutId="nav-needle"
-                          aria-hidden
-                          transition={GLIDE}
-                          className="pointer-events-none absolute bottom-0 left-1/2 z-10 -ml-1 h-0 w-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-red"
-                        />
-                      </>
-                    )}
+                  <li key={href} className="group relative isolate flex">
+                    {/* highlighter: stays put and glows up in place (opacity + scale only, nothing slides) */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute inset-x-0.5 inset-y-1.5 -z-10 origin-center -skew-x-6 bg-[#f6e07a] transition-[opacity,transform,box-shadow] duration-200 ease-out",
+                        isActive
+                          ? "scale-100 opacity-100 shadow-[0_0_14px_3px_rgba(246,224,122,0.75)]"
+                          : "scale-x-50 scale-y-75 opacity-0 group-hover:scale-100 group-hover:opacity-60 group-hover:shadow-[0_0_10px_2px_rgba(246,224,122,0.55)]",
+                      )}
+                    />
+                    {/* ruler needle fades up under the current link */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute bottom-0 left-1/2 -ml-[5px] h-0 w-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-red transition-[opacity,transform] duration-200 ease-out",
+                        isActive ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
+                      )}
+                    />
                     <a
                       href={href}
                       data-sound="flip"
                       onClick={(e) => handleNavClick(e, href)}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
+                        // same weight in every state: a bold swap resized the link and shoved its neighbours
                         "flex items-center px-1 font-mono text-[0.74rem] capitalize transition-colors duration-150 sm:px-3 sm:text-[0.85rem]",
-                        isActive ? "font-bold text-ink" : "text-ink-soft hover:text-ink",
+                        isActive ? "text-ink" : "text-ink-soft group-hover:text-ink",
                       )}
                     >
                       {label}
