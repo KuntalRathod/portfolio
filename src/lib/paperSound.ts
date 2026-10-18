@@ -1,11 +1,15 @@
 /**
- * Paper sounds, synthesized on the fly with the Web Audio API — no audio
- * files to ship or license. Everything is built from short bursts of
- * band-passed white noise, which is what a crinkle, a crease and a page
- * turn actually are: bright, papery crackles plus a swish of filtered air.
+ * Interface sounds, synthesized on the fly with the Web Audio API, so there
+ * are no audio files to ship or license. Each one is a soft, rounded note or
+ * two (a sine wave with a gentle attack, a quick decay and a low-pass filter
+ * to take the edge off), like a wooden marimba or a muted bell, instead of
+ * the sharp noise crackles this file used to make.
  *
  * Browsers only allow audio after a user gesture, so these are triggered
- * exclusively from clicks (see installClickSounds) — never on scroll/load.
+ * exclusively from clicks (see installClickSounds), never on scroll/load.
+ *
+ * The names ("rustle", "fold", ...) are kept so every data-sound attribute
+ * in the app keeps working unchanged.
  */
 
 export type SoundName = "rustle" | "fold" | "unfold" | "flip" | "tear";
@@ -15,8 +19,8 @@ const STORAGE_KEY = "portfolio-paper-sound";
 
 /** whether sound is on for a first-time visitor */
 export const DEFAULT_ENABLED = true;
-/** overall loudness, 0–1 — kept low, these are texture not notifications */
-const MASTER_VOLUME = 0.35;
+/** overall loudness, 0 to 1. Kept low: these are a hint, not a notification */
+const MASTER_VOLUME = 0.22;
 /** ignore triggers closer together than this, so rapid clicks don't pile up */
 const MIN_GAP_MS = 70;
 
@@ -60,7 +64,6 @@ export function setSoundEnabled(value: boolean) {
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let noise: AudioBuffer | null = null;
 let lastPlayed = 0;
 
 function getContext(): AudioContext | null {
@@ -78,104 +81,95 @@ function getContext(): AudioContext | null {
   master.gain.value = MASTER_VOLUME;
   master.connect(ctx.destination);
 
-  // one second of white noise, reused by every burst
-  noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-  const data = noise.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-
   return ctx;
 }
 
-type BurstOptions = {
+type ToneOptions = {
+  /** pitch in Hz */
   freq: number;
-  /** if set, the filter sweeps from `freq` to this over the burst */
-  sweepTo?: number;
-  q?: number;
+  /** seconds from now before this note starts */
+  at?: number;
+  /** how long the note rings */
   dur: number;
   gain: number;
-  /** seconds of fade-in; short = a crackle, long = a swish */
+  /** seconds of fade-in; a few ms keeps it free of clicks */
   attack?: number;
 };
 
-/** one enveloped slice of band-passed noise */
-function burst(c: AudioContext, t: number, o: BurstOptions) {
-  if (!noise || !master) return;
+/**
+ * One soft note: a sine plus a faint octave overtone (for a woody, bell-like
+ * body), low-passed and shaped with a smooth attack and an exponential decay.
+ */
+function tone(c: AudioContext, t: number, o: ToneOptions) {
+  if (!master) return;
+  const start = t + (o.at ?? 0);
+  const attack = o.attack ?? 0.012;
 
-  const src = c.createBufferSource();
-  src.buffer = noise;
-
-  const filter = c.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.Q.value = o.q ?? 1;
-  filter.frequency.setValueAtTime(o.freq, t);
-  if (o.sweepTo) {
-    filter.frequency.exponentialRampToValueAtTime(o.sweepTo, t + o.dur);
-  }
-
-  const attack = Math.min(o.attack ?? 0.004, o.dur / 2);
   const g = c.createGain();
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(o.gain, t + attack);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.linearRampToValueAtTime(o.gain, start + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + o.dur);
 
-  src.connect(filter);
-  filter.connect(g);
+  const lp = c.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 2400;
+  lp.Q.value = 0.4;
+
+  lp.connect(g);
   g.connect(master);
-  // random start point so no two crackles are the same slice of noise
-  src.start(t, Math.random() * 0.45, o.dur + 0.02);
-}
 
-/** a scatter of tiny, bright crackles — the crinkly part of paper */
-function crackles(
-  c: AudioContext,
-  t: number,
-  count: number,
-  spread: number,
-  loudness: number,
-) {
-  let at = t;
-  for (let i = 0; i < count; i++) {
-    at += 0.008 + Math.random() * spread;
-    burst(c, at, {
-      freq: 2500 + Math.random() * 4200,
-      q: 1 + Math.random() * 1.6,
-      dur: 0.01 + Math.random() * 0.025,
-      // fade out across the run, with per-crackle variation
-      gain: loudness * (0.35 + Math.random() * 0.65) * (1 - (i / count) * 0.55),
-    });
+  const partials: [number, number][] = [
+    [1, 1],
+    [2, 0.14],
+  ];
+  for (const [mult, level] of partials) {
+    const osc = c.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = o.freq * mult;
+    const pg = c.createGain();
+    pg.gain.value = level;
+    osc.connect(pg);
+    pg.connect(lp);
+    osc.start(start);
+    osc.stop(start + o.dur + 0.05);
   }
 }
+
+// a pentatonic set (C major pentatonic), so any two notes sound fine together
+const C5 = 523.25;
+const D5 = 587.33;
+const E5 = 659.25;
+const G5 = 783.99;
+const A5 = 880;
 
 const RECIPES: Record<SoundName, (c: AudioContext, t: number) => void> = {
-  /** quick crumple — for buttons */
+  /** buttons: one soft, short tap */
   rustle(c, t) {
-    crackles(c, t, 8, 0.03, 0.75);
+    tone(c, t, { freq: E5, dur: 0.18, gain: 0.5 });
   },
 
-  /** a crease being pressed flat: airy sweep down, crackles, soft pat */
+  /** closing: two falling notes */
   fold(c, t) {
-    burst(c, t, { freq: 4800, sweepTo: 1500, q: 0.7, dur: 0.17, gain: 0.3, attack: 0.02 });
-    crackles(c, t + 0.01, 6, 0.025, 0.7);
-    burst(c, t + 0.17, { freq: 220, q: 0.8, dur: 0.07, gain: 0.45 });
+    tone(c, t, { freq: G5, dur: 0.16, gain: 0.4 });
+    tone(c, t, { freq: D5, at: 0.07, dur: 0.24, gain: 0.45 });
   },
 
-  /** the reverse: crackles of the crease letting go, sweep opening up */
+  /** opening: two rising notes */
   unfold(c, t) {
-    crackles(c, t, 7, 0.02, 0.7);
-    burst(c, t + 0.03, { freq: 1600, sweepTo: 5000, q: 0.7, dur: 0.2, gain: 0.28, attack: 0.05 });
+    tone(c, t, { freq: D5, dur: 0.16, gain: 0.4 });
+    tone(c, t, { freq: G5, at: 0.07, dur: 0.24, gain: 0.45 });
   },
 
-  /** a page turning: one long swish with a couple of edge crackles */
+  /** navigation: a light, quick blip, the one you'll hear most, so the quietest */
   flip(c, t) {
-    burst(c, t, { freq: 1400, sweepTo: 4200, q: 0.6, dur: 0.24, gain: 0.3, attack: 0.07 });
-    crackles(c, t + 0.02, 3, 0.04, 0.5);
+    tone(c, t, { freq: A5, dur: 0.13, gain: 0.3, attack: 0.008 });
   },
 
-  /** ripping along a perforation: a rising rasp of dense crackles, then a snap */
+  /** downloads: a small three-note rising chime */
   tear(c, t) {
-    burst(c, t, { freq: 900, sweepTo: 3800, q: 0.5, dur: 0.34, gain: 0.22, attack: 0.04 });
-    crackles(c, t, 24, 0.012, 0.8);
-    burst(c, t + 0.34, { freq: 200, q: 0.8, dur: 0.06, gain: 0.35 });
+    tone(c, t, { freq: C5, dur: 0.2, gain: 0.4 });
+    tone(c, t, { freq: E5, at: 0.09, dur: 0.2, gain: 0.4 });
+    tone(c, t, { freq: G5, at: 0.18, dur: 0.38, gain: 0.45 });
   },
 };
 
