@@ -18,7 +18,7 @@ const SOUND_NAMES: readonly SoundName[] = ["rustle", "fold", "unfold", "flip", "
 const STORAGE_KEY = "portfolio-paper-sound";
 
 /** whether sound is on for a first-time visitor */
-export const DEFAULT_ENABLED = true;
+export const DEFAULT_ENABLED = false;
 /** overall loudness, 0 to 1. Kept low: these are a hint, not a notification */
 const MASTER_VOLUME = 0.22;
 /** ignore triggers closer together than this, so rapid clicks don't pile up */
