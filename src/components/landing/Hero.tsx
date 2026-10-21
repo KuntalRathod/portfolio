@@ -11,6 +11,7 @@ import { TickerNumber } from "@/components/paper/TickerNumber";
 import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import { InkTrail } from "@/components/landing/InkTrail";
 import SocialLinks from "@/components/common/SocialLinks";
+import { SummarizeStickers } from "@/components/landing/SummarizeStickers";
 
 const STACK = ["react", "node.js", "typescript", "ai", "system design"];
 
@@ -135,6 +136,9 @@ export default function Hero() {
                 className="size-16 object-contain"
               />
             </span>
+
+            {/* two logo stickers stuck on the frame's left edge, beside the photo and clear of the face */}
+            <SummarizeStickers className="absolute -left-5 top-[52%] z-20 lg:-left-8" />
 
             <div className="absolute -left-6 -top-7 z-10 hidden lg:block">
               <Stamp tone="green" dot pulse>

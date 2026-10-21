@@ -533,3 +533,37 @@
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   logo stickers (hero): die-cut vinyl look + peeling corner.
+   Motion (tilt, slap-on, drag) is handled in SummarizeStickers.tsx.
+------------------------------------------------------------------ */
+.sticker-vinyl {
+  padding: 3px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(28, 25, 23, 0.22),
+    2px 3px 0 rgba(28, 25, 23, 0.22);
+  transition: box-shadow 0.2s ease-out;
+}
+
+.sticker-vinyl:hover,
+.sticker-vinyl:focus-visible {
+  box-shadow:
+    0 0 0 1px rgba(28, 25, 23, 0.3),
+    3px 5px 0 rgba(28, 25, 23, 0.28);
+}
+
+/* a lifted corner: a small folded triangle in the top-right */
+.sticker-peel {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+  border-top-right-radius: 50%;
+  background: linear-gradient(225deg, #fff 45%, #d9d4c6 55%, #bdb7a7 100%);
+  box-shadow: -1px 1px 2px rgba(28, 25, 23, 0.3);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
