@@ -123,11 +123,12 @@ export default function Navbar() {
 
       <div className="relative">
         <div className="mx-auto flex h-11 w-full max-w-[1240px] items-stretch justify-between gap-2 px-4 sm:px-8">
-          {/* Strobi: full size, hanging a little over the bottom edge of the strip.
-              Own GPU layer and no CSS filter, so its animation loop does not
-              repaint the whole sticky header every frame. */}
+          {/* Strobi: full size, hanging a little over the bottom edge of the strip. */}
           <div className="relative w-[52px] shrink-0">
-            <div className="absolute left-0 top-0.5 z-10 transform-gpu will-change-transform">
+            {/* The original drop-shadow: it follows the sphere's real outline, so it always lines up.
+                The wrapper is its own GPU layer, so the filter is applied by the compositor
+                and Strobi's animation doesn't force the rest of the header to repaint. */}
+            <div className="absolute left-0 top-0.5 z-10 transform-gpu will-change-transform drop-shadow-[1px_2px_0_rgba(28,25,23,0.18)]">
               <StrobiAvatar size={52} />
             </div>
           </div>
