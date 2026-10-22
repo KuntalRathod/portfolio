@@ -18,6 +18,7 @@ export const FACTS = [
   `${siteConfig.author.name} — ${siteConfig.description}. Site: ${siteConfig.url}`,
   `Email ${siteConfig.author.email} · GitHub github.com/${siteConfig.author.github} · LinkedIn linkedin.com/in/${siteConfig.author.linkedin} · X @${siteConfig.author.twitter}`,
   `Résumé: ${resumeConfig.url}`,
+  `Location: Rajkot, Gujarat, India. Open to relocating anywhere in India (onsite roles included).`,
   ...education.map(
     (ed) =>
       `Education: ${ed.degree}, ${ed.institution}, ${ed.location} — ${ed.startYear}–${ed.endYear}.`,

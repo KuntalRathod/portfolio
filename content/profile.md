@@ -20,7 +20,7 @@ what you enjoy most, what kind of problems you like. -->
 
 ## Looking for
 
-Open to new opportunities (the site shows "available for work").
+Open to new opportunities (the site shows "available for work"). Based in Rajkot, Gujarat, and open to relocating anywhere in India, including onsite roles.
 
 <!-- Say what you want: roles (e.g. full-stack, backend, AI engineer), company
 stage, remote/hybrid/on-site, locations, notice period if you're comfortable

@@ -3,10 +3,13 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /**
- * The big three-line statement in the hero. Each line fades + slides up
- * on mount, staggered slightly, and once they've landed the hand-drawn
- * underline beneath "real world" draws itself in — like it's being
- * inked in right after the words show up.
+ * The big three-line statement in the hero: "I ship it, test it, own it."
+ * Three verbs a hiring manager screens for, each backed by something on the
+ * page: live products, 380+ automated tests, and solo-owned builds.
+ *
+ * Each line fades + slides up on mount, staggered slightly, and once they've
+ * landed the hand-drawn underline beneath "own it" draws itself in, like
+ * it's being inked in right after the words show up.
  * Falls back to a static, fully-visible render for reduced-motion users.
  */
 export function HeroHeadline() {
@@ -23,7 +26,7 @@ export function HeroHeadline() {
         transition={{ duration: 0.5, delay: lineDelay(0), ease: "easeOut" }}
         className="block"
       >
-        I build things
+        I ship it,
       </motion.span>
       <motion.span
         initial={reduceMotion ? undefined : { opacity: 0, y: 18 }}
@@ -31,7 +34,7 @@ export function HeroHeadline() {
         transition={{ duration: 0.5, delay: lineDelay(1), ease: "easeOut" }}
         className="block"
       >
-        that talk to
+        test it,
       </motion.span>
       <motion.span
         initial={reduceMotion ? undefined : { opacity: 0, y: 18 }}
@@ -39,9 +42,8 @@ export function HeroHeadline() {
         transition={{ duration: 0.5, delay: lineDelay(2), ease: "easeOut" }}
         className="block"
       >
-        the{" "}
         <span className="relative inline-block text-red">
-          real world
+          own it
           <svg
             aria-hidden
             viewBox="0 0 300 12"

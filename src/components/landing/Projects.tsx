@@ -10,7 +10,7 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative mx-auto w-full max-w-[1240px] px-5 py-16 sm:px-8 md:py-24"
+      className="relative mx-auto w-full max-w-[1240px] scroll-mt-14 px-5 py-16 sm:px-8 md:py-24"
     >
       <div className="relative">
         <SectionHeading

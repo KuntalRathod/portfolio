@@ -3,8 +3,7 @@ import { Link } from "next-view-transitions";
 
 import { HeroConfig } from "@/config/Hero";
 import { getYearsOfExperience } from "@/config/Experience";
-import { Annotation, Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/paper";
-import { HandwrittenText } from "@/components/paper/HandwrittenText";
+import { Arrow, Circled, Polaroid, Stamp, Tape } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
 import { StampReveal } from "@/components/paper/StampReveal";
 import { TickerNumber } from "@/components/paper/TickerNumber";
@@ -12,8 +11,6 @@ import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import { InkTrail } from "@/components/landing/InkTrail";
 import SocialLinks from "@/components/common/SocialLinks";
 import { SummarizeStickers } from "@/components/landing/SummarizeStickers";
-
-const STACK = ["react", "node.js", "typescript", "ai", "system design"];
 
 export default function Hero() {
   const yearsOfExperience = getYearsOfExperience();
@@ -27,17 +24,12 @@ export default function Hero() {
       <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
         {/* ---------------------------------------------------------- left */}
         <div className="lg:col-span-7">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h1 className="font-mono text-[0.95rem] font-bold uppercase tracking-[0.28em] text-ink">
-              Kuntal Rathod
+          {/* one intro line: who, what, and the experience stamp (no separate name label or subtitle) */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="font-mono text-[0.95rem] text-ink-soft">
+              Hi, I&apos;m <strong className="font-bold text-ink">Kuntal Rathod</strong>, a
+              full-stack developer.
             </h1>
-            <span className="label">curious about most of the stack</span>
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <p className="font-mono text-[0.78rem] lowercase text-ink-soft">
-              full-stack developer / web · backend · system design
-            </p>
             <StampReveal>
               <Stamp tone="blue" className="rotate-0">
                 <TickerNumber value={yearsOfExperience} delay={0.35} />+ yrs experience
@@ -50,24 +42,20 @@ export default function Hero() {
           {/* the big statement */}
           <HeroHeadline />
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
-            {STACK.map((tag) => (
-              <span
-                key={tag}
-                className="border border-ink/25 bg-paper-2 px-2 py-0.5 font-mono text-[0.7rem] lowercase text-ink-soft"
-              >
-                {tag}
-              </span>
-            ))}
-            <Annotation arrow="left" className="text-[1.05rem] text-blue">
-              <HandwrittenText text="apps, models & the systems behind them" delay={0.3} />
-            </Annotation>
-          </div>
-
-          <p className="mt-8 max-w-xl font-serif text-[1.05rem] leading-relaxed text-ink-soft">
-            I build production-grade web applications that scale. Specializing in
-            full-stack development, robust backend architectures, and
-            intelligent AI integrations.
+          <p className="mt-7 max-w-xl font-serif text-[1.05rem] leading-relaxed text-ink-soft">
+            Based in Rajkot, open to relocating anywhere in India. At
+            ThinkerSky I build financial and operational software with React,
+            Node.js and MySQL: multi-currency workflows, reporting and
+            approvals. On the side I ship{" "}
+            <Link href="/projects/paynudge" className="ink-link">
+              PayNudge
+            </Link>{" "}
+            (AI drafts the awkward invoice follow-up, you approve every send;
+            380+ automated tests) and{" "}
+            <Link href="/projects/paperkit" className="ink-link">
+              PaperKit
+            </Link>{" "}
+            (34 PDF tools that never upload your files).
           </p>
 
           {/* actions */}
@@ -98,6 +86,19 @@ export default function Hero() {
                 résumé
               </span>
             </Link>
+            <Link
+              href="/#projects"
+              data-sound="flip"
+              className="group relative overflow-hidden border-2 border-ink bg-paper-card px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_rgba(28,25,23,0.15)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-0 origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
+              <span className="relative transition-colors duration-300 group-hover:text-paper">
+                see my work ↓
+              </span>
+            </Link>
           </div>
 
           {/* socials, with hover-preview cards */}
@@ -110,7 +111,7 @@ export default function Hero() {
             <Tape className="left-1/2 -top-3 z-10 -translate-x-1/2" rotate={-3} />
             <Polaroid
               caption="Kuntal / 2026"
-              sub="webapps, ai & the systems behind them"
+              sub="starts with the user's problem"
               tilt={-2.2}
               signature
               signatureDelay={0.6}
@@ -147,15 +148,15 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* handwritten margin note */}
+          {/* handwritten margin note: points at the proof, doesn't repeat the pitch */}
           <div className="mt-10 flex items-start gap-2 pl-2 lg:mt-8 lg:justify-end lg:pr-6">
-            <Arrow dir="up" className="mt-1 h-4 w-8 text-ink-faint" />
+            <Arrow dir="down" className="mt-1 h-4 w-8 text-ink-faint" />
             <p className="hand max-w-[15rem] text-ink-soft">
-              <RevealText text="currently building AI-driven web products end to end — frontend, backend, and the" />{" "}
+              <RevealText text="don't take my word for it. live demos, source code and" />{" "}
               <Circled className="mx-1.5">
-                <RevealText text="architecture" delay={0.9} />
+                <RevealText text="case studies" delay={0.9} />
               </Circled>{" "}
-              <RevealText text="that holds it all together." delay={0.95} />
+              <RevealText text="are just below." delay={0.95} />
             </p>
           </div>
         </div>
