@@ -61,7 +61,7 @@ export default function StrobiAvatar({
       ref={avatarRef}
       defaultAnimation="listening"
       size={size}
-      ariaLabel="Strobi, a small procedural avatar"
+      ariaLabel="Pixel, a small procedural avatar"
       className={cn("shrink-0 select-none", className)}
     />
   );

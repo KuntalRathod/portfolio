@@ -117,8 +117,8 @@ export default function StrobiSpeaker() {
           type="button"
           onClick={toggle}
           aria-pressed={talking}
-          aria-label="Strobi's speech bubbles"
-          title={talking ? "click Strobi to quiet it" : "click Strobi to hear it talk"}
+          aria-label="Pixel's speech bubbles"
+          title={talking ? "click Pixel to quiet it" : "click Pixel to hear it talk"}
           className="block cursor-pointer rounded-full"
         >
           <StrobiAvatar size={60} onMood={onMood} />

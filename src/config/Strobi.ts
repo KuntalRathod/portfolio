@@ -10,7 +10,7 @@ export const strobiQuotes: Record<string, string[]> = {
   sleeping: ["zzz… one more commit…", "dreaming in TypeScript."],
   waking: ["morning! coffee first.", "booting up…"],
   idle: ["just vibing up here.", "scroll, I'll wait."],
-  listening: ["hi! I'm Strobi.", "go on, I'm listening."],
+  listening: ["hi! I'm Pixel.", "go on, I'm listening."],
   thinking: ["hmm, which index fits?", "thinking in systems…"],
   searching: ["hunting that one bug…", "grep-ing the codebase…"],
   working: ["shipping something small.", "heads down, building."],
