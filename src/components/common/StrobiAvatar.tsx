@@ -26,21 +26,31 @@ const SEQUENCE = [
 export default function StrobiAvatar({
   className,
   size = 52,
+  onMood,
 }: {
   className?: string;
   size?: number;
+  /** called with the mood's name whenever a new animation starts (and once on load) */
+  onMood?: (mood: string) => void;
 }) {
   const avatarRef = useRef<AvatarController>(null);
   const stepRef = useRef(0);
+  // always call the latest callback without restarting the timer below
+  const onMoodRef = useRef(onMood);
+  useEffect(() => {
+    onMoodRef.current = onMood;
+  }, [onMood]);
 
   useEffect(() => {
     const advance = () => {
       const next = SEQUENCE[stepRef.current % SEQUENCE.length];
       avatarRef.current?.play(next);
+      onMoodRef.current?.(next);
       stepRef.current += 1;
     };
 
     // "listening" is already playing via defaultAnimation, so just count it
+    onMoodRef.current?.("listening");
     stepRef.current = 1;
     const interval = setInterval(advance, STEP_MS);
     return () => clearInterval(interval);

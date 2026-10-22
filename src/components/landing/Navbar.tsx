@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
-import StrobiAvatar from "@/components/common/StrobiAvatar";
+import StrobiSpeaker from "@/components/common/StrobiSpeaker";
 import ViewCounter from "@/components/common/ViewCounter";
 import { SoundToggle } from "@/components/common/PaperSounds";
 import { Tape } from "@/components/paper";
@@ -125,12 +125,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-12 w-full max-w-[1240px] items-stretch justify-between gap-2 px-4 sm:px-8">
           {/* Strobi: full size, hanging a little over the bottom edge of the strip. */}
           <div className="relative w-[60px] shrink-0">
-            {/* The original drop-shadow: it follows the sphere's real outline, so it always lines up.
-                The wrapper is its own GPU layer, so the filter is applied by the compositor
-                and Strobi's animation doesn't force the rest of the header to repaint. */}
-            <div className="absolute left-0 top-0 z-10 transform-gpu will-change-transform drop-shadow-[1px_2px_0_rgba(28,25,23,0.18)]">
-              <StrobiAvatar size={60} />
-            </div>
+            <StrobiSpeaker />
           </div>
 
           <nav aria-label="Primary" className="hidden min-w-0 items-stretch sm:flex">
