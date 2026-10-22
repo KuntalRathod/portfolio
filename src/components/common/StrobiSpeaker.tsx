@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
+import { CloudBubble } from "@/components/common/CloudBubble";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
 import { strobiQuotes } from "@/config/Strobi";
 
@@ -134,19 +135,13 @@ export default function StrobiSpeaker() {
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: -3 }}
             transition={{ type: "spring", stiffness: 420, damping: 24 }}
-            style={{ transformOrigin: "24px 0" }}
-            className="pointer-events-none absolute left-0 top-[calc(100%+12px)] z-20 w-max max-w-[11.5rem] sm:max-w-[15rem]"
+            style={{ transformOrigin: "14px 0" }}
+            className="pointer-events-none absolute left-1 top-[calc(100%+20px)] z-20 w-max max-w-[min(18rem,calc(100vw-3rem))] -rotate-[1.5deg]"
           >
-            <div className="relative -rotate-[1.5deg] border border-ink bg-paper-card px-3 py-2 shadow-[2px_3px_0_rgba(28,25,23,0.18)]">
-              {/* the tail, pointing up at Strobi */}
-              <span
-                aria-hidden
-                className="absolute -top-[6px] left-5 size-3 rotate-45 border-l border-t border-ink bg-paper-card"
-              />
-              <p className="hand relative text-[1rem] leading-tight text-ink sm:text-[1.1rem]">
-                {line.text}
-              </p>
-            </div>
+            {/* the cloud draws itself tightly around the text, so there is no card to waste space */}
+            <CloudBubble>
+              <span className="hand block text-balance">{line.text}</span>
+            </CloudBubble>
           </motion.div>
         )}
       </AnimatePresence>
