@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CloudBubble } from "@/components/common/CloudBubble";
 import StrobiAvatar from "@/components/common/StrobiAvatar";
 import { strobiQuotes } from "@/config/Strobi";
+import { play } from "@/lib/paperSound";
 
 /** how long a bubble stays up, out of the 7s each mood lasts */
 const SHOW_MS = 4200;
@@ -72,6 +73,9 @@ export default function StrobiSpeaker() {
     lastText.current = text;
     idRef.current += 1;
     setLine({ text, id: idRef.current });
+    // the bubble just appeared on screen — this is a no-op if sound is off,
+    // play() checks the preference itself
+    play("message");
     if (hideTimer.current) clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setLine(null), SHOW_MS);
   }, []);

@@ -12,6 +12,20 @@ import { InkTrail } from "@/components/landing/InkTrail";
 import SocialLinks from "@/components/common/SocialLinks";
 import { SummarizeStickers } from "@/components/landing/SummarizeStickers";
 
+/**
+ * A highlighter swipe across the lower half of a phrase, like a marker pass
+ * on printed paper. `bg-transparent` cancels the browser's default solid
+ * yellow for <mark>, and `box-decoration-break: clone` keeps the swipe intact
+ * when the phrase wraps onto a second line.
+ */
+function Mark({ children }: { children: React.ReactNode }) {
+  return (
+    <mark className="-mx-0.5 rounded-[2px] bg-transparent bg-[linear-gradient(transparent_52%,rgba(246,224,122,0.9)_52%)] px-0.5 text-ink [box-decoration-break:clone]">
+      {children}
+    </mark>
+  );
+}
+
 export default function Hero() {
   const yearsOfExperience = getYearsOfExperience();
 
@@ -43,19 +57,28 @@ export default function Hero() {
           <HeroHeadline />
 
           <p className="mt-7 max-w-xl font-serif text-[1.05rem] leading-relaxed text-ink-soft">
-            Based in Rajkot, open to relocating anywhere in India. At
-            ThinkerSky I build financial and operational software with React,
-            Node.js and MySQL: multi-currency workflows, reporting and
-            approvals. On the side I ship{" "}
+            Based in Rajkot,{" "}
+            <Mark>open to relocating anywhere in India</Mark>. At{" "}
+            <a
+              href="https://thinkerskytech.com"
+              target="_blank"
+              rel="noreferrer"
+              className="ink-link font-semibold text-ink"
+            >
+              ThinkerSky
+            </a>{" "}
+            I build
+            financial and operational software with React, Node.js and MySQL:
+            multi-currency workflows, reporting and approvals. On the side I ship{" "}
             <Link href="/projects/paynudge" className="ink-link">
               PayNudge
             </Link>{" "}
-            (AI drafts the awkward invoice follow-up, you approve every send;
-            380+ automated tests) and{" "}
+            (AI drafts the awkward invoice follow-up, you approve every send;{" "}
+            <Mark>380+ automated tests</Mark>) and{" "}
             <Link href="/projects/paperkit" className="ink-link">
               PaperKit
             </Link>{" "}
-            (34 PDF tools that never upload your files).
+            (34 PDF tools that <Mark>never upload your files</Mark>).
           </p>
 
           {/* actions */}

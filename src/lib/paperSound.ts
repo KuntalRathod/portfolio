@@ -8,13 +8,23 @@
  * Browsers only allow audio after a user gesture, so these are triggered
  * exclusively from clicks (see installClickSounds), never on scroll/load.
  *
+ * The one exception is "message" (Pixel's speech bubble), which plays a real
+ * audio file from /public/sounds and falls back to a synthesized tone.
+ *
  * The names ("rustle", "fold", ...) are kept so every data-sound attribute
  * in the app keeps working unchanged.
  */
 
-export type SoundName = "rustle" | "fold" | "unfold" | "flip" | "tear";
+export type SoundName = "rustle" | "fold" | "unfold" | "flip" | "tear" | "message";
 
-const SOUND_NAMES: readonly SoundName[] = ["rustle", "fold", "unfold", "flip", "tear"];
+const SOUND_NAMES: readonly SoundName[] = [
+  "rustle",
+  "fold",
+  "unfold",
+  "flip",
+  "tear",
+  "message",
+];
 const STORAGE_KEY = "portfolio-paper-sound";
 
 /** whether sound is on for a first-time visitor */
@@ -58,6 +68,9 @@ export function setSoundEnabled(value: boolean) {
     // private mode etc. — the preference just won't persist
   }
   listeners.forEach((l) => l());
+  // switching sound on is a click, so it is safe to create the audio context
+  // now and start loading the message sample, ready for the first bubble
+  if (value && typeof window !== "undefined") getContext();
 }
 
 /* --------------------------------------------------------------- audio */
@@ -65,6 +78,32 @@ export function setSoundEnabled(value: boolean) {
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let lastPlayed = 0;
+
+/* A real audio file for the "message" sound (Pixel's speech bubble). It is
+   decoded once and kept; until it has loaded, or if it fails to load, the
+   synthesized "message" recipe below plays instead, so there is always a sound. */
+const MESSAGE_SRC = "/sounds/discord-notification.mp3";
+/** loudness of the sample alone, 0 to 1 (it skips the quiet master gain meant for the soft synth tones) */
+const MESSAGE_VOLUME = 1;
+let messageBuffer: AudioBuffer | null = null;
+let messageRequested = false;
+
+function loadMessageSound(c: AudioContext) {
+  if (messageRequested) return;
+  messageRequested = true; // one attempt only; on failure the synth tone stays
+  fetch(MESSAGE_SRC)
+    .then((res) => {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.arrayBuffer();
+    })
+    .then((data) => c.decodeAudioData(data))
+    .then((buffer) => {
+      messageBuffer = buffer;
+    })
+    .catch(() => {
+      // missing or undecodable file: keep using the synthesized tone
+    });
+}
 
 function getContext(): AudioContext | null {
   if (ctx) return ctx;
@@ -80,6 +119,8 @@ function getContext(): AudioContext | null {
   master = ctx.createGain();
   master.gain.value = MASTER_VOLUME;
   master.connect(ctx.destination);
+
+  loadMessageSound(ctx);
 
   return ctx;
 }
@@ -171,6 +212,14 @@ const RECIPES: Record<SoundName, (c: AudioContext, t: number) => void> = {
     tone(c, t, { freq: E5, at: 0.09, dur: 0.2, gain: 0.4 });
     tone(c, t, { freq: G5, at: 0.18, dur: 0.38, gain: 0.45 });
   },
+
+  /** Pixel's speech bubble has appeared: a bright two-note "ding-dong" in
+   *  the shape of the familiar iOS text tone (higher note, then lower),
+   *  built from this file's own synthesized tone — no sampled/ripped audio */
+  message(c, t) {
+    tone(c, t, { freq: 1318.5, dur: 0.16, gain: 0.45, attack: 0.004 });
+    tone(c, t, { freq: 987.77, at: 0.1, dur: 0.22, gain: 0.4, attack: 0.004 });
+  },
 };
 
 export function play(name: SoundName) {
@@ -183,6 +232,17 @@ export function play(name: SoundName) {
   const c = getContext();
   if (!c) return;
   if (c.state === "suspended") void c.resume();
+
+  if (name === "message" && messageBuffer) {
+    const src = c.createBufferSource();
+    src.buffer = messageBuffer;
+    const gain = c.createGain();
+    gain.gain.value = MESSAGE_VOLUME;
+    src.connect(gain);
+    gain.connect(c.destination);
+    src.start();
+    return;
+  }
 
   RECIPES[name](c, c.currentTime + 0.005);
 }
