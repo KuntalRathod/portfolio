@@ -104,24 +104,48 @@ export function ExperienceEntry({ exp, index }: { exp: Experience; index: number
         ))}
       </ul>
 
-      {/* the notes themselves */}
-      <details open={index === 0} className="group/notes mt-7">
-        <summary className="flex w-fit cursor-pointer list-none items-center gap-2 font-mono text-[0.82rem] uppercase tracking-[0.16em] text-red marker:content-['']">
-          <span
-            aria-hidden
-            className="inline-flex size-4 items-center justify-center border border-red text-[0.75rem] leading-none transition-transform group-open/notes:rotate-45"
-          >
-            +
-          </span>
-          {/* highlighter swipe behind the label */}
-          <span className="relative">
+      {/* the notes themselves: closed by default. The whole summary is the click
+          target, and while closed it shows a nudge to open it plus a faded peek
+          at the first note, so it's obvious there's more underneath. */}
+      <details className="group/notes mt-7">
+        <summary className="group/summary block w-fit max-w-full cursor-pointer list-none marker:content-['']">
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.82rem] uppercase tracking-[0.16em] text-red">
+            <span className="flex items-center gap-2">
+              <span
+                aria-hidden
+                className="relative inline-flex size-4 items-center justify-center border border-red text-[0.75rem] leading-none transition-transform group-open/notes:rotate-45"
+              >
+                +
+                {/* a soft ring that pulses outward while the notes are closed */}
+                <span className="pointer-events-none absolute inset-[-3px] animate-ping border border-red/50 group-open/notes:hidden" />
+              </span>
+              {/* highlighter swipe behind the label */}
+              <span className="relative">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-[-3px] bottom-0 top-1/2 -z-0 -skew-x-6 bg-red/10 transition-colors group-hover/summary:bg-red/20 group-open/notes:bg-red/15"
+                />
+                <span className="relative z-10">
+                  technical notes ({exp.description.length})
+                </span>
+              </span>
+            </span>
+
+            {/* handwritten nudge, gone once opened */}
             <span
               aria-hidden
-              className="absolute inset-x-[-3px] bottom-0 top-1/2 -z-0 -skew-x-6 bg-red/10 group-open/notes:bg-red/15"
-            />
-            <span className="relative z-10">
-              technical notes ({exp.description.length})
+              className="hand normal-case tracking-normal text-[1.05rem] text-blue transition-transform group-hover/summary:translate-x-1 group-open/notes:hidden"
+            >
+              tap to read the details →
             </span>
+          </span>
+
+          {/* faded peek at the first note, so the card visibly has more to say */}
+          <span
+            aria-hidden
+            className="mt-3 block max-h-[3.6rem] max-w-prose overflow-hidden font-serif text-[1.0625rem] leading-[1.7] text-ink-soft [mask-image:linear-gradient(to_bottom,black_25%,transparent)] group-open/notes:hidden"
+          >
+            {exp.description[0]}
           </span>
         </summary>
 
