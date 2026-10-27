@@ -415,6 +415,7 @@ export const projects: Projects[] = [
     colorTheme: "amber",
     isCompleted: true,
     gitHub: "https://github.com/KuntalRathod/FreshKart",
+    liveLink: "https://freshkart-2b3q.onrender.com",
     technologies: [
       { name: "React.js", icon: <Icon icon="logos:react" className="size-5" /> },
       { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
