@@ -1,7 +1,9 @@
 /**
- * Hand-drawn bot head — same pen as Arrow/Circled in components/paper.
- * Thin stroke, currentColor, corners deliberately not quite square so it
- * reads as a margin doodle rather than a product icon.
+ * Hand-drawn chat-bot: the "head" is a speech bubble (tail and all) with a
+ * small antenna on top, so the shape itself says both "bot" and "chat" at
+ * once instead of being a generic robot head. Same pen as Arrow/Circled in
+ * components/paper — thin stroke, currentColor, corners deliberately not
+ * quite square so it reads as a margin doodle rather than a product icon.
  */
 export function BotIcon({ className }: { className?: string }) {
   return (
@@ -15,22 +17,21 @@ export function BotIcon({ className }: { className?: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {/* antenna */}
-      <path d="M16 5.6v3.1" />
-      <circle cx="16" cy="4" r="1.6" />
-      {/* head — an open path, so the corners stay loose */}
-      <path d="M8.6 9.1h14.9c1 0 1.7.7 1.7 1.6v10.6c0 .9-.8 1.7-1.8 1.6H8.6c-1 0-1.7-.7-1.7-1.6V10.6c0-.9.7-1.5 1.7-1.5Z" />
+      {/* antenna, with a little blip like it's actively listening */}
+      <path d="M16.3 5.3v2.9" />
+      <circle cx="16.3" cy="4" r="1.5" />
+      <path d="M20.3 4.6c.9.5 1.5 1.3 1.7 2.3" className="opacity-70" />
+
+      {/* head: a speech bubble, tail pointing down-left — an open path, so the
+          corners stay loose and hand-drawn rather than geometrically exact */}
+      <path d="M8.4 8.6h15.3c1.6 0 2.8 1.1 2.8 2.6v9.3c0 1.5-1.2 2.6-2.8 2.6h-9l-3.9 3.9c-.4.4-1 .1-1-.5v-3.4H8.4c-1.6 0-2.7-1.1-2.7-2.6v-9.3c0-1.5 1.1-2.6 2.7-2.6Z" />
+
       {/* eyes — slightly different sizes, like they were drawn freehand */}
-      <path d="M12.3 14v2.5" />
-      <path d="M19.8 13.8v2.8" />
+      <path d="M12.6 13.4v2.6" />
+      <path d="M20 13.2v2.9" />
+
       {/* mouth */}
-      <path d="M12.5 19.4c1.2.7 2.3 1 3.5 1s2.3-.3 3.5-1.1" />
-      {/* ears */}
-      <path d="M6.9 13.4H5.1" />
-      <path d="M25.2 13.3h1.8" />
-      {/* shoulders */}
-      <path d="M9.4 28.4c1.3-2.1 3.8-3.4 6.7-3.4s5.4 1.3 6.7 3.4" />
-      <path d="M13.6 23v2M18.6 22.9v2.1" />
+      <path d="M12.8 18.5c1.2.7 2.3 1 3.5 1s2.3-.3 3.4-1.1" />
     </svg>
   );
 }
