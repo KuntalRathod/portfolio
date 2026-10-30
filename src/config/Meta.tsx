@@ -1,3 +1,12 @@
+/**
+ * Social platforms (WhatsApp, LinkedIn, X, Slack, ...) cache a link's
+ * preview image by URL for days/weeks and won't re-fetch it just because
+ * the file on disk changed. Bump this version string every time any image
+ * referenced below is replaced, so the URL itself changes and every
+ * platform is forced to grab the new file instead of serving its cached copy.
+ */
+const OG_IMAGE_VERSION = "2";
+
 export interface PageMeta {
   title: string;
   description: string;
@@ -85,6 +94,12 @@ export function getPageMetadata(pathname: string): PageMeta {
   return pageMetaData[pathname] || pageMetaData["/"];
 }
 
+/** appends the cache-busting version to a meta-image path */
+function withVersion(path: string): string {
+  const sep = path.includes("?") ? "&" : "?";
+  return `${path}${sep}v=${OG_IMAGE_VERSION}`;
+}
+
 // Helper function to generate complete metadata object for Next.js
 export function generateMetadata(pathname: string) {
   const pageMeta = getPageMetadata(pathname);
@@ -104,7 +119,7 @@ export function generateMetadata(pathname: string) {
       siteName: siteConfig.title,
       images: [
         {
-          url: pageMeta.image || siteConfig.image,
+          url: withVersion(pageMeta.image || siteConfig.image),
           width: 1200,
           height: 630,
           alt: pageMeta.title,
@@ -116,7 +131,7 @@ export function generateMetadata(pathname: string) {
       title: pageMeta.title,
       description: pageMeta.description,
       creator: siteConfig.author.twitter,
-      images: [pageMeta.image || siteConfig.image],
+      images: [withVersion(pageMeta.image || siteConfig.image)],
     },
     robots: {
       index: true,
