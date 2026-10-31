@@ -20,9 +20,8 @@ const navLinks = [
 const SECTION_IDS = navLinks.map((l) => l.href.split("#")[1]);
 
 /**
- * A ruler strip: ink tick marks run along the bottom edge, a yellow
- * highlighter glows up behind the current link, and a small red needle
- * fades in on the ruler under it. Strobi hangs off the left end like
+ * A ruler strip: ink tick marks run along the bottom edge, and a small red
+ * needle marks the current link. Nothing else changes on active, to stay minimal. Strobi hangs off the left end like
  * a sticker stuck over the edge. One slim row on every screen size.
  */
 export default function Navbar() {
@@ -99,7 +98,13 @@ export default function Navbar() {
     };
 
     if (lenis) {
-      lenis.scrollTo(target, { offset, duration: 0.9, onComplete: release });
+      lenis.scrollTo(target, {
+        offset,
+        duration: 0.55,
+        // ease-out quart: leaves fast, settles gently, so a click feels immediate
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+        onComplete: release,
+      });
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY + offset;
       window.scrollTo({ top, behavior: "smooth" });
@@ -107,7 +112,7 @@ export default function Navbar() {
 
     // Lenis skips onComplete if the visitor grabs the wheel mid-jump, and the
     // native path has no callback at all, so always release after the jump.
-    window.setTimeout(release, 1100);
+    window.setTimeout(release, 750);
 
     history.pushState(null, "", href);
   };
@@ -134,22 +139,12 @@ export default function Navbar() {
                 const id = href.split("#")[1];
                 const isActive = active === id;
                 return (
-                  <li key={href} className="group relative isolate flex">
-                    {/* highlighter: stays put and glows up in place (opacity + scale only, nothing slides) */}
+                  <li key={href} className="group relative flex">
+                    {/* the only active marker: a small red needle on the ruler, in and out quickly */}
                     <span
                       aria-hidden
                       className={cn(
-                        "pointer-events-none absolute inset-x-0.5 inset-y-1.5 -z-10 origin-center -skew-x-6 bg-[#f6e07a] transition-[opacity,transform,box-shadow] duration-200 ease-out",
-                        isActive
-                          ? "scale-100 opacity-100 shadow-[0_0_14px_3px_rgba(246,224,122,0.75)]"
-                          : "scale-x-50 scale-y-75 opacity-0 group-hover:scale-100 group-hover:opacity-60 group-hover:shadow-[0_0_10px_2px_rgba(246,224,122,0.55)]",
-                      )}
-                    />
-                    {/* ruler needle fades up under the current link */}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "pointer-events-none absolute bottom-0 left-1/2 -ml-[5px] h-0 w-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-red transition-[opacity,transform] duration-200 ease-out",
+                        "pointer-events-none absolute bottom-0 left-1/2 -ml-[5px] h-0 w-0 border-x-[5px] border-b-[7px] border-x-transparent border-b-red transition-[opacity,transform] duration-100 ease-out",
                         isActive ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
                       )}
                     />
@@ -160,7 +155,7 @@ export default function Navbar() {
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
                         // same weight in every state: a bold swap resized the link and shoved its neighbours
-                        "flex items-center px-1 font-mono text-[0.74rem] capitalize transition-colors duration-150 sm:px-3 sm:text-[0.85rem]",
+                        "flex items-center px-1 font-mono text-[0.74rem] capitalize transition-colors duration-100 sm:px-3 sm:text-[0.85rem]",
                         isActive ? "text-ink" : "text-ink-soft group-hover:text-ink",
                       )}
                     >
@@ -248,14 +243,8 @@ export default function Navbar() {
                             data-sound="flip"
                             onClick={(e) => handleNavClick(e, href)}
                             aria-current={isActive ? "true" : undefined}
-                            className="relative isolate flex items-baseline gap-3 py-2.5"
+                            className="flex items-baseline gap-3 py-2.5"
                           >
-                            {isActive && (
-                              <span
-                                aria-hidden
-                                className="absolute inset-y-2 -left-1 -z-10 w-28 -skew-x-6 bg-[#f6e07a]"
-                              />
-                            )}
                             <span className="w-5 font-mono text-[0.65rem] tabular-nums text-blue">
                               {String(i + 1).padStart(2, "0")}
                             </span>
