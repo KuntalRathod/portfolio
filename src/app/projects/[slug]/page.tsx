@@ -26,11 +26,22 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const title = `${project.name} — case study — ${siteConfig.name}`;
   const description = project.caseStudy?.tagline ?? project.description;
 
+  const path = `/projects/${slug}`;
+  const image = [{ url: project.image, width: 1200, height: 630, alt: title }];
+
   return {
     title,
     description,
-    openGraph: { title, description, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
+    alternates: { canonical: `${siteConfig.url}${path}` },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      url: `${siteConfig.url}${path}`,
+      siteName: siteConfig.title,
+      images: image,
+    },
+    twitter: { card: "summary_large_image", title, description, images: [project.image] },
   };
 }
 
