@@ -12,7 +12,8 @@ import KeyboardShortcuts from "@/components/common/KeyboardShortcuts";
 import { PaperSounds } from "@/components/common/PaperSounds";
 import ScrollToTop from "@/components/common/ScrollToTop";
 import SmoothScroll from "@/components/common/SmoothScroll";
-import { generateMetadata as getMetadata } from "@/config/Meta";
+import JsonLd from "@/components/common/JsonLd";
+import { generateMetadata as getMetadata, siteConfig } from "@/config/Meta";
 import AskKuntal from "@/components/chat/AskKuntal";
 import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/landing/Navbar";
@@ -25,6 +26,46 @@ const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500", "600"], style: ["normal", "italic"], variable: "--font-cormorant-garamond", display: "swap" });
 
 export const metadata = getMetadata("/");
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: `${siteConfig.name} - ${siteConfig.title}`,
+      inLanguage: "en",
+      publisher: { "@id": `${siteConfig.url}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#person`,
+      name: siteConfig.author.name,
+      url: siteConfig.url,
+      jobTitle: "Full-Stack Developer",
+      email: `mailto:${siteConfig.author.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Rajkot",
+        addressRegion: "Gujarat",
+        addressCountry: "IN",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "ThinkerSky Technologies Pvt. Ltd.",
+        url: "https://thinkerskytech.com",
+      },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Darshan University" },
+      knowsAbout: ["React", "Next.js", "Node.js", "TypeScript", "SQL"],
+      sameAs: [
+        `https://github.com/${siteConfig.author.github}`,
+        `https://www.linkedin.com/in/${siteConfig.author.linkedin}`,
+        `https://x.com/${siteConfig.author.twitter}`,
+      ],
+    },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -42,6 +83,7 @@ export default function RootLayout({
           {/* paper, not #ffffff */}
           <div aria-hidden className="texture-fibres" />
           <div aria-hidden className="texture-grain" />
+          <JsonLd data={siteJsonLd} />
           <PaperSounds />
           <KeyboardShortcuts />
 
