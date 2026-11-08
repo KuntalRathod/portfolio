@@ -134,7 +134,7 @@ export default function Hero() {
             <Tape className="left-1/2 -top-3 z-10 -translate-x-1/2" rotate={-3} />
             <Polaroid
               caption="Kuntal / 2026"
-              sub="starts with the user's problem"
+              sub="engineering, design & product, starting with the user's problem"
               tilt={-2.2}
               signature
               signatureDelay={0.6}
