@@ -134,7 +134,7 @@ export default function Hero() {
             <Tape className="left-1/2 -top-3 z-10 -translate-x-1/2" rotate={-3} />
             <Polaroid
               caption="Kuntal / 2026"
-              sub="engineering, design & product, starting with the user's problem"
+              sub="starts with the user's problem"
               tilt={-2.2}
               signature
               signatureDelay={0.6}
@@ -149,6 +149,19 @@ export default function Hero() {
                 className="aspect-[5/6] w-full object-cover object-center saturate-[0.85] contrast-[1.03] sepia-[0.12]"
               />
             </Polaroid>
+
+            {/* three stamps pressed onto the photo's top-right corner: the range, at a glance */}
+            <div className="absolute -right-3 top-10 z-10 flex flex-col items-end gap-1.5">
+              <Stamp tone="blue" className="rotate-[-4deg] bg-paper-card/90">
+                engineering
+              </Stamp>
+              <Stamp tone="red" className="rotate-[2deg] bg-paper-card/90">
+                design
+              </Stamp>
+              <Stamp tone="mustard" className="rotate-[-2deg] bg-paper-card/90">
+                product
+              </Stamp>
+            </div>
 
             {/* the india badge, stuck on like a sticker */}
             <span className="sticker absolute -bottom-7 -right-6 z-10 rotate-[-8deg] drop-shadow-[2px_2px_0_rgba(28,25,23,0.2)]">
