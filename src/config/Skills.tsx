@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/common/Icon";
 
 export type SkillCategory =
     | "Languages"

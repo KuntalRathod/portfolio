@@ -2,6 +2,7 @@
 
 import "react-activity-calendar/tooltips.css";
 import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 
 import { githubConfig } from "@/config/Github";
 import { Annotation, Paper, SectionHeading, Stamp } from "@/components/paper";
@@ -21,10 +22,37 @@ const GitHubCalendar = dynamic(
   },
 );
 
+const calendarPlaceholder = (
+  <div className="flex items-center justify-center gap-2 py-10">
+    <PencilScribble label={githubConfig.loadingState.title} />
+  </div>
+);
+
 /** paper-friendly greens, darkest = busiest */
 const PAPER_SCALE = ["#e3dac4", "#c9d6ae", "#a2bd86", "#6d9560", "#3f6b3c"];
 
 export default function Activity() {
+  // the calendar's code and its GitHub request only start once the section is
+  // about to scroll into view, so they don't compete with the first paint
+  const holderRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = holderRef.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
   return (
     <section
       aria-labelledby="activity-title"
@@ -53,9 +81,10 @@ export default function Activity() {
             </a>
           </div>
 
-          <div className="printout mt-6 overflow-x-auto pb-2 text-ink-soft">
+          <div ref={holderRef} className="printout mt-6 overflow-x-auto pb-2 text-ink-soft">
             <div className="min-w-[720px]">
-              <GitHubCalendar
+              {!near && calendarPlaceholder}
+              {near && <GitHubCalendar
                 username={githubConfig.username}
                 colorScheme="light"
                 theme={{ light: PAPER_SCALE, dark: PAPER_SCALE }}
@@ -77,7 +106,7 @@ export default function Activity() {
                     },
                   },
                 }}
-              />
+              />}
             </div>
           </div>
 

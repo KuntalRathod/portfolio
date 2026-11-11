@@ -34,7 +34,8 @@ export function RevealText({
   }
 
   return (
-    <span className={cn(className)} aria-label={text}>
+    <span className={cn(className)}>
+      <span className="sr-only">{text}</span>
       {words.map((word, i) => (
         <motion.span
           key={i}

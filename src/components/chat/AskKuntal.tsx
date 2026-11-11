@@ -18,6 +18,7 @@ export default function AskKuntal() {
   const [busy, setBusy] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
 
   /* the "/" keyboard shortcut (see KeyboardShortcuts) asks us to open */
@@ -35,9 +36,18 @@ export default function AskKuntal() {
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
+    const launcher = launcherRef.current;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      // the panel is unmounting: hand focus back to the launcher instead of
+      // dropping keyboard users onto <body>
+      const a = document.activeElement;
+      if (!a || a === document.body || a.closest('[role="dialog"]')) {
+        launcher?.focus();
+      }
+    };
   }, [open]);
 
   /* stick to the bottom as tokens arrive */
@@ -100,11 +110,12 @@ export default function AskKuntal() {
     <div className="fixed right-2 bottom-4 z-40 flex flex-col-reverse items-end gap-2 sm:right-4 sm:bottom-6">
       {/* ----------------------------------------------------- launcher */}
       <button
+        ref={launcherRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         data-sound={open ? "fold" : "unfold"}
         aria-expanded={open}
-        aria-label={open ? "close the chat" : `${chatConfig.name} — chat`}
+        aria-label={open ? "close the chat" : `${chatConfig.launcherNote} — chat with Kuntal`}
         className="paper tilt block shrink-0 px-2 pt-2 pb-1.5"
         style={{ ["--tilt" as string]: "-2.5deg" }}
       >

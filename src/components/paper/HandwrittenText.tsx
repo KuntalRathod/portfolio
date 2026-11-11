@@ -30,7 +30,8 @@ export function HandwrittenText({
   }
 
   return (
-    <span className={cn("inline-block", className)} aria-label={text}>
+    <span className={cn("inline-block", className)}>
+      <span className="sr-only">{text}</span>
       {letters.map((letter, i) => (
         <motion.span
           key={i}

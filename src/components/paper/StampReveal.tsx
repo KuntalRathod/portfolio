@@ -15,10 +15,13 @@ export function StampReveal({
   children,
   className,
   delay = 0,
+  soft = false,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  /** a small, quick "thunk" (little scale, no spin) instead of the big slam */
+  soft?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -28,15 +31,15 @@ export function StampReveal({
 
   return (
     <motion.span
-      initial={{ opacity: 0, scale: 2.4, rotate: -14 }}
-      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+      initial={soft ? { opacity: 0, scale: 1.3 } : { opacity: 0, scale: 2.4, rotate: -14 }}
+      whileInView={soft ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1, rotate: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{
         delay,
         duration: 0.45,
         type: "spring",
-        stiffness: 340,
-        damping: 16,
+        stiffness: soft ? 520 : 340,
+        damping: soft ? 22 : 16,
       }}
       className={cn("inline-block", className)}
     >

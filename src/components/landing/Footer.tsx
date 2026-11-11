@@ -1,5 +1,5 @@
 import { Link } from "next-view-transitions";
-import { Icon } from "@iconify/react";
+import { Icon } from "@/components/common/Icon";
 
 import SocialLinks from "@/components/common/SocialLinks";
 import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";

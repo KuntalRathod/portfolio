@@ -18,8 +18,21 @@ import {
 } from "@/components/ui/accordion";
 import { PaperImage } from "@/components/common/PaperImage";
 import { RevealText } from "@/components/paper/RevealText";
+import { TickerNumber } from "@/components/paper/TickerNumber";
 import { PhotoStack } from "@/components/Projects/PhotoStack";
 import { cn } from "@/lib/utils";
+
+/** "380+" -> counts up to 380 and keeps the "+"; "100%" and "8%" work the same */
+function CountValue({ value }: { value: string }) {
+  const m = value.match(/^(\d+(?:\.\d+)?)(.*)$/);
+  if (!m) return <>{value}</>;
+  return (
+    <>
+      <TickerNumber value={m[1]} duration={1} />
+      {m[2]}
+    </>
+  );
+}
 
 export default function CaseStudyView({ project }: { project: Projects }) {
   const cs = project.caseStudy;
@@ -107,7 +120,7 @@ export default function CaseStudyView({ project }: { project: Projects }) {
               className="border border-ink/20 bg-paper-card px-3 py-4 text-center shadow-[2px_2px_0_rgba(28,25,23,0.1)]"
             >
               <p className="font-display text-[clamp(1.5rem,4vw,2.1rem)] leading-none text-ink">
-                {s.value}
+                <CountValue value={s.value} />
               </p>
               <p className="mt-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-ink-faint">
                 {s.label}

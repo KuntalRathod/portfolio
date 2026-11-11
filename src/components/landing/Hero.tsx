@@ -152,15 +152,21 @@ export default function Hero() {
 
             {/* three stamps pressed onto the photo's top-right corner: the range, at a glance */}
             <div className="absolute -right-3 top-10 z-10 flex flex-col items-end gap-1.5">
-              <Stamp tone="blue" className="rotate-[-4deg] bg-paper-card/90">
-                engineering
-              </Stamp>
-              <Stamp tone="red" className="rotate-[2deg] bg-paper-card/90">
-                design
-              </Stamp>
-              <Stamp tone="mustard" className="rotate-[-2deg] bg-paper-card/90">
-                product
-              </Stamp>
+              <StampReveal soft delay={0.9}>
+                <Stamp tone="blue" className="rotate-[-4deg] bg-paper-card/90">
+                  engineering
+                </Stamp>
+              </StampReveal>
+              <StampReveal soft delay={1.05}>
+                <Stamp tone="red" className="rotate-[2deg] bg-paper-card/90">
+                  design
+                </Stamp>
+              </StampReveal>
+              <StampReveal soft delay={1.2}>
+                <Stamp tone="mustard" className="rotate-[-2deg] bg-paper-card/90">
+                  product
+                </Stamp>
+              </StampReveal>
             </div>
 
             {/* the india badge, stuck on like a sticker */}
