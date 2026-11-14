@@ -95,7 +95,7 @@ export default function NotFound() {
               href="/"
               className="border-2 border-ink bg-ink px-4 py-2 font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-paper shadow-[3px_3px_0_rgba(28,25,23,0.25)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
-              back 
+              back to home ↗
             </Link>
           </div>
         </Paper>
