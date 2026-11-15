@@ -19,6 +19,7 @@ import {
 import { PaperImage } from "@/components/common/PaperImage";
 import { RevealText } from "@/components/paper/RevealText";
 import { TickerNumber } from "@/components/paper/TickerNumber";
+import { ApprovalDemo } from "@/components/Projects/ApprovalDemo";
 import { PhotoStack } from "@/components/Projects/PhotoStack";
 import { cn } from "@/lib/utils";
 
@@ -174,6 +175,14 @@ export default function CaseStudyView({ project }: { project: Projects }) {
           ))}
         </ol>
       </section>
+
+      {/* ------------------------------------------- try the approval step */}
+      {project.slug === "paynudge" && (
+        <section className="mt-14">
+          <Header index="try it" label="the approval step" note="nothing is actually sent" />
+          <ApprovalDemo className="mt-5" />
+        </section>
+      )}
 
       {/* -------------------------------------------------- architecture */}
       {cs.stack.length > 0 && (
