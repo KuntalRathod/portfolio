@@ -13,17 +13,11 @@ import SocialLinks from "@/components/common/SocialLinks";
 import { SummarizeStickers } from "@/components/landing/SummarizeStickers";
 
 /**
- * A highlighter swipe across the lower half of a phrase, like a marker pass
- * on printed paper. `bg-transparent` cancels the browser's default solid
- * yellow for <mark>, and `box-decoration-break: clone` keeps the swipe intact
- * when the phrase wraps onto a second line.
+ * Key phrases in the intro paragraph: no background, just a touch more
+ * weight and the full ink colour, so they stand out without any decoration.
  */
 function Mark({ children }: { children: React.ReactNode }) {
-  return (
-    <mark className="-mx-0.5 rounded-[2px] bg-transparent bg-[linear-gradient(transparent_52%,rgba(246,224,122,0.9)_52%)] px-0.5 text-ink [box-decoration-break:clone]">
-      {children}
-    </mark>
-  );
+  return <span className="font-medium text-ink">{children}</span>;
 }
 
 export default function Hero() {
