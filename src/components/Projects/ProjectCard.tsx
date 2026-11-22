@@ -2,7 +2,7 @@ import { Link } from "next-view-transitions";
 
 import { PaperImage } from "@/components/common/PaperImage";
 import { type Projects } from "@/config/Projects";
-import { Paper, Stamp, Tape, tiltAt } from "@/components/paper";
+import { Paper, Stamp, tiltAt } from "@/components/paper";
 import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -26,19 +26,28 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <div className="rise h-full">
-      <Paper
-        tilt={tiltAt(index) * 0.7}
-        className="group flex h-full flex-col p-5 sm:p-6"
+      {/* a manila case folder: tab on top, the sheet lifts out on hover, a front flap covers its lower edge */}
+      <div
+        className="tilt group relative flex h-full flex-col pt-7"
+        style={{ ["--tilt" as string]: `${tiltAt(index) * 0.6}deg` }}
       >
-        <Tape
-          className={cn("-top-3 w-16", index % 2 ? "right-8" : "left-8")}
-          rotate={index % 2 ? 5 : -5}
-        />
-
+        <span
+          className={cn(
+            "absolute top-0 flex h-7 items-center rounded-t-sm border border-b-0 border-ink/30 bg-paper-3 px-4 font-mono text-[0.64rem] uppercase tracking-[0.2em] text-ink-soft",
+            index % 2 ? "right-8" : "left-8",
+          )}
+        >
+          case {num} · {project.name}
+        </span>
+        <div className="flex flex-1 flex-col border border-ink/30 bg-paper-3 px-3 pt-3 shadow-[2px_3px_0_rgba(28,25,23,0.12)]">
+          <Paper
+            flat
+            className="flex flex-1 flex-col p-5 pb-9 transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 sm:p-6 sm:pb-10"
+          >
         {/* header */}
         <div className="flex items-start justify-between gap-3">
           <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-ink-faint">
-            project / {num}
+            filed under projects
           </span>
           {project.isCompleted ? (
             <Stamp tone="green" dot pulse>
@@ -166,7 +175,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             go on, open it
           </span>
         </div>
-      </Paper>
+          </Paper>
+          {/* front flap of the folder, overlapping the sheet's bottom edge */}
+          <div aria-hidden className="relative z-10 -mt-5 h-9 border-t border-ink/30 bg-paper-3" />
+        </div>
+      </div>
     </div>
   );
 }
