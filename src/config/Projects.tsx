@@ -561,4 +561,20 @@ export const projects: Projects[] = [
       ],
     },
   },
+  {
+    name: "Draftboard",
+    description:
+      "A free vector design editor that runs in the browser. Place text, images, shapes, icons, lines and freehand strokes on an infinite dot-grid canvas, then export to SVG, PNG, WEBP or PDF. No account and nothing uploaded: projects are saved in your browser (IndexedDB) and reopen where you left off.",
+    image: "",
+    placeholderText: "In-browser Vector Design Editor",
+    colorTheme: "cyan",
+    isCompleted: false,
+    technologies: [
+      { name: "React.js", icon: <Icon icon="logos:react" className="size-5" /> },
+      { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
+      { name: "Vite", icon: <Icon icon="logos:vite" className="size-5" /> },
+      { name: "Tailwind CSS", icon: <Icon icon="logos:tailwindcss-icon" className="size-5" /> },
+      { name: "Vercel", icon: <Icon icon="logos:vercel-icon" className="size-5" /> },
+    ],
+  },
 ];
