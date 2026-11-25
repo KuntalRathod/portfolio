@@ -1,5 +1,5 @@
 import { type Projects, projects } from "@/config/Projects";
-import { ProjectCard } from "@/components/Projects/ProjectCard";
+import { ProjectFilm } from "@/components/Projects/ProjectFilm";
 import { Annotation, SectionHeading } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
 
@@ -27,18 +27,10 @@ export default function Projects() {
         </Annotation>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-2">
-        {projects.map((project: Projects, index: number) => (
-          <div
-            key={project.name}
-            className={index === projects.length - 1 && projects.length % 2 === 1 ? "lg:mt-6" : ""}
-          >
-            <ProjectCard project={project} index={index} />
-          </div>
-        ))}
-
+      <div className="flex flex-col gap-10">
+        <ProjectFilm projects={projects} />
         {/* the gap at the end of an odd row gets the closing note */}
-        <div className="flex flex-col justify-end gap-4 pb-4 lg:pl-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-8">
           <p className="hand max-w-xs text-ink-soft">
             <RevealText
               text={`${projects.length} on file — each one shipped, broke, and got fixed at least once.`}
