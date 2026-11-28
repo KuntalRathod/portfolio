@@ -565,7 +565,7 @@ export const projects: Projects[] = [
     name: "Draftboard",
     description:
       "A free vector design editor that runs in the browser. Place text, images, shapes, icons, lines and freehand strokes on an infinite dot-grid canvas, then export to SVG, PNG, WEBP or PDF. No account and nothing uploaded: projects are saved in your browser (IndexedDB) and reopen where you left off.",
-    image: "",
+    image: "/project-imgs/draftboard/draftboard.png",
     placeholderText: "In-browser Vector Design Editor",
     colorTheme: "cyan",
     isCompleted: false,
