@@ -1,5 +1,5 @@
 import { type Projects, projects } from "@/config/Projects";
-import { ProjectFilm } from "@/components/Projects/ProjectFilm";
+import { ProjectList } from "@/components/Projects/ProjectList";
 import { Annotation, SectionHeading } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
 
@@ -27,17 +27,14 @@ export default function Projects() {
         </Annotation>
       </div>
 
-      <div className="flex flex-col gap-10">
-        <ProjectFilm projects={projects} />
+      <div className="flex flex-col gap-14">
+        <ProjectList projects={projects} />
         {/* the gap at the end of an odd row gets the closing note */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-8">
           <p className="hand max-w-xs text-ink-soft">
             <RevealText
               text={`${projects.length} on file — each one shipped, broke, and got fixed at least once.`}
             />
-          </p>
-          <p className="max-w-md font-mono text-[0.72rem] leading-relaxed text-ink-faint">
-            {"// archive is append-only. nothing here has been quietly deleted."}
           </p>
           <a
             href="/projects"
