@@ -1,28 +1,50 @@
-# Kuntal Rathod — Portfolio
+<div align="center">
 
-My personal portfolio: a paper-and-notebook themed site with my projects, work experience, resume and a small chatbot that answers questions about me.
+# 📓 Kuntal Rathod — Portfolio
 
-**Live:** [kuntalrathod.me](https://kuntalrathod.me)
+**A paper-and-notebook themed portfolio with case studies, a chatbot that answers questions about me, and a few small details worth poking at.**
 
-## What's in it
+[![Live site](https://img.shields.io/badge/🌐_Live-kuntalrathod.me-1c1917?style=for-the-badge)](https://kuntalrathod.me)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-kuntalrathod-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kuntalrathod)
+[![GitHub](https://img.shields.io/badge/GitHub-KuntalRathod-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KuntalRathod)
 
-- **Projects:** a list of what I've built, with a case study page for each (problem, decisions, stack, links). Cards hang from a rope and sway slightly; a rubber-stamp cursor follows the mouse over screenshots.
-- **Work experience, resume and profile pages.**
-- **"Ask Kuntal" chatbot:** answers from a fixed fact sheet in `content/profile.md` using the Google Gemini API, so it only says what I've written there.
-- **Visitor counter:** a view count stored in Upstash Redis.
-- **GitHub activity calendar.**
-- **SEO:** per-page metadata, Open Graph images, JSON-LD, sitemap and robots.
-- **Accessibility and motion:** keyboard-friendly, and animations and the cursor effect turn off for visitors who prefer reduced motion or use touch.
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on_Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-## Tech stack
+</div>
 
-- [Next.js 16](https://nextjs.org/) (App Router) with React 19 and TypeScript
-- [Tailwind CSS 4](https://tailwindcss.com/) with Radix UI primitives
-- [Motion](https://motion.dev/) and Lenis for animation and smooth scrolling
-- [Upstash Redis](https://upstash.com/) for the visitor count
-- [Google Gemini](https://ai.google.dev/) for the chatbot
+---
 
-## Getting started
+## ✨ What's inside
+
+| | Feature | Details |
+| --- | --- | --- |
+| 🧷 | **Projects** | Cards hang from a rope with clothespins and sway gently. A rubber-stamp cursor follows the mouse over screenshots. Each project has its own case study page. |
+| 💼 | **Work, resume and profile** | Work experience timeline, a resume page and a profile page. |
+| 🤖 | **"Ask Kuntal" chatbot** | Answers from a fixed fact sheet in `content/profile.md` using Google Gemini, so it only says what I've written there. |
+| 👀 | **Visitor counter** | View count stored in Upstash Redis. |
+| 📅 | **GitHub activity** | Contribution calendar on the homepage. |
+| 🔎 | **SEO** | Per-page metadata, Open Graph images, JSON-LD, sitemap and robots. |
+| ♿ | **Accessibility and motion** | Keyboard-friendly. Animations and the cursor effect turn off for visitors who prefer reduced motion or use touch. |
+
+## 🛠️ Tech stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,vercel,redis,git&theme=light" alt="Next.js, React, TypeScript, Tailwind, Vercel, Redis, Git" />
+</p>
+
+| Area | Tools |
+| --- | --- |
+| 🧱 Framework | [Next.js 16](https://nextjs.org/) (App Router), React 19, TypeScript |
+| 🎨 Styling | [Tailwind CSS 4](https://tailwindcss.com/), Radix UI primitives |
+| 🎬 Motion | [Motion](https://motion.dev/), Lenis smooth scrolling |
+| 🗄️ Data | [Upstash Redis](https://upstash.com/) for the visitor count |
+| 🧠 AI | [Google Gemini](https://ai.google.dev/) for the chatbot |
+
+## 🚀 Getting started
 
 Requires Node.js 18+ and npm (or bun).
 
@@ -36,7 +58,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Environment variables
+### 🔐 Environment variables
 
 | Variable | Used for |
 | --- | --- |
@@ -44,7 +66,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Visitor counter |
 | `GOOGLE_API_KEY` | "Ask Kuntal" chatbot |
 
-### Scripts
+### 📜 Scripts
 
 | Command | What it does |
 | --- | --- |
@@ -53,7 +75,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 
-## Project structure
+## 🗂️ Project structure
 
 ```
 src/app/          routes (home, projects, work-experience, resume, profile, api)
@@ -63,8 +85,10 @@ content/          profile.md, the chatbot's fact sheet
 public/           images, project screenshots, resume
 ```
 
-To add a project, add an entry to `src/config/Projects.tsx` and put its screenshot in `public/project-imgs/`. Add a `caseStudy` block and a `slug` to get a case study page.
+➕ **Add a project:** add an entry to `src/config/Projects.tsx` and put its screenshot in `public/project-imgs/`. Add a `slug` and a `caseStudy` block to get a case study page.
 
-## Contact
+## 📬 Contact
 
-[LinkedIn](https://www.linkedin.com/in/kuntalrathod) · [GitHub](https://github.com/KuntalRathod)
+- 💼 [LinkedIn](https://www.linkedin.com/in/kuntalrathod)
+- 🐙 [GitHub](https://github.com/KuntalRathod)
+- 🌐 [kuntalrathod.me](https://kuntalrathod.me)
