@@ -10,6 +10,28 @@ const lead = (text: string) => {
   return i === -1 ? text : text.slice(0, i + 1);
 };
 
+
+/**
+ * Decorative copper rope that sags between the pins.
+ * Pure SVG, behind the cards, ignores the pointer. Each column draws one 640-wide span so
+ * neighbouring columns join into a single rope.
+ */
+function Rope({ id }: { id: number }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 640 44"
+      className="pointer-events-none absolute -inset-x-4 top-0 z-0 w-[calc(100%+2rem)] overflow-visible"
+    >
+      {/* rope: two soft scallops, ends level so rows join; pins sit on the peak */}
+      <path d="M0 10 Q160 36 320 10 Q480 36 640 10" fill="none" stroke="#6b4a2f" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M0 10 Q160 36 320 10 Q480 36 640 10" fill="none" stroke="#b87a45" strokeWidth="1.1" strokeDasharray="3 3" strokeLinecap="round" />
+      {/* a small curl of slack rope on each scallop */}
+      <path d="M150 20 c-5 -2 -6 7 0 6 c6 -1 5 -9 -1 -7" fill="none" stroke="#8a5e3a" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M470 20 c-5 -2 -6 7 0 6 c6 -1 5 -9 -1 -7" fill="none" stroke="#8a5e3a" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
 /**
  * Deliberately plain: a screenshot, a name, one sentence, a few links.
  * No tilt, tape, chips or stamps; the paper and the type do the work.
@@ -17,9 +39,19 @@ const lead = (text: string) => {
 export function ProjectList({ projects }: { projects: Projects[] }) {
   const link = "marker-link font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink";
   return (
-    <ul className="grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
       {projects.map((project, i) => (
-        <li key={project.name} className="group flex flex-col">
+        <li key={project.name} className="group relative pt-10">
+          <Rope id={i} />
+          <div
+            className="sway flex flex-col border border-ink/15 bg-paper-card p-3 pb-5 shadow-[0_6px_14px_-8px_rgba(28,25,23,0.45)]"
+            style={{ animationDelay: `${-i * 1.7}s`, animationDuration: `${7 + (i % 3)}s` }}
+          >
+            <span aria-hidden className="absolute -top-[34px] left-1/2 z-10 h-[46px] w-3 -translate-x-1/2">
+              <span className="absolute inset-0 rounded-[2px] border border-ink/70 bg-mustard shadow-[0_2px_3px_rgba(28,25,23,0.35)]" />
+              <span className="absolute inset-x-0 bottom-0 top-[56%] border-t border-ink/70 bg-ink/15" />
+              <span className="absolute left-1/2 top-[30%] h-[14%] w-[140%] -translate-x-1/2 rounded-full bg-ink/70" />
+            </span>
           {project.image ? (
             (() => {
               const shot = (
@@ -85,6 +117,7 @@ export function ProjectList({ projects }: { projects: Projects[] }) {
             )}
           </div>
           <span className="sr-only">project {i + 1} of {projects.length}</span>
+          </div>
         </li>
       ))}
     </ul>
