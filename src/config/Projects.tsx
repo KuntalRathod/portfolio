@@ -563,12 +563,15 @@ export const projects: Projects[] = [
   },
   {
     name: "Draftboard",
+    slug: "draftboard",
     description:
       "A free vector design editor that runs in the browser. Place text, images, shapes, icons, lines and freehand strokes on an infinite dot-grid canvas, then export to SVG, PNG, WEBP or PDF. No account and nothing uploaded: projects are saved in your browser (IndexedDB) and reopen where you left off.",
     image: "/project-imgs/draftboard/draftboard.png",
     placeholderText: "In-browser Vector Design Editor",
     colorTheme: "cyan",
-    isCompleted: false,
+    isCompleted: true,
+    gitHub: "https://github.com/KuntalRathod/draftboard",
+    liveLink: "https://draftboard-delta.vercel.app",
     technologies: [
       { name: "React.js", icon: <Icon icon="logos:react" className="size-5" /> },
       { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
@@ -576,5 +579,127 @@ export const projects: Projects[] = [
       { name: "Tailwind CSS", icon: <Icon icon="logos:tailwindcss-icon" className="size-5" /> },
       { name: "Vercel", icon: <Icon icon="logos:vercel-icon" className="size-5" /> },
     ],
+    caseStudy: {
+      tagline: "A design editor that opens in a tab and keeps your work in that browser.",
+      role: "Solo build — editor, renderer, export pipeline, deployment",
+      timeline: "Personal project",
+      problem: [
+        {
+          label: "design tools want an account first",
+          detail:
+            "for a quick graphic, most editors ask you to sign up before you can place a single shape.",
+        },
+        {
+          label: "your work lives on someone else's server",
+          detail:
+            "a design that only exists in a cloud workspace is out of reach when you lose access, and it has been uploaded just to be edited.",
+        },
+        {
+          label: "export is where editors get stingy",
+          detail:
+            "getting a clean SVG or PDF out, with the fonts and images still intact, is often the part that sits behind a plan.",
+        },
+      ],
+      approach: [
+        {
+          title: "no account, nothing uploaded",
+          detail:
+            "projects are saved in the browser's IndexedDB and reopen where you left off. there is no sign-up step because there is nothing server-side to sign up to.",
+        },
+        {
+          title: "a custom SVG renderer with its own pointer layer",
+          detail:
+            "the canvas draws elements as SVG and handles select, move, resize (eight handles), rotate and snapping through pointer events, with Shift and Alt as constraints.",
+        },
+        {
+          title: "state in Zustand, persistence in Dexie",
+          detail:
+            "the editor's state, layers and undo/redo history live in a Zustand store, and Dexie writes projects to IndexedDB.",
+        },
+        {
+          title: "export that embeds what it needs",
+          detail:
+            "SVG is serialised natively, PNG and WEBP are drawn through a canvas, and PDF goes through jsPDF. fonts and images are embedded in the output, on a theme, transparent, white or black background.",
+        },
+        {
+          title: "six tools on an infinite dot-grid canvas",
+          detail:
+            "text, image, line, shape, icon and pen (with highlighter and eraser variants), with pan and zoom, a Fit to view button and pinch to zoom on touch screens.",
+        },
+        {
+          title: "analytics without third parties",
+          detail:
+            "a small first-party counter records pageviews, sessions, referrers and rough device and country info, with no third-party scripts, no cookies and no stored IP addresses.",
+        },
+      ],
+      stats: [
+        { value: "6", label: "tools" },
+        { value: "6", label: "shape types" },
+        { value: "4", label: "export formats" },
+        { value: "0", label: "accounts or uploads" },
+      ],
+      stack: [
+        { layer: "frontend", tech: "React 19, TypeScript, Vite" },
+        { layer: "rendering", tech: "custom SVG renderer and pointer-event interaction layer" },
+        { layer: "state", tech: "Zustand" },
+        { layer: "storage", tech: "Dexie (IndexedDB)" },
+        { layer: "ui", tech: "Tailwind CSS v4, shadcn/ui (Base UI)" },
+        { layer: "export", tech: "native SVG serialisation, canvas for raster, jsPDF for PDF" },
+        { layer: "deployment", tech: "Vercel, with serverless functions for stock photo search and analytics" },
+      ],
+      features: [
+        {
+          title: "canvas",
+          items: [
+            "infinite canvas with an adaptive dot grid",
+            "pan with Space or the middle mouse button, zoom with Ctrl/⌘ + scroll, pinch on touch",
+            "layers, undo/redo, snapping guides and grouping",
+            "artboards and slides with a presenter mode",
+          ],
+        },
+        {
+          title: "create",
+          items: [
+            "rectangle, ellipse, triangle, diamond, star and hexagon with fills, gradients, shadows and corner radius",
+            "images from a file, drag and drop, paste or stock photo search",
+            "icons from Lucide and Google Material Symbols",
+            "pen, highlighter and eraser",
+          ],
+        },
+        {
+          title: "export & more",
+          items: [
+            "SVG, PNG, WEBP, PDF, or copy a PNG to the clipboard",
+            "light and dark themes",
+            "responsive layout for small screens",
+            "keyboard shortcuts for every tool, duplicate, undo and nudge",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          question: "why keep projects in the browser?",
+          answer:
+            "saving to IndexedDB removes the account and the upload in one move. the trade-off is that a project lives in one browser until it is exported.",
+        },
+        {
+          question: "why a custom SVG renderer?",
+          answer:
+            "when the canvas is already SVG, exporting to SVG is serialisation, not a second drawing path, and the output stays vector.",
+        },
+        {
+          question: "why a first-party analytics counter?",
+          answer:
+            "it gives me pageview and referrer numbers while keeping the promise that nothing is sent to third parties and no cookies are set.",
+        },
+      ],
+      images: [
+        {
+          caption: "landing page — drag the shapes to try the editor",
+          src: "/project-imgs/draftboard/draftboard.png",
+        },
+      ],
+      demoUrl: "https://draftboard-delta.vercel.app",
+    },
   },
 ];
