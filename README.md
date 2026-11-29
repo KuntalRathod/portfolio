@@ -1,55 +1,70 @@
-# Personal Portfolio Website
-A minimal, high-performance personal portfolio website designed to showcase my projects, writing, and technical skills. Built with a focus on clean UI/UX, smooth animations, and accessibility. 
-<br></br>
+# Kuntal Rathod — Portfolio
 
-🔗 **Live Demo:** [Kuntal Rathod Portfolio](#)
+My personal portfolio: a paper-and-notebook themed site with my projects, work experience, resume and a small chatbot that answers questions about me.
 
-## ✨ Key Features
+**Live:** [kuntalrathod.me](https://kuntalrathod.me)
 
-- **⚡ Modern Stack:** Built with Nextjs, TypeScript and Tailwind CSS for speed and maintainability.
-- **🎨 Minimalist Design:** Clean aesthetic with a focus on typography and whitespace.
-- **animate:** Smooth page transitions and component animations using **Framer Motion**.
-- **📱 Fully Responsive:** Optimized for all devices, from large desktops to mobile phones.
+## What's in it
 
-## 🛠️ Tech Stack
+- **Projects:** a list of what I've built, with a case study page for each (problem, decisions, stack, links). Cards hang from a rope and sway slightly; a rubber-stamp cursor follows the mouse over screenshots.
+- **Work experience, resume and profile pages.**
+- **"Ask Kuntal" chatbot:** answers from a fixed fact sheet in `content/profile.md` using the Google Gemini API, so it only says what I've written there.
+- **Visitor counter:** a view count stored in Upstash Redis.
+- **GitHub activity calendar.**
+- **SEO:** per-page metadata, Open Graph images, JSON-LD, sitemap and robots.
+- **Accessibility and motion:** keyboard-friendly, and animations and the cursor effect turn off for visitors who prefer reduced motion or use touch.
 
-- **Framework:** [NextJS](https://nextjs.org/) (Nextjs)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](<[https://www.framer.com/motion/](https://motion.dev/)>)
-- **Icons:** [Animated Lucide Icons](https://lucide-animated.com/)
-- **UI Library** [Shadcn](https://ui.shadcn.com/)
+## Tech stack
 
-## 🚀 Getting Started
+- [Next.js 16](https://nextjs.org/) (App Router) with React 19 and TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com/) with Radix UI primitives
+- [Motion](https://motion.dev/) and Lenis for animation and smooth scrolling
+- [Upstash Redis](https://upstash.com/) for the visitor count
+- [Google Gemini](https://ai.google.dev/) for the chatbot
 
-Follow these steps to set up the project locally on your machine.
+## Getting started
 
-### Prerequisites
+Requires Node.js 18+ and npm (or bun).
 
-- Node.js (v18 or higher)
-- bun or npm
+```bash
+git clone https://github.com/KuntalRathod/portfolio
+cd portfolio
+npm install
+cp env.example .env.local   # then fill in the values below
+npm run dev
+```
 
-### Installation
+Open [http://localhost:3000](http://localhost:3000).
 
-1.  **Clone the repository**
+### Environment variables
 
-    ```bash
-    git clone https://github.com/KuntalRathod/portfolio
-    cd portfolio
-    ```
+| Variable | Used for |
+| --- | --- |
+| `NEXT_PUBLIC_URL` | Canonical URLs, sitemap and Open Graph images. Use `http://localhost:3000` locally and your real domain in production. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Visitor counter |
+| `GOOGLE_API_KEY` | "Ask Kuntal" chatbot |
 
-2.  **Install dependencies**
+### Scripts
 
-    ```bash
-    bun install
-    # or
-    npm install
-    ```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-3.  **Start the development server**
+## Project structure
 
-    ```bash
-    bun run dev
-    ```
+```
+src/app/          routes (home, projects, work-experience, resume, profile, api)
+src/components/   landing sections, project cards, shared "paper" UI
+src/config/       projects, skills and other content as typed data
+content/          profile.md, the chatbot's fact sheet
+public/           images, project screenshots, resume
+```
 
-4.  Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To add a project, add an entry to `src/config/Projects.tsx` and put its screenshot in `public/project-imgs/`. Add a `caseStudy` block and a `slug` to get a case study page.
 
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/kuntalrathod) · [GitHub](https://github.com/KuntalRathod)
