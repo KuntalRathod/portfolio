@@ -61,10 +61,9 @@ function Folder({ image }: { image?: string }) {
 }
 
 export function ProjectFolders({ projects }: { projects: Projects[] }) {
-  const base = "relative inline-flex items-center gap-1.5 font-mono text-[0.62rem] transition-colors";
-  const caseLink = cn(base, "rounded-full bg-ink px-2.5 py-1 uppercase tracking-[0.08em] text-paper-card hover:bg-ink-soft");
-  const liveLink = cn(base, "uppercase tracking-[0.08em] text-ink-soft hover:text-green");
-  const codeLink = cn(base, "rounded-[3px] border border-ink/30 px-1.5 py-1 text-ink-soft hover:border-ink hover:text-ink");
+  // one segmented bar: equal cells, hairline dividers, a soft tint on hover
+  const cell =
+    "flex items-center justify-center px-2 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-ink-soft transition-colors duration-200 ease-out hover:bg-ink/[0.07] hover:text-ink active:bg-ink/[0.12]";
 
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-6 gap-y-12 pt-24">
@@ -99,21 +98,20 @@ export function ProjectFolders({ projects }: { projects: Projects[] }) {
               <p className="mt-1.5 font-serif text-[0.9rem] leading-snug text-ink-soft">{lead(p.description)}</p>
             </div>
 
-            <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-ink/20 pt-3">
+            <div className="mt-auto flex divide-x divide-ink/25 overflow-hidden rounded-[4px] border border-ink/25">
               {caseHref && (
-                <Link href={caseHref} data-sound="flip" className={caseLink}>
+                <Link href={caseHref} data-sound="flip" className={cn(cell, "flex-[1.5]")}>
                   case study
                 </Link>
               )}
               {p.liveLink && (
-                <a href={p.liveLink} target="_blank" rel="noreferrer" className={liveLink}>
-                  <span aria-hidden className="size-1.5 rounded-full bg-green" />
-                  live
+                <a href={p.liveLink} target="_blank" rel="noreferrer" className={cn(cell, "flex-1")}>
+                  live ↗
                 </a>
               )}
               {p.gitHub && (
-                <a href={p.gitHub} target="_blank" rel="noreferrer" className={codeLink}>
-                  <span aria-hidden>&lt;/&gt;</span> code
+                <a href={p.gitHub} target="_blank" rel="noreferrer" className={cn(cell, "flex-1")}>
+                  code ↗
                 </a>
               )}
             </div>
