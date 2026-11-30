@@ -1,6 +1,7 @@
 import { Link } from "next-view-transitions";
 import { Icon } from "@/components/common/Icon";
 
+import { FrostCloud } from "@/components/common/FrostCloud";
 import SocialLinks from "@/components/common/SocialLinks";
 import { ShortcutsHint } from "@/components/common/KeyboardShortcuts";
 import { DateStamp } from "@/components/landing/DateStamp";
@@ -34,7 +35,7 @@ export default function Footer() {
   return (
     <footer className="mt-8 border-t border-ink bg-paper-2">
       <div className="mx-auto w-full max-w-[1240px] px-5 py-10 sm:px-8">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-start">
           <div>
             {/* the stamp shares the copyright line, so it adds no height of its own */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -87,7 +88,11 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="flex gap-10">
+          <div className="w-40 shrink-0 self-center justify-self-center">
+            <FrostCloud background={false} />
+          </div>
+
+          <nav aria-label="Footer" className="flex gap-10 sm:justify-self-end">
             <div>
               <span className="label">index</span>
               <ul className="mt-2 space-y-1">
