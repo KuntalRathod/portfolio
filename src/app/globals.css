@@ -567,17 +567,3 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   pointer-events: none;
 }
-
-/* projects: cards hang from a line and drift a degree or two, like a breeze */
-@keyframes sway {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.6deg); }
-}
-.sway {
-  position: relative;
-  transform-origin: 50% -30px;
-  animation: sway 8s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .sway { animation: none; transform: rotate(-0.6deg); }
-}

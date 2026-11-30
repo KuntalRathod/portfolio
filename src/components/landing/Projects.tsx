@@ -1,5 +1,5 @@
 import { type Projects, projects } from "@/config/Projects";
-import { ProjectList } from "@/components/Projects/ProjectList";
+import { ProjectIndex } from "@/components/Projects/ProjectIndex";
 import { Annotation, SectionHeading } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
 
@@ -28,7 +28,7 @@ export default function Projects() {
       </div>
 
       <div className="flex flex-col gap-14">
-        <ProjectList projects={projects} />
+        <ProjectIndex projects={projects} />
         {/* the gap at the end of an odd row gets the closing note */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-8">
           <p className="hand max-w-xs text-ink-soft">

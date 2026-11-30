@@ -702,4 +702,23 @@ export const projects: Projects[] = [
       demoUrl: "https://draftboard-delta.vercel.app",
     },
   },
+  {
+    name: "LaunchKit",
+    description:
+      "A free, MIT-licensed Next.js SaaS starter with auth, billing and an AI chat already connected. Better Auth sign-in, Prisma and PostgreSQL, Polar payments, Arcjet security and a streaming Gemini chat. Edit one config file and deploy.",
+    image: "/project-imgs/launchkit/launchkit.png",
+    placeholderText: "Next.js SaaS Starter",
+    colorTheme: "rose",
+    isCompleted: true,
+    gitHub: "https://github.com/KuntalRathod/launchkit",
+    liveLink: "https://launchkit-topaz.vercel.app",
+    technologies: [
+      { name: "Next.js", icon: <Icon icon="logos:nextjs-icon" className="size-5" /> },
+      { name: "TypeScript", icon: <Icon icon="logos:typescript-icon" className="size-5" /> },
+      { name: "Prisma", icon: <Icon icon="logos:prisma" className="size-5" /> },
+      { name: "PostgreSQL", icon: <Icon icon="logos:postgresql" className="size-5" /> },
+      { name: "Tailwind CSS", icon: <Icon icon="logos:tailwindcss-icon" className="size-5" /> },
+      { name: "Gemini", icon: <Icon icon="logos:google-icon" className="size-5" /> },
+    ],
+  },
 ];
