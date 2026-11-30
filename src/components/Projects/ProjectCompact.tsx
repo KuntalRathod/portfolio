@@ -14,10 +14,12 @@ const lead = (text: string) => {
  * No boxes, no icons, no decoration; the hairlines and the type do the work.
  */
 export function ProjectCompact({ projects }: { projects: Projects[] }) {
-  const link =
-    "relative z-10 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-ink";
+  const base = "relative z-10 inline-flex items-center gap-1.5 font-mono text-[0.66rem] transition-colors";
+  const caseLink = cn(base, "rounded-full bg-ink px-3 py-1 uppercase tracking-[0.12em] text-paper-card hover:bg-ink-soft");
+  const liveLink = cn(base, "uppercase tracking-[0.12em] text-ink-soft hover:text-green");
+  const codeLink = cn(base, "rounded-[3px] border border-ink/30 px-2 py-1 text-ink-soft hover:border-ink hover:text-ink");
   return (
-    <ul className="border-t border-ink/25">
+    <ul className="proj-list border-t border-ink/25">
       {projects.map((p) => {
         const caseHref = p.caseStudy && p.slug ? `/projects/${p.slug}` : null;
         const primary = caseHref ?? p.liveLink ?? p.gitHub;
@@ -26,7 +28,7 @@ export function ProjectCompact({ projects }: { projects: Projects[] }) {
         return (
           <li
             key={p.name}
-            className="group relative grid grid-cols-[72px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-ink/25 py-3.5 transition-colors hover:bg-ink/[0.025] md:grid-cols-[112px_minmax(0,1fr)_auto] md:gap-x-6"
+            className="proj-row group relative grid grid-cols-[72px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-ink/25 py-3.5 transition-colors hover:bg-ink/[0.025] active:bg-ink/[0.06] md:grid-cols-[112px_minmax(0,1fr)_auto] md:gap-x-6"
           >
             {p.image ? (
               <PaperImage
@@ -36,8 +38,8 @@ export function ProjectCompact({ projects }: { projects: Projects[] }) {
                 height={140}
                 loading="lazy"
                 sizes="112px"
-                wrapperClassName="aspect-[8/5] w-full rounded-[3px] border border-ink/20 bg-paper-card"
-                className="h-full w-full object-cover object-top"
+                wrapperClassName="aspect-[8/5] w-full overflow-hidden rounded-[3px] border border-ink/20 bg-paper-card"
+                className="h-full w-full object-cover object-top scale-[1.3] transition-transform duration-500 ease-out group-hover:scale-100 motion-reduce:scale-100 motion-reduce:transition-none"
               />
             ) : (
               <div className="grid-paper aspect-[8/5] w-full rounded-[3px] border border-ink/20" />
@@ -67,20 +69,21 @@ export function ProjectCompact({ projects }: { projects: Projects[] }) {
               </p>
             </div>
 
-            <div className="col-start-2 flex items-center gap-x-4 md:col-start-3 md:justify-end">
+            <div className="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 md:col-start-3 md:justify-end">
               {caseHref && (
-                <Link href={caseHref} data-sound="flip" className={link}>
+                <Link href={caseHref} data-sound="flip" className={caseLink}>
                   case study
                 </Link>
               )}
               {p.liveLink && (
-                <a href={p.liveLink} target="_blank" rel="noreferrer" className={link}>
-                  live ↗
+                <a href={p.liveLink} target="_blank" rel="noreferrer" className={liveLink}>
+                  <span aria-hidden className="size-1.5 rounded-full bg-green" />
+                  live
                 </a>
               )}
               {p.gitHub && (
-                <a href={p.gitHub} target="_blank" rel="noreferrer" className={link}>
-                  code ↗
+                <a href={p.gitHub} target="_blank" rel="noreferrer" className={codeLink}>
+                  <span aria-hidden>&lt;/&gt;</span> code
                 </a>
               )}
             </div>

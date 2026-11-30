@@ -569,3 +569,13 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   pointer-events: none;
 }
+
+/* projects list: while one row is hovered the others step back (mouse only) */
+@media (hover: hover) and (pointer: fine) {
+  .proj-row {
+    transition: opacity 180ms ease-out, background-color 150ms ease-out;
+  }
+  .proj-list:hover .proj-row:not(:hover) {
+    opacity: 0.45;
+  }
+}
