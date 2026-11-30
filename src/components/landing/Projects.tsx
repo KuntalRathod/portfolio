@@ -1,6 +1,6 @@
 import { Link } from "next-view-transitions";
 import { projects } from "@/config/Projects";
-import { ProjectCompact } from "@/components/Projects/ProjectCompact";
+import { ProjectFolders } from "@/components/Projects/ProjectFolders";
 import { SectionHeading } from "@/components/paper";
 
 export default function Projects() {
@@ -18,7 +18,7 @@ export default function Projects() {
         note="some survived production. some taught me something."
       />
       <div className="flex flex-col gap-8">
-        <ProjectCompact projects={projects} />
+        <ProjectFolders projects={projects} />
         <Link
           href="/projects"
           className="marker-link w-fit font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink"
