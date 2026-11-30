@@ -70,6 +70,18 @@ export default function Footer() {
               </div>
             </div>
 
+            <p className="mt-3 font-mono text-[0.72rem] leading-relaxed text-ink-soft">
+              this site is open source.{" "}
+              <a
+                href="https://github.com/KuntalRathod/portfolio"
+                target="_blank"
+                rel="noreferrer"
+                className="marker-link text-ink"
+              >
+                read the code ↗
+              </a>
+            </p>
+
             <div className="mt-3">
               <ShortcutsHint />
             </div>
