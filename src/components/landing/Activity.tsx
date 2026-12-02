@@ -9,6 +9,7 @@ import { Annotation, Paper, SectionHeading, Stamp } from "@/components/paper";
 import { PencilScribble } from "@/components/chat/PencilScribble";
 import { RevealText } from "@/components/paper/RevealText";
 import { StampReveal } from "@/components/paper/StampReveal";
+import { OpenSourceSlip } from "@/components/landing/OpenSourceSlip";
 
 const GitHubCalendar = dynamic(
   () => import("react-github-calendar").then((m) => ({ default: m.GitHubCalendar })),
@@ -119,6 +120,7 @@ export default function Activity() {
             </StampReveal>
           </div>
         </Paper>
+        <OpenSourceSlip />
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/Meta";
 import { education, experiences } from "@/config/Experience";
 import { projects } from "@/config/Projects";
+import { openSource } from "@/config/OpenSource";
 import { skillCategories, skillsConfig } from "@/config/Skills";
 import { resumeConfig } from "@/config/Resume";
 
@@ -41,6 +42,12 @@ export const FACTS = [
       p.description,
       `Stack: ${p.technologies.map((t) => t.name).join(", ")}${p.gitHub ? ` · ${p.gitHub}` : ""}${p.liveLink ? ` · ${p.liveLink}` : ""}`,
     ].join("\n"),
+  ),
+
+  `\n## Open source`,
+  ...openSource.map(
+    (pr) =>
+      `Merged pull request in ${pr.repo} (${pr.stars} stars), his first open source contribution: "${pr.title}" (${pr.mergedOn}, +${pr.additions} −${pr.deletions}, ${pr.files} files). ${pr.summary} ${pr.url}`,
   ),
 
   `\n## Skills`,
