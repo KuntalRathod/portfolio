@@ -73,7 +73,7 @@ function Folder({ image }: { image?: string }) {
 export function ProjectFolders({ projects }: { projects: Projects[] }) {
   // one segmented bar: equal cells, hairline dividers, a soft tint on hover
   const cell =
-    "flex items-center justify-center px-2 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-ink-soft transition-colors duration-200 ease-out hover:bg-ink/[0.07] hover:text-ink active:bg-ink/[0.12]";
+    "flex items-center justify-center px-2 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-ink-soft transition-colors duration-200 ease-out hover:bg-white/50 hover:text-ink active:bg-white/70";
 
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-6 gap-y-12 pt-24">
@@ -108,7 +108,7 @@ export function ProjectFolders({ projects }: { projects: Projects[] }) {
               <p className="mt-1.5 font-serif text-[0.9rem] leading-snug text-ink-soft">{lead(p.description)}</p>
             </div>
 
-            <div className="mt-auto flex divide-x divide-ink/25 overflow-hidden rounded-[4px] border border-ink/25">
+            <div className="mt-auto flex divide-x divide-ink/20 overflow-hidden rounded-[6px] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.2))] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_6px_rgba(28,25,23,0.1)] outline outline-1 -outline-offset-1 outline-ink/20 backdrop-blur-[6px] backdrop-saturate-150">
               {caseHref && (
                 <Link href={caseHref} data-sound="flip" className={cn(cell, "flex-[1.5]")}>
                   case study
