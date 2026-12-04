@@ -46,15 +46,25 @@ function Folder({ image }: { image?: string }) {
           )}
         </div>
 
-        <svg
-          viewBox="0 0 321 241"
-          width="321"
-          height="241"
-          fill="none"
-          className="absolute bottom-0 left-0 origin-bottom transition-transform duration-500 ease-out [transform:rotateX(-12deg)] group-hover:[transform:rotateX(-42deg)] group-focus-within:[transform:rotateX(-42deg)] motion-reduce:transition-none"
-        >
-          <path d={FLAP} className="fill-paper-2 stroke-ink" strokeOpacity="0.4" />
-        </svg>
+        {/* liquid glass front: frosted, clipped to the flap shape, with a lit edge */}
+        <div className="absolute bottom-0 left-0 h-[241px] w-[321px] origin-bottom transition-transform duration-500 ease-out [transform:rotateX(-12deg)] group-hover:[transform:rotateX(-42deg)] group-focus-within:[transform:rotateX(-42deg)] motion-reduce:transition-none">
+          <div
+            className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0.18)_45%,rgba(255,255,255,0.32)_100%)] backdrop-blur-[7px] backdrop-saturate-150"
+            style={{ clipPath: `path('${FLAP}')` }}
+          />
+          <svg viewBox="0 0 321 241" width="321" height="241" fill="none" className="absolute inset-0">
+            <defs>
+              <linearGradient id="glass-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+                <stop offset="0.5" stopColor="#fff" stopOpacity="0.15" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0.7" />
+              </linearGradient>
+            </defs>
+            <path d={FLAP} stroke="url(#glass-edge)" strokeWidth="2" />
+            <path d={FLAP} className="stroke-ink" strokeOpacity="0.3" />
+            <path d="M22 12H134C141 12 146 14 150 19" stroke="#fff" strokeOpacity="0.8" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </div>
       </div>
     </div>
   );
