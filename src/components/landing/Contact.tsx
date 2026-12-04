@@ -2,6 +2,7 @@ import { quote } from "@/config/Quote";
 import { Annotation, Divider, Paper, Tape } from "@/components/paper";
 import { RevealText } from "@/components/paper/RevealText";
 import { PaperPlaneLink } from "@/components/common/PaperPlaneLink";
+import { ContactGarden } from "@/components/landing/ContactGarden";
 import SocialLinks from "@/components/common/SocialLinks";
 
 export default function Contact() {
@@ -68,6 +69,9 @@ export default function Contact() {
             </p>
           </Paper>
 
+          <div className="mt-10">
+            <ContactGarden />
+          </div>
           <p className="mt-8 pl-2 font-mono text-[0.72rem] leading-relaxed text-ink-faint">
             kuntalrathod.dev
             <br />
