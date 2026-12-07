@@ -10,7 +10,6 @@ import { TickerNumber } from "@/components/paper/TickerNumber";
 import { HeroHeadline } from "@/components/landing/HeroHeadline";
 import { InkTrail } from "@/components/landing/InkTrail";
 import SocialLinks from "@/components/common/SocialLinks";
-import { SummarizeStickers } from "@/components/landing/SummarizeStickers";
 
 /**
  * Key phrases in the intro paragraph: no background, just a touch more
@@ -144,25 +143,6 @@ export default function Hero() {
               />
             </Polaroid>
 
-            {/* three stamps pressed onto the photo's top-right corner: the range, at a glance */}
-            <div className="absolute -right-3 top-10 z-10 flex flex-col items-end gap-1.5">
-              <StampReveal soft delay={0.9}>
-                <Stamp tone="blue" className="rotate-[-4deg] bg-paper-card/90">
-                  engineering
-                </Stamp>
-              </StampReveal>
-              <StampReveal soft delay={1.05}>
-                <Stamp tone="red" className="rotate-[2deg] bg-paper-card/90">
-                  design
-                </Stamp>
-              </StampReveal>
-              <StampReveal soft delay={1.2}>
-                <Stamp tone="mustard" className="rotate-[-2deg] bg-paper-card/90">
-                  product
-                </Stamp>
-              </StampReveal>
-            </div>
-
             {/* the india badge, stuck on like a sticker */}
             <span className="sticker absolute -bottom-7 -right-6 z-10 rotate-[-8deg] drop-shadow-[2px_2px_0_rgba(28,25,23,0.2)]">
               <Image
@@ -173,9 +153,6 @@ export default function Hero() {
                 className="size-16 object-contain"
               />
             </span>
-
-            {/* two logo stickers stuck on the frame's left edge, beside the photo and clear of the face */}
-            <SummarizeStickers className="absolute -left-5 top-[52%] z-20 lg:-left-8" />
 
             <div className="absolute -left-6 -top-7 z-10 hidden lg:block">
               <Stamp tone="green" dot pulse>

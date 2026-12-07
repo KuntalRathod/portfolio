@@ -4,6 +4,7 @@ import { RevealText } from "@/components/paper/RevealText";
 import { PaperPlaneLink } from "@/components/common/PaperPlaneLink";
 import { ContactGarden } from "@/components/landing/ContactGarden";
 import SocialLinks from "@/components/common/SocialLinks";
+import { SummarizeStickers } from "@/components/landing/SummarizeStickers";
 
 export default function Contact() {
   return (
@@ -53,7 +54,10 @@ export default function Contact() {
 
             <Divider className="my-8 max-w-sm" />
 
-            <SocialLinks size="md" />
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5">
+              <SocialLinks size="md" />
+              <SummarizeStickers />
+            </div>
           </Paper>
         </div>
 
