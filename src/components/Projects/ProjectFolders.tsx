@@ -104,6 +104,9 @@ export function ProjectFolders({ projects }: { projects: Projects[] }) {
                 />
                 <span className="sr-only">{p.isCompleted ? "live: " : "in progress: "}</span>
                 {p.name}
+                {p.kind && (
+                  <span className="font-mono text-[0.62rem] tracking-[0.14em] text-ink-faint">{p.kind}</span>
+                )}
               </h3>
               <p className="mt-1.5 font-serif text-[0.9rem] leading-snug text-ink-soft">{lead(p.description)}</p>
             </div>

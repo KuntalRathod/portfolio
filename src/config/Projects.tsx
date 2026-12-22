@@ -68,6 +68,8 @@ export interface Projects {
   liveLink?: string;
   technologies: Technology[];
   isCompleted: boolean;
+  /** short type label shown beside the name on the home list, e.g. "full-stack · AI" */
+  kind?: string;
   caseStudy?: CaseStudy;
 }
 
@@ -75,6 +77,7 @@ export const projects: Projects[] = [
   {
     name: "PayNudge",
     slug: "paynudge",
+    kind: "full-stack · AI",
     description:
       "AI-powered invoice follow-up automation for freelancers and small businesses. Create invoices, track payments, and let AI draft follow-up emails for overdue invoices — with a human approving every message before it sends.",
     image: "/project-imgs/payNudge/01-hero-img.png",
@@ -242,6 +245,7 @@ export const projects: Projects[] = [
   {
     name: "Paperkit",
     slug: "paperkit",
+    kind: "frontend",
     description:
       "34 PDF tools that run entirely in your browser. No uploads, no watermarks, no sign-up — merge, compress, OCR, redact, encrypt, and even chat with a PDF, all processed client-side with WebAssembly.",
     image: "/project-imgs/paperkit/01-hero-img.png",
@@ -408,6 +412,7 @@ export const projects: Projects[] = [
   {
     name: "FreshKart",
     slug: "freshkart",
+    kind: "full-stack",
     description:
       "A full-stack grocery delivery platform built with the MERN stack. AI-generated product listings, Stripe checkout, a dual guest/authenticated cart that merges on login, and a full admin dashboard with analytics.",
     image: "/project-imgs/freshkart/01-hero-img.png",
@@ -564,6 +569,7 @@ export const projects: Projects[] = [
   {
     name: "Draftboard",
     slug: "draftboard",
+    kind: "frontend",
     description:
       "A free vector design editor that runs in the browser. Place text, images, shapes, icons, lines and freehand strokes on an infinite dot-grid canvas, then export to SVG, PNG, WEBP or PDF. No account and nothing uploaded: projects are saved in your browser (IndexedDB) and reopen where you left off.",
     image: "/project-imgs/draftboard/draftboard.png",
@@ -704,6 +710,7 @@ export const projects: Projects[] = [
   },
   {
     name: "LaunchKit",
+    kind: "full-stack · AI",
     description:
       "A free, MIT-licensed Next.js SaaS starter with auth, billing and an AI chat already connected. Better Auth sign-in, Prisma and PostgreSQL, Polar payments, Arcjet security and a streaming Gemini chat. Edit one config file and deploy.",
     image: "/project-imgs/launchkit/launchkit.png",
